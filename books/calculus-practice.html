@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>图解微积分 · 互动练习册</title>
+  <style>
+    :root{
+      --ink:#17233c;--muted:#667085;--paper:#f6f4ef;--white:#fffdfa;
+      --line:#ddd9d0;--blue:#3568c0;--blue-soft:#eaf0fb;--coral:#e95d75;
+      --coral-soft:#fcecef;--green:#237a61;--shadow:0 18px 55px rgba(23,35,60,.08)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:17px;line-height:1.75}
+    button,a{font:inherit}
+    button{color:inherit}
+    .topline{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--blue),var(--coral));z-index:20}
+    .shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1480px;margin:auto}
+    .side{position:sticky;top:0;height:100vh;padding:44px 26px 28px;border-right:1px solid var(--line);background:rgba(246,244,239,.9);backdrop-filter:blur(12px);overflow:auto}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:760;letter-spacing:.04em}
+    .brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-family:Georgia,serif;font-size:23px}
+    .side-note{margin:18px 0 26px;color:var(--muted);font-size:13px;line-height:1.65}
+    .nav-title{font-size:11px;color:#89909f;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+    nav a{display:grid;grid-template-columns:25px 1fr;gap:8px;padding:8px 5px;color:#596276;text-decoration:none;font-size:13px;line-height:1.4;border-radius:8px}
+    nav a:hover,nav a.active{color:var(--ink);background:#fff}
+    nav a span:first-child{font-family:Georgia,serif;color:var(--coral)}
+    .book-progress{margin-top:24px}
+    .progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+    .progress-track{height:5px;background:#e4e0d7;border-radius:99px;overflow:hidden;margin-top:7px}
+    .progress-bar{height:100%;width:0;background:var(--coral);transition:width .35s ease}
+    main{min-width:0}
+    .hero{min-height:96vh;display:grid;align-content:center;padding:80px clamp(30px,7vw,105px);position:relative;overflow:hidden}
+    .hero::after{content:"lim";position:absolute;right:-.04em;bottom:-.24em;font:700 min(35vw,470px)/1 Georgia,serif;color:rgba(53,104,192,.055);pointer-events:none}
+    .eyebrow{color:var(--coral);font-size:13px;font-weight:750;letter-spacing:.16em}
+    h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:clamp(54px,8vw,116px);line-height:.98;letter-spacing:-.045em;margin:22px 0 28px;max-width:900px}
+    .lead{max-width:660px;font-size:clamp(18px,2vw,24px);color:#4d586d;line-height:1.65}
+    .read-flow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:35px;color:#4d586d;font-size:14px}
+    .read-flow b{color:var(--ink);font-weight:650}
+    .read-flow i{width:30px;height:1px;background:#b7b1a7}
+    .hero-link{display:inline-flex;align-items:center;gap:9px;margin-top:40px;color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--coral);width:max-content}
+    .intro{padding:90px clamp(30px,7vw,105px);background:var(--ink);color:white}
+    .intro h2{font:600 clamp(34px,4vw,52px)/1.2 Georgia,"Songti SC",serif;margin:0 0 34px}
+    .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 45px}
+    .toc a{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:19px 0;border-top:1px solid rgba(255,255,255,.15);color:#fff;text-decoration:none}
+    .toc a:nth-last-child(-n+2){border-bottom:1px solid rgba(255,255,255,.15)}
+    .toc-num{font-family:Georgia,serif;color:#ff8195;font-size:20px}
+    .toc-name{font-weight:620}
+    .toc-tag{color:#aeb8cb;font-size:12px}
+    .exercise{min-height:100vh;padding:80px clamp(28px,6vw,90px);border-bottom:1px solid var(--line);scroll-margin-top:0}
+    .exercise:nth-of-type(even){background:rgba(255,255,255,.42)}
+    .chapter-head{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:start;gap:22px;margin-bottom:38px}
+    .chapter-no{font:600 54px/1 Georgia,serif;color:var(--coral)}
+    .chapter-kicker{font-size:12px;color:var(--blue);font-weight:750;letter-spacing:.14em}
+    h2{font:600 clamp(30px,4vw,50px)/1.18 Georgia,"Songti SC",serif;margin:7px 0 0;letter-spacing:-.02em}
+    .difficulty{color:var(--muted);font-size:13px;padding-top:8px;white-space:nowrap}
+    .stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:42px;align-items:start}
+    .visual{background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);padding:16px;min-height:390px;display:grid;align-items:center}
+    svg{display:block;width:100%;height:auto}
+    .axis{stroke:#9ca5b4;stroke-width:1.6}.grid{stroke:#e9e6df;stroke-width:1}.curve{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round}.curve2{fill:none;stroke:var(--coral);stroke-width:5;stroke-linecap:round}.guide{fill:none;stroke:#aab1bd;stroke-width:1.5;stroke-dasharray:7 7}.bound{fill:none;stroke:#9da7b7;stroke-width:2.5;stroke-dasharray:8 7}.arrow{fill:none;stroke:var(--coral);stroke-width:2.5}.open-dot{fill:var(--white);stroke:var(--blue);stroke-width:4}.solid-dot{fill:var(--coral);stroke:var(--white);stroke-width:3}.label{font:15px Inter,"Microsoft YaHei",sans-serif;fill:#5e6878}.strong-label{font:700 16px Inter,"Microsoft YaHei",sans-serif;fill:var(--ink)}
+    .question-panel{padding-top:6px}
+    .concepts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+    .tag{padding:4px 10px;border:1px solid #cfd5df;border-radius:99px;color:#586174;font-size:12px}
+    .prompt{font-size:20px;line-height:1.75;margin:0 0 13px}
+    .math{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+    .math sup,.math sub{font-size:.7em;line-height:0;position:relative}
+    .math sup{vertical-align:.62em}.math sub{vertical-align:-.24em}
+    .radical{display:inline-flex;align-items:flex-start;vertical-align:-.16em;line-height:1;white-space:nowrap}
+    .radical::before{content:"√";font-size:1.18em;line-height:1.02}
+    .radicand{display:inline-block;border-top:1.35px solid currentColor;margin-left:-.08em;padding:.06em .08em 0 .06em;line-height:1.02}
+    .frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:-.48em;line-height:1.05;margin:0 .08em;white-space:nowrap}
+    .frac>.num{display:block;border-bottom:1.15px solid currentColor;padding:0 .14em .06em}
+    .frac>.den{display:block;padding:.06em .14em 0}
+    .hint{margin:0 0 28px;color:var(--muted);font-size:14px;padding-left:15px;border-left:3px solid #ccd8ed}
+    .answer-label{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+    .steps{margin:12px 0 18px;padding:0;list-style:none}
+    .step{display:grid;grid-template-columns:32px 1fr;gap:10px;max-height:0;opacity:0;overflow:hidden;transform:translateY(7px);transition:max-height .4s ease,opacity .32s ease,transform .32s ease,padding .4s ease,border-color .4s ease;padding:0 0;border-bottom:1px solid transparent}
+    .step.visible{max-height:180px;opacity:1;transform:none;padding:13px 0;border-color:#ebe7df}
+    .step:last-child.visible{margin-top:9px;border:0;background:var(--coral-soft);padding:14px;border-radius:10px}
+    .step-no{font:600 15px/1.8 Georgia,serif;color:var(--coral)}
+    .step-text{font-size:15px;line-height:1.75}
+    .answer{font-size:19px;font-weight:750;color:#b63d56}
+    .controls{display:flex;align-items:center;gap:14px}
+    .reveal{border:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:8px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(23,35,60,.13)}
+    .reveal:hover{background:#263654}.reveal:disabled{background:#8c94a2;cursor:default;box-shadow:none}
+    .reset{border:0;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+    .footer{padding:90px clamp(30px,7vw,105px);background:#fff}
+    .footer h2{max-width:750px}.footer p{max-width:650px;color:var(--muted)}
+    @media (max-width:980px){
+      .shell{display:block}.side{position:sticky;top:0;height:auto;z-index:10;padding:12px 18px;border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px}.brand-mark{width:32px;height:32px}.side-note,.nav-title,.side nav,.book-progress{display:none}.hero{min-height:86vh}.toc{grid-template-columns:1fr}.toc a:nth-last-child(2){border-bottom:0}.stage{grid-template-columns:1fr}.visual{min-height:0}.question-panel{padding-top:0}
+    }
+    @media (max-width:620px){
+      body{font-size:16px}.hero,.intro,.exercise,.footer{padding-left:21px;padding-right:21px}.hero{padding-top:70px}.hero::after{font-size:62vw}.read-flow i{width:15px}.toc-tag{display:none}.chapter-head{grid-template-columns:52px 1fr}.chapter-no{font-size:40px}.difficulty{display:none}.stage{gap:25px}.visual{padding:6px}.prompt{font-size:18px}.reveal{flex:1}.exercise{padding-top:58px;padding-bottom:70px}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.step,.progress-bar{transition:none}}
+
+    /* A4 极简纸书模板 */
+    body{background:#ebeae6;color:#1c2433;font-size:16px;line-height:1.7}
+    .topline,.side,.hero::after,.chapter-kicker,.difficulty,.concepts,.hint,.answer-label,.grid,.read-flow{display:none!important}
+    .shell{display:block;max-width:none}
+    main{width:100%;padding:1px 0 28px}
+    .hero,.intro,.chapter-opening,.exercise,.footer{
+      width:min(calc(100% - 32px),210mm);
+      min-height:297mm;
+      margin:24px auto 0;
+      padding:23mm 20mm;
+      background:#fff;
+      color:var(--ink);
+      box-shadow:0 5px 22px rgba(25,31,44,.08);
+      border:0
+    }
+    .hero{display:flex;min-height:297mm;align-items:flex-start;justify-content:center;flex-direction:column}
+    .hero .eyebrow{color:#7b8494;font-size:11px;letter-spacing:.18em}
+    h1{font-size:66px;line-height:1.08;letter-spacing:-.035em;margin:20px 0 30px}
+    .lead{max-width:520px;font-size:18px;line-height:1.8;color:#596274}
+    .read-flow{margin-top:40px;color:#6d7583;font-size:13px}
+    .read-flow i{background:#d8dbe0;width:22px}
+    .hero-link{margin-top:48px;font-size:14px;border-bottom:1px solid #9da4ae}
+    .intro{display:flex;flex-direction:column;justify-content:center}
+    .intro h2{color:var(--ink);font-size:36px;margin-bottom:42px}
+    .toc{grid-template-columns:1fr;gap:0}
+    .toc a,.toc a:nth-last-child(-n+2){
+      grid-template-columns:42px 1fr;
+      padding:16px 0;
+      border-top:1px solid #e2e3e6;
+      border-bottom:0;
+      color:var(--ink)
+    }
+    .toc a:last-child{border-bottom:1px solid #e2e3e6}
+    .toc-num{color:#9a4a5b;font-size:17px}
+    .toc-name{font-weight:500}
+    .toc-tag{display:none}
+    .directory{display:grid;gap:30px}
+    .directory-chapter{display:grid;grid-template-columns:54px 1fr;gap:16px}
+    .directory-no{font:500 27px/1 Georgia,serif;color:#9a4a5b;padding-top:2px}
+    .directory-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:7px;border-bottom:1px solid #dfe1e5;font-size:18px;font-weight:600;color:inherit;text-decoration:none;transition:color .16s ease,border-color .16s ease}
+    .directory-title:hover{color:#9a4a5b;border-color:#c7a3ab}
+    .directory-title:focus-visible,.reveal:focus-visible,.reset:focus-visible{outline:2px solid #3568c0;outline-offset:3px}
+    .directory-range{font-size:12px;font-weight:400;color:#8a909b;white-space:nowrap}
+    .directory-groups{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px 22px;color:#596273;font-size:13px}
+    .directory-groups li{display:flex;justify-content:space-between;gap:10px}
+    .directory-groups span{color:#9298a2;white-space:nowrap}
+    .chapter-opening{display:flex;flex-direction:column;justify-content:center}
+    .chapter-opening .part-label{font-size:12px;letter-spacing:.16em;color:#9a4a5b;margin-bottom:22px}
+    .chapter-opening h2{font-size:46px;max-width:520px}
+    .chapter-opening p{max-width:500px;margin:24px 0 0;color:#687181;font-size:16px}
+    .exercise{display:block;scroll-margin-top:20px}
+    .exercise:nth-of-type(even){background:#fff}
+    .chapter-head{display:grid;grid-template-columns:56px 1fr;gap:12px;margin-bottom:23px;align-items:start}
+    .chapter-no{font-size:33px;color:#b1495e;padding-top:2px}
+    h2{font-size:30px;line-height:1.3;margin:0;font-weight:550}
+    .stage{display:block}
+    .visual{
+      min-height:0;
+      height:330px;
+      padding:0;
+      border:0;
+      background:#fff;
+      box-shadow:none;
+      display:grid;
+      place-items:center
+    }
+    .visual svg{width:100%;max-height:320px}
+    .axis{stroke:#a9afb9;stroke-width:1.35}
+    .guide{stroke:#c6cad1;stroke-width:1.2}
+    .curve,.curve2{stroke-width:4}
+    .question-panel{padding-top:19px;border-top:1px solid #e1e2e5}
+    .prompt{font-size:18px;line-height:1.8;margin:0 0 18px}
+    .steps{margin:0 0 18px}
+    .step.visible{max-height:115px;padding:9px 0}
+    .step:last-child.visible{margin-top:6px;padding:11px 12px;background:#faf4f5;border-radius:3px}
+    .step-text{font-size:14px;line-height:1.65}
+    .answer{font-size:16px;color:#9b3348}
+    .controls{justify-content:flex-start}
+    .reveal{padding:10px 18px;border-radius:2px;background:#202a3d;font-size:14px;box-shadow:none}
+    .reveal:hover{background:#303c52}
+    .reset{font-size:12px;color:#818896;text-decoration:none}
+    .footer{min-height:148.5mm;box-shadow:0 5px 22px rgba(25,31,44,.08);display:flex;flex-direction:column;justify-content:center}
+    .footer .eyebrow{color:#9b4b5c}
+    @media (max-width:720px){
+      main{padding-top:0}
+      .hero,.intro,.chapter-opening,.exercise,.footer{width:100%;min-height:auto;margin:0;padding:58px 24px;box-shadow:none;border-bottom:10px solid #ebeae6}
+      .hero,.intro{min-height:100vh}
+      h1{font-size:50px}
+      .chapter-head{grid-template-columns:48px 1fr}
+      .chapter-no{font-size:29px}
+      h2{font-size:25px}
+      .visual{height:auto;min-height:280px}
+      .visual svg{max-height:300px}
+      .directory-groups{grid-template-columns:1fr}
+      .directory-chapter{grid-template-columns:42px 1fr}
+      .chapter-opening{min-height:70vh}
+      .prompt{overflow-wrap:anywhere}
+      .math{font-size:1.02em}
+    }
+    @media print{
+      @page{size:A4 portrait;margin:0}
+      body{background:#fff}
+      main{padding:0}
+      .hero,.intro,.chapter-opening,.exercise,.footer{
+        width:210mm;
+        height:297mm;
+        min-height:297mm;
+        margin:0;
+        box-shadow:none;
+        break-after:page;
+        page-break-after:always;
+        overflow:hidden
+      }
+      .footer{break-after:auto;page-break-after:auto}
+    }
+  </style>
+<style id="site-back-style">
+.site-back{all:revert;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:14px 32px;background:#FFFFFF;border-bottom:1px solid #D3DEF1;font:400 20px/1.5 "Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;letter-spacing:.06em;position:relative;z-index:40}
+.site-back a{all:revert;box-sizing:border-box;display:inline-block;color:#1E3354;text-decoration:none;font:inherit;letter-spacing:inherit;padding:2px 0;border:0;background:none;width:auto;height:auto;border-radius:0;text-indent:0}
+.site-back a:hover{color:#2F6DB5;text-decoration:underline;text-underline-offset:6px;background:none}
+</style>
+</head>
+<body>
+<div class="site-back" id="site-back"><a href="../index.html">← 个人学习首页</a><a href="calculus.html">图解微积分 →</a></div>
+
+<div class="topline"></div>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="#cover"><span class="brand-mark">∫</span><span>图解微积分</span></a>
+    <p class="side-note">微积分 · 互动练习册<br>108 道核心题，每次只揭晓一步。</p>
+    <div class="nav-title">目录</div>
+    <nav>
+      <a href="#q1"><span>01</span><span>函数值与极限</span></a><a href="#q2"><span>02</span><span>左右极限</span></a>
+      <a href="#q3"><span>03</span><span>可去间断点</span></a><a href="#q4"><span>04</span><span>连续性参数</span></a>
+      <a href="#q5"><span>05</span><span>根式有理化</span></a><a href="#q6"><span>06</span><span>等价无穷小</span></a>
+      <a href="#q7"><span>07</span><span>夹逼定理</span></a><a href="#q8"><span>08</span><span>无穷极限</span></a>
+    </nav>
+    <div class="book-progress"><div class="progress-label"><span>已完成</span><b><span id="doneCount">0</span>/108</b></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div></div>
+  </aside>
+  <main>
+    <header class="hero" id="cover">
+      <div class="eyebrow">图解微积分 · 第一册</div>
+      <h1>图解微积分<br>练习册</h1>
+      <p class="lead">别急着看答案。先从图上判断“靠近哪里”，再让解析一行一行出现——把每一次点击，当成一次思考停顿。</p>
+      <a class="hero-link" href="#contents">开始练习 <span>↓</span></a>
+    </header>
+    <section class="intro" id="contents">
+      <h2>目录</h2>
+      <div class="directory">
+        <div class="directory-chapter"><div class="directory-no">01</div><div><a class="directory-title" href="#chapter1">函数 <span class="directory-range">第1–12题</span></a><ul class="directory-groups"><li>读懂函数 <span>1–3</span></li><li>图像变换 <span>4–5</span></li><li>分段函数 <span>6–7</span></li><li>复合函数 <span>8–9</span></li><li>反函数与可逆区间 <span>10–12</span></li></ul></div></div>
+        <div class="directory-chapter"><div class="directory-no">02</div><div><a class="directory-title" href="#chapter2">极限与连续 <span class="directory-range">第13–30题</span></a><ul class="directory-groups"><li>从图像理解极限 <span>13–15</span></li><li>常见极限计算 <span>16–20</span></li><li>极限法则与重要极限 <span>21–25</span></li><li>无穷远处的极限 <span>26</span></li><li>连续与间断 <span>27–28</span></li><li>ε–δ 证明 <span>29–30</span></li></ul></div></div>
+        <div class="directory-chapter"><div class="directory-no">03</div><div><a class="directory-title" href="#chapter3">导数 <span class="directory-range">第31–48题</span></a><ul class="directory-groups"><li>变化率与导数 <span>31–33</span></li><li>用定义求导 <span>34–35</span></li><li>基本求导法则 <span>36–39</span></li><li>链式法则 <span>40–42</span></li><li>隐函数、反函数与对数求导 <span>43–45</span></li><li>高阶导数与近似 <span>46–48</span></li></ul></div></div>
+        <div class="directory-chapter"><div class="directory-no">04</div><div><a class="directory-title" href="#chapter4">导数的应用 <span class="directory-range">第49–64题</span></a><ul class="directory-groups"><li>单调性与极值 <span>49–52</span></li><li>凹凸性与拐点 <span>53–55</span></li><li>函数图像分析 <span>56–58</span></li><li>最优化问题 <span>59–61</span></li><li>相关变化率 <span>62–63</span></li><li>洛必达法则 <span>64</span></li></ul></div></div>
+      </div>
+    </section>
+    <section class="intro">
+      <h2>目录</h2>
+      <div class="directory">
+        <div class="directory-chapter"><div class="directory-no">05</div><div><a class="directory-title" href="#chapter5">定积分 <span class="directory-range">第65–78题</span></a><ul class="directory-groups"><li>面积近似与黎曼和 <span>65–67</span></li><li>含义与性质 <span>68–70</span></li><li>微积分基本定理 <span>71–74</span></li><li>换元积分 <span>75–76</span></li><li>净变化与平均值 <span>77–78</span></li></ul></div></div>
+        <div class="directory-chapter"><div class="directory-no">06</div><div><a class="directory-title" href="#chapter6">积分方法 <span class="directory-range">第79–90题</span></a><ul class="directory-groups"><li>分部积分 <span>79–81</span></li><li>三角积分与换元 <span>82–85</span></li><li>部分分式 <span>86–87</span></li><li>反常积分 <span>88–89</span></li><li>数值积分 <span>90</span></li></ul></div></div>
+        <div class="directory-chapter"><div class="directory-no">07</div><div><a class="directory-title" href="#chapter7">积分的应用 <span class="directory-range">第91–100题</span></a><ul class="directory-groups"><li>平面面积 <span>91–92</span></li><li>旋转体体积 <span>93–95</span></li><li>弧长与曲面面积 <span>96–97</span></li><li>功、质量与质心 <span>98–100</span></li></ul></div></div>
+        <div class="directory-chapter"><div class="directory-no">08</div><div><a class="directory-title" href="#chapter8">微分方程 <span class="directory-range">第101–108题</span></a><ul class="directory-groups"><li>方向场与解曲线 <span>101–102</span></li><li>可分离变量方程 <span>103–104</span></li><li>增长与衰减 <span>105–106</span></li><li>Logistic 模型 <span>107–108</span></li></ul></div></div>
+      </div>
+    </section>
+    <section class="chapter-opening" id="chapter1">
+      <div class="part-label">第1章 · 12题</div>
+      <h2>函数</h2>
+      <p>从输入与输出开始，练习定义域、图像变换、分段函数、复合函数、反函数和可逆区间。</p>
+    </section>
+    <div id="functionQuestionMount"></div>
+    <section class="chapter-opening" id="chapter2">
+      <div class="part-label">第2章 · 18题</div>
+      <h2>第2章<br>极限与连续</h2>
+      <p>从图像判断到严格证明，完整练习极限计算、连续性、无穷远趋势和 ε–δ 语言。</p>
+    </section>
+
+    <section class="exercise" id="q1" data-exercise>
+      <div class="chapter-head"><div class="chapter-no">13</div><div><div class="chapter-kicker">FUNCTION VALUE ≠ LIMIT</div><h2>函数值与极限</h2></div><div class="difficulty">基础 · 高频</div></div>
+      <div class="stage">
+        <div class="visual"><svg viewBox="0 0 620 360" role="img" aria-label="直线在 x 等于 1 处有空心点，另有一个实心点">
+          <path class="grid" d="M80 70V305M170 70V305M260 70V305M350 70V305M440 70V305M530 70V305M55 100H565M55 160H565M55 220H565M55 280H565"/><path class="axis" d="M55 280H570M80 310V55"/><path class="guide" d="M350 280V165"/>
+          <path class="curve" d="M95 270L540 78"/><circle class="open-dot" cx="350" cy="160" r="9"/><circle class="solid-dot" cx="350" cy="92" r="9"/>
+          <path class="arrow" d="M270 205L333 168M430 125L367 153"/><text class="strong-label" x="365" y="92">f(1)=4</text><text class="strong-label" x="365" y="151">趋向 2</text><text class="label" x="344" y="303">1</text><text class="label" x="66" y="164">2</text>
+        </svg></div>
+        <div class="question-panel"><div class="concepts"><span class="tag">读图</span><span class="tag">函数值</span><span class="tag">双侧极限</span></div>
+          <p class="prompt">图中 <span class="math">f(1)=4</span>，求 <span class="math">lim<sub>x→1</sub> f(x)</span>。</p><p class="hint">先遮住那个实心点，只看曲线从左右两边要去哪里。</p>
+          <div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div>
+          <ol class="steps"><li class="step"><span class="step-no">1</span><span class="step-text">从左侧靠近 1，图像沿直线靠近 <span class="math">y=2</span>。</span></li><li class="step"><span class="step-no">2</span><span class="step-text">从右侧靠近 1，也靠近 <span class="math">y=2</span>。</span></li><li class="step"><span class="step-no">3</span><span class="step-text">两侧目标相同；点上的 <span class="math">f(1)=4</span> 不参与这次投票。</span></li><li class="step"><span class="step-no">4</span><span class="step-text answer">答案：<span class="math">lim<sub>x→1</sub> f(x)=2</span></span></li><li class="step"><span class="step-no">✓</span><span class="step-text"><b>一句话记住：</b>极限看附近，函数值看当天。</span></li></ol>
+          <div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="exercise" id="q2" data-exercise>
+      <div class="chapter-head"><div class="chapter-no">14</div><div><div class="chapter-kicker">ONE-SIDED LIMITS</div><h2>左极限与右极限</h2></div><div class="difficulty">基础 · 必考</div></div>
+      <div class="stage"><div class="visual"><svg viewBox="0 0 620 360" role="img" aria-label="左右两段函数在零点趋向不同高度">
+        <path class="grid" d="M80 70V305M190 70V305M300 70V305M410 70V305M520 70V305M55 100H565M55 160H565M55 220H565M55 280H565"/><path class="axis" d="M55 280H570M300 310V55"/><path class="curve" d="M80 275C150 260 220 235 290 215"/><path class="curve2" d="M310 120C390 100 470 88 550 78"/><circle class="open-dot" cx="300" cy="212" r="9"/><circle class="open-dot" style="stroke:var(--coral)" cx="300" cy="123" r="9"/><path class="arrow" d="M225 238L282 218M377 103L317 119"/><text class="strong-label" x="205" y="204">左 → 1</text><text class="strong-label" x="365" y="142">右 → 3</text><text class="label" x="291" y="304">0</text>
+      </svg></div><div class="question-panel"><div class="concepts"><span class="tag">左右极限</span><span class="tag">存在性</span></div><p class="prompt">根据图像，判断 <span class="math">lim<sub>x→0</sub> f(x)</span> 是否存在。</p><p class="hint">双侧极限成立，需要左右两边给出同一个答案。</p>
+        <div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps"><li class="step"><span class="step-no">1</span><span class="step-text">左侧靠近 0 时，函数值靠近 1。</span></li><li class="step"><span class="step-no">2</span><span class="step-text">右侧靠近 0 时，函数值靠近 3。</span></li><li class="step"><span class="step-no">3</span><span class="step-text"><span class="math">1≠3</span>，左右极限不相等。</span></li><li class="step"><span class="step-no">4</span><span class="step-text answer">答案：双侧极限不存在。</span></li><li class="step"><span class="step-no">✓</span><span class="step-text"><b>一句话记住：</b>左右必须碰头，双侧极限才存在。</span></li></ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div>
+      </div></div>
+    </section>
+
+    <section class="exercise" id="q3" data-exercise>
+      <div class="chapter-head"><div class="chapter-no">15</div><div><div class="chapter-kicker">REMOVABLE DISCONTINUITY</div><h2>可去间断点</h2></div><div class="difficulty">基础 · 高频</div></div>
+      <div class="stage"><div class="visual"><svg viewBox="0 0 620 360" role="img" aria-label="直线 y=x+1 在 x 等于 1 处有空洞">
+        <path class="grid" d="M80 70V305M170 70V305M260 70V305M350 70V305M440 70V305M530 70V305M55 100H565M55 160H565M55 220H565M55 280H565"/><path class="axis" d="M55 280H570M170 310V55"/><path class="curve" d="M80 290L535 70"/><circle class="open-dot" cx="350" cy="160" r="10"/><path class="guide" d="M350 280V160M170 160H350"/><text class="strong-label" x="367" y="154">缺一个点</text><text class="label" x="344" y="303">1</text><text class="label" x="151" y="165">2</text>
+      </svg></div><div class="question-panel"><div class="concepts"><span class="tag">0/0 型</span><span class="tag">因式分解</span><span class="tag">可去间断</span></div><p class="prompt">求 <span class="math">lim<sub>x→1</sub> (x²−1)/(x−1)</span>。</p><p class="hint">代入得到 0/0，只说明“现在还不能直接算”。</p>
+        <div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps"><li class="step"><span class="step-no">1</span><span class="step-text">分子分解：<span class="math">x²−1=(x−1)(x+1)</span>。</span></li><li class="step"><span class="step-no">2</span><span class="step-text">在 <span class="math">x≠1</span> 的附近，可约去 <span class="math">x−1</span>。</span></li><li class="step"><span class="step-no">3</span><span class="step-text">原式在 1 附近与 <span class="math">x+1</span> 完全相同。</span></li><li class="step"><span class="step-no">4</span><span class="step-text answer">答案：<span class="math">lim<sub>x→1</sub> (x²−1)/(x−1)=2</span></span></li><li class="step"><span class="step-no">✓</span><span class="step-text"><b>一句话记住：</b>一个空洞拦不住附近的趋势。</span></li></ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div>
+      </div></div>
+    </section>
+
+    <section class="exercise" id="q4" data-exercise>
+      <div class="chapter-head"><div class="chapter-no">16</div><div><div class="chapter-kicker">CONTINUITY PARAMETER</div><h2>用连续性确定参数</h2></div><div class="difficulty">进阶 · 高频</div></div>
+      <div class="stage"><div class="visual"><svg viewBox="0 0 620 360" role="img" aria-label="分段函数两段在接口处需要对齐">
+        <path class="grid" d="M80 70V305M170 70V305M260 70V305M350 70V305M440 70V305M530 70V305M55 100H565M55 160H565M55 220H565M55 280H565"/><path class="axis" d="M55 280H570M100 310V55"/><path class="curve" d="M95 270L340 205"/><circle class="open-dot" cx="350" cy="202" r="9"/><path class="curve2" d="M350 135Q425 95 550 70"/><circle class="solid-dot" cx="350" cy="135" r="9"/><path class="guide" d="M350 280V130"/><path class="arrow" d="M375 188L360 160"/><text class="strong-label" x="382" y="178">要连续，就对齐</text><text class="label" x="344" y="303">2</text>
+      </svg></div><div class="question-panel"><div class="concepts"><span class="tag">分段函数</span><span class="tag">连续</span><span class="tag">参数</span></div><p class="prompt">设 <span class="math">f(x)=ax+1 (x&lt;2)</span>，<span class="math">f(x)=x²−a (x≥2)</span>。若 <span class="math">f</span> 在 <span class="math">x=2</span> 连续，求 <span class="math">a</span>。</p><p class="hint">连续就是：左边靠近的高度＝右边靠近的高度＝点上的高度。</p>
+        <div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps"><li class="step"><span class="step-no">1</span><span class="step-text">左极限：<span class="math">2a+1</span>。</span></li><li class="step"><span class="step-no">2</span><span class="step-text">右极限与函数值：<span class="math">4−a</span>。</span></li><li class="step"><span class="step-no">3</span><span class="step-text">连续要求 <span class="math">2a+1=4−a</span>。</span></li><li class="step"><span class="step-no">4</span><span class="step-text answer">答案：<span class="math">a=1</span>。</span></li><li class="step"><span class="step-no">✓</span><span class="step-text"><b>一句话记住：</b>分段函数连续，先把接口两端焊平。</span></li></ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div>
+      </div></div>
+    </section>
+
+    <section class="exercise" id="q5" data-exercise>
+      <div class="chapter-head"><div class="chapter-no">17</div><div><div class="chapter-kicker">RATIONALIZATION</div><h2>根式极限与有理化</h2></div><div class="difficulty">基础 · 高频</div></div>
+      <div class="stage"><div class="visual"><svg viewBox="0 0 620 360" role="img" aria-label="根式商函数在 x 等于 1 附近趋向四分之一">
+        <path class="grid" d="M80 70V305M170 70V305M260 70V305M350 70V305M440 70V305M530 70V305M55 100H565M55 160H565M55 220H565M55 280H565"/><path class="axis" d="M55 280H570M100 310V55"/><path class="curve" d="M100 150C190 157 280 166 350 174C430 183 500 190 550 196"/><circle class="open-dot" cx="350" cy="174" r="9"/><path class="guide" d="M350 280V174M100 174H350"/><path class="arrow" d="M255 165L332 172M440 184L368 176"/><text class="strong-label" x="370" y="158">趋向 1/4</text><text class="label" x="344" y="303">1</text>
+      </svg></div><div class="question-panel"><div class="concepts"><span class="tag">根式</span><span class="tag">有理化</span><span class="tag">0/0 型</span></div><p class="prompt">求 <span class="math">lim<sub>x→1</sub> <span class="frac"><span class="num">√(x+3)−2</span><span class="den">x−1</span></span></span>。</p><p class="hint">遇到“两个根式相减”，共轭通常就在门口等你。</p>
+        <div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps"><li class="step"><span class="step-no">1</span><span class="step-text">分子分母同乘 <span class="math">√(x+3)+2</span>。</span></li><li class="step"><span class="step-no">2</span><span class="step-text">新分子变成 <span class="math">(x+3)−4=x−1</span>。</span></li><li class="step"><span class="step-no">3</span><span class="step-text">约去 <span class="math">x−1</span>，剩下 <span class="math"><span class="frac"><span class="num">1</span><span class="den">√(x+3)+2</span></span></span>。</span></li><li class="step"><span class="step-no">4</span><span class="step-text answer">答案：代入得 <span class="math">1/4</span>。</span></li><li class="step"><span class="step-no">✓</span><span class="step-text"><b>一句话记住：</b>0/0 是路牌，不是终点。</span></li></ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div>
+      </div></div>
+    </section>
+
+    <section class="exercise" id="q6" data-exercise>
+      <div class="chapter-head"><div class="chapter-no">18</div><div><div class="chapter-kicker">LOCAL LINEARITY</div><h2>三角函数的等价无穷小</h2></div><div class="difficulty">进阶 · 高频</div></div>
+      <div class="stage"><div class="visual"><svg viewBox="0 0 620 360" role="img" aria-label="正弦与正切曲线在原点附近近似直线">
+        <path class="grid" d="M80 70V305M170 70V305M260 70V305M350 70V305M440 70V305M530 70V305M55 100H565M55 160H565M55 220H565M55 280H565"/><path class="axis" d="M55 190H570M310 310V55"/><path class="curve" d="M75 278C165 245 240 204 310 190C380 176 455 135 545 102"/><path class="curve2" d="M75 250C160 225 235 202 310 190C385 178 460 155 545 130"/><path class="guide" d="M170 248L450 132M180 232L445 150"/><circle class="solid-dot" cx="310" cy="190" r="7"/><text class="strong-label" x="440" y="105">sin(3x)</text><text class="strong-label" x="450" y="155">tan(2x)</text><text class="label" x="319" y="211">0</text>
+      </svg></div><div class="question-panel"><div class="concepts"><span class="tag">等价无穷小</span><span class="tag">局部线性</span></div><p class="prompt">求 <span class="math">lim<sub>x→0</sub> sin(3x)/tan(2x)</span>。</p><p class="hint">在 0 附近，先把曲线当作自己的切线。</p>
+        <div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps"><li class="step"><span class="step-no">1</span><span class="step-text">当 <span class="math">x→0</span>，有 <span class="math">sin(3x)∼3x</span>。</span></li><li class="step"><span class="step-no">2</span><span class="step-text">同时 <span class="math">tan(2x)∼2x</span>。</span></li><li class="step"><span class="step-no">3</span><span class="step-text">原比值与 <span class="math">3x/(2x)</span> 有相同极限。</span></li><li class="step"><span class="step-no">4</span><span class="step-text answer">答案：<span class="math">3/2</span>。</span></li><li class="step"><span class="step-no">✓</span><span class="step-text"><b>一句话记住：</b>靠近 0，常见三角函数先亮出线性底牌。</span></li></ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div>
+      </div></div>
+    </section>
+
+    <section class="exercise" id="q7" data-exercise>
+      <div class="chapter-head"><div class="chapter-no">19</div><div><div class="chapter-kicker">SQUEEZE THEOREM</div><h2>用夹逼定理求极限</h2></div><div class="difficulty">进阶 · 经典</div></div>
+      <div class="stage"><div class="visual"><svg id="squeezeSvg" viewBox="0 0 620 360" role="img" aria-label="振荡曲线被上下两条抛物线夹住">
+        <path class="grid" d="M80 70V305M170 70V305M260 70V305M350 70V305M440 70V305M530 70V305M55 100H565M55 160H565M55 220H565M55 280H565"/><path class="axis" d="M55 190H570M310 310V55"/><path class="bound" d="M80 80Q310 190 540 80"/><path class="bound" d="M80 300Q310 190 540 300"/><path id="oscillation" class="curve2" d=""/><circle class="solid-dot" cx="310" cy="190" r="6"/><text class="strong-label" x="455" y="87">y=x²</text><text class="strong-label" x="445" y="290">y=−x²</text><text class="label" x="320" y="210">0</text>
+      </svg></div><div class="question-panel"><div class="concepts"><span class="tag">夹逼定理</span><span class="tag">振荡</span><span class="tag">估计</span></div><p class="prompt">求 <span class="math">lim<sub>x→0</sub> x²sin(1/x)</span>。</p><p class="hint">算不出 <span class="math">sin(1/x)</span> 的走向，就控制它能跑多远。</p>
+        <div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps"><li class="step"><span class="step-no">1</span><span class="step-text">因为 <span class="math">−1≤sin(1/x)≤1</span>。</span></li><li class="step"><span class="step-no">2</span><span class="step-text">乘以非负的 <span class="math">x²</span>：<span class="math">−x²≤x²sin(1/x)≤x²</span>。</span></li><li class="step"><span class="step-no">3</span><span class="step-text">上下两堵墙在 <span class="math">x→0</span> 时都趋向 0。</span></li><li class="step"><span class="step-no">4</span><span class="step-text answer">答案：由夹逼定理，极限为 0。</span></li><li class="step"><span class="step-no">✓</span><span class="step-text"><b>一句话记住：</b>振荡不可怕，只要振幅缩到零。</span></li></ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div>
+      </div></div>
+    </section>
+
+    <section class="exercise" id="q8" data-exercise>
+      <div class="chapter-head"><div class="chapter-no">20</div><div><div class="chapter-kicker">INFINITE LIMITS</div><h2>无穷极限的左右方向</h2></div><div class="difficulty">基础 · 易错</div></div>
+      <div class="stage"><div class="visual"><svg viewBox="0 0 620 360" role="img" aria-label="双曲线在 x 等于 1 两侧分别趋向负无穷和正无穷">
+        <path class="grid" d="M80 70V305M170 70V305M260 70V305M350 70V305M440 70V305M530 70V305M55 100H565M55 160H565M55 220H565M55 280H565"/><path class="axis" d="M55 190H570M150 310V55"/><path class="guide" d="M350 55V310"/><path class="curve" d="M165 228C240 240 305 270 338 305"/><path class="curve2" d="M362 62C395 105 455 145 550 158"/><path class="arrow" d="M325 276L340 303M376 93L361 64"/><text class="strong-label" x="245" y="277">左 → −∞</text><text class="strong-label" x="390" y="90">右 → +∞</text><text class="label" x="344" y="211">1</text><text class="label" x="360" y="328">竖直渐近线</text>
+      </svg></div><div class="question-panel"><div class="concepts"><span class="tag">无穷极限</span><span class="tag">单侧方向</span></div><p class="prompt">判断 <span class="math">lim<sub>x→1</sub> 1/(x−1)</span> 是否存在。</p><p class="hint">“绝对值都很大”还不够，方向也必须一致。</p>
+        <div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps"><li class="step"><span class="step-no">1</span><span class="step-text"><span class="math">x→1⁻</span> 时，分母是很小的负数，所以趋向 <span class="math">−∞</span>。</span></li><li class="step"><span class="step-no">2</span><span class="step-text"><span class="math">x→1⁺</span> 时，分母是很小的正数，所以趋向 <span class="math">+∞</span>。</span></li><li class="step"><span class="step-no">3</span><span class="step-text">左右方向相反，不能合并成一个双侧极限。</span></li><li class="step"><span class="step-no">4</span><span class="step-text answer">答案：双侧极限不存在。</span></li><li class="step"><span class="step-no">✓</span><span class="step-text"><b>一句话记住：</b>正无穷和负无穷不是“差不多”。</span></li></ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div>
+      </div></div>
+    </section>
+    <div id="limitMoreMount"></div>
+    <section class="chapter-opening" id="chapter3">
+      <div class="part-label">第3章 · 18题</div>
+      <h2>导数</h2>
+      <p>从“某一瞬间变化得多快”出发，逐步掌握导数定义、基本求导法则、链式法则、隐函数求导与局部近似。</p>
+    </section>
+    <div id="derivativeMount"></div>
+    <section class="chapter-opening" id="chapter4">
+      <div class="part-label">第4章 · 16题</div>
+      <h2>导数的应用</h2>
+      <p>把导数从计算工具变成分析工具：判断升降与弯曲，寻找最值，解决变化率问题，并处理未定式极限。</p>
+    </section>
+    <div id="derivativeApplicationsMount"></div>
+    <section class="chapter-opening" id="chapter5">
+      <div class="part-label">第5章 · 14题</div>
+      <h2>定积分</h2>
+      <p>从小矩形累加开始，理解带符号面积与净变化，再用微积分基本定理连接“累积”和“变化率”。</p>
+    </section>
+    <div id="definiteIntegralMount"></div>
+    <section class="chapter-opening" id="chapter6">
+      <div class="part-label">第6章 · 12题</div>
+      <h2>积分方法</h2>
+      <p>积分没有一条万能公式。本章练习辨认结构：乘积、三角幂、根式、有理分式、无穷区间和数值近似。</p>
+    </section>
+    <div id="integrationMethodsMount"></div>
+    <section class="chapter-opening" id="chapter7">
+      <div class="part-label">第7章 · 10题</div>
+      <h2>积分的应用</h2>
+      <p>先选一个微小部分，再把它累加起来：面积、体积、弧长、曲面面积、功、质量与质心都遵循同一个思路。</p>
+    </section>
+    <div id="integralApplicationsMount"></div>
+    <section class="chapter-opening" id="chapter8">
+      <div class="part-label">第8章 · 8题</div>
+      <h2>微分方程</h2>
+      <p>微分方程给出的不是函数值，而是函数应该怎样变化。本章从方向场出发，练习分离变量、增长衰减与 Logistic 模型。</p>
+    </section>
+    <div id="differentialEquationsMount"></div>
+    <footer class="footer"><div class="eyebrow">全册完成</div><h2>从函数，到变化，再到累积。</h2><p>全书共8章、108题。每道题都配有图解，并可通过点击逐行展开解析。</p></footer>
+  </main>
+</div>
+<script>
+  const functionQuestions=[
+    {
+      n:'01',title:'判断一个关系是否为函数',
+      prompt:'下图给出从集合 <span class="math">A</span> 到集合 <span class="math">B</span> 的对应关系。它是否构成函数？',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="集合A中的三个元素分别对应集合B中的一个元素"><text class="strong-label" x="145" y="55">A</text><text class="strong-label" x="455" y="55">B</text><ellipse class="guide" cx="155" cy="185" rx="90" ry="125"/><ellipse class="guide" cx="465" cy="185" rx="90" ry="125"/><circle class="solid-dot" cx="155" cy="115" r="7"/><circle class="solid-dot" cx="155" cy="185" r="7"/><circle class="solid-dot" cx="155" cy="255" r="7"/><circle class="open-dot" cx="465" cy="125" r="7"/><circle class="open-dot" cx="465" cy="205" r="7"/><path class="curve" d="M165 115L450 125M165 185L450 205M165 255L450 205"/><text class="label" x="125" y="120">1</text><text class="label" x="125" y="190">2</text><text class="label" x="125" y="260">3</text><text class="label" x="482" y="130">a</text><text class="label" x="482" y="210">b</text></svg>',
+      steps:['检查定义域中的元素 1：它只有一个对应值 a。','元素 2 只有一个对应值 b。','元素 3 也只有一个对应值 b；不同输入可以得到相同输出。','答案：这个关系构成函数。','关键：定义域中的每个输入都必须有且只有一个输出。']
+    },
+    {
+      n:'02',title:'由公式确定定义域',
+      prompt:'求函数 <span class="math">f(x)=<span class="frac"><span class="num">√(2x−1)</span><span class="den">x−3</span></span></span> 的定义域。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="数轴上二分之一到三以及三右侧的允许区间"><path class="axis" d="M70 190H555"/><path class="curve" d="M235 190H390M410 190H545"/><circle class="solid-dot" cx="235" cy="190" r="8"/><circle class="open-dot" cx="400" cy="190" r="9"/><text class="strong-label" x="214" y="230">1/2</text><text class="strong-label" x="393" y="230">3</text><text class="label" x="177" y="145">根号要求 ≥ 0</text><text class="label" x="370" y="285">分母要求 ≠ 0</text></svg>',
+      steps:['根号内必须非负：<span class="math">2x−1≥0</span>。','因此 <span class="math">x≥1/2</span>。','分母不能为零，所以 <span class="math">x≠3</span>。','答案：<span class="math">[1/2,3)∪(3,+∞)</span>。','关键：定义域要同时满足公式中所有限制。']
+    },
+    {
+      n:'03',title:'从图像读取函数信息',
+      prompt:'根据图像，求 <span class="math">f(−2)</span>、函数的零点，以及图中所示区间上的最大值。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="一条折线函数图像"><path class="axis" d="M65 245H565M310 315V55"/><path class="curve" d="M95 270L190 135L310 245L430 85L540 205"/><circle class="solid-dot" cx="190" cy="135" r="7"/><circle class="solid-dot" cx="430" cy="85" r="7"/><path class="guide" d="M190 245V135M430 245V85"/><text class="label" x="179" y="270">−2</text><text class="label" x="420" y="270">2</text><text class="strong-label" x="445" y="82">最大值 4</text></svg>',
+      steps:['在 <span class="math">x=−2</span> 处向上找到图像，读得 <span class="math">f(−2)=3</span>。','零点是图像与 x 轴的交点。','图中交点对应 <span class="math">x=0</span>。','最高点的纵坐标为 4，所以最大值为 4。','关键：函数值读纵坐标，零点读横坐标，最值比较高度。']
+    },
+    {
+      n:'04',title:'抛物线的平移',
+      prompt:'由 <span class="math">y=x²</span> 怎样得到 <span class="math">y=(x−2)²+1</span>？并写出新顶点。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="两条形状相同但位置不同的抛物线"><path class="axis" d="M60 290H570M215 320V55"/><path class="guide" d="M365 290V210M215 210H365"/><path class="curve" d="M95 90Q215 330 335 90"/><path class="curve2" d="M245 10Q365 250 485 10"/><circle class="solid-dot" cx="215" cy="290" r="6"/><circle class="solid-dot" cx="365" cy="210" r="7"/><text class="label" x="105" y="75">y=x²</text><text class="strong-label" x="390" y="190">(2,1)</text><path class="arrow" d="M235 275L345 220"/></svg>',
+      steps:['括号中的 <span class="math">x−2</span> 表示图像向右平移 2。','外面的 <span class="math">+1</span> 表示图像向上平移 1。','形状和开口方向都不改变。','答案：先右移 2，再上移 1；新顶点为 <span class="math">(2,1)</span>。','关键：横向变化看括号内部，方向与符号相反。']
+    },
+    {
+      n:'05',title:'伸缩与翻折',
+      prompt:'说明函数 <span class="math">y=−2√(x+1)</span> 如何由 <span class="math">y=√x</span> 变换得到。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="平方根函数经过左移、纵向拉伸和关于x轴翻折"><path class="axis" d="M65 175H570M180 315V50"/><path class="curve" d="M180 175Q285 95 520 65"/><path class="curve2" d="M95 175Q230 285 500 320"/><circle class="solid-dot" cx="180" cy="175" r="6"/><circle class="solid-dot" cx="95" cy="175" r="7"/><text class="label" x="430" y="55">原函数</text><text class="strong-label" x="385" y="302">变换后</text></svg>',
+      steps:['<span class="math">x+1</span> 使图像向左平移 1。','系数 2 使所有纵坐标扩大为原来的 2 倍。','负号使图像关于 x 轴翻折。','答案：左移 1，纵向拉伸 2 倍，再关于 x 轴翻折。','关键：先识别输入的变化，再处理函数外部的变化。']
+    },
+    {
+      n:'06',title:'计算分段函数的函数值',
+      prompt:'设 <span class="math">f(x)=x+2</span>（<span class="math">x&lt;0</span>），<span class="math">f(x)=x²</span>（<span class="math">x≥0</span>）。求 <span class="math">f(−1),f(0),f(2)</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="由直线和抛物线组成的分段函数"><path class="axis" d="M60 270H570M300 320V55"/><path class="curve" d="M90 285L290 145"/><circle class="open-dot" cx="300" cy="138" r="9"/><path class="curve2" d="M300 270Q390 265 520 80"/><circle class="solid-dot" cx="300" cy="270" r="8"/><text class="label" x="105" y="265">x+2</text><text class="label" x="440" y="110">x²</text></svg>',
+      steps:['<span class="math">−1&lt;0</span>，使用第一段：<span class="math">f(−1)=−1+2=1</span>。','<span class="math">0≥0</span>，使用第二段：<span class="math">f(0)=0</span>。','<span class="math">2≥0</span>，仍使用第二段。','答案：<span class="math">f(−1)=1，f(0)=0，f(2)=4</span>。','关键：先判断输入属于哪个区间，再代入对应公式。']
+    },
+    {
+      n:'07',title:'画出分段函数的端点',
+      prompt:'画出 <span class="math">f(x)=1</span>（<span class="math">x≤1</span>），<span class="math">f(x)=x+1</span>（<span class="math">x&gt;1</span>），重点标出 <span class="math">x=1</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="分段函数在x等于1处分别有实心点和空心点"><path class="axis" d="M60 275H570M155 320V55"/><path class="curve" d="M75 205H350"/><circle class="solid-dot" cx="350" cy="205" r="9"/><path class="curve2" d="M350 138L540 70"/><circle class="open-dot" style="stroke:var(--coral)" cx="350" cy="138" r="10"/><path class="guide" d="M350 275V138"/><text class="strong-label" x="339" y="300">1</text><text class="label" x="90" y="190">y=1</text><text class="label" x="470" y="105">y=x+1</text></svg>',
+      steps:['第一段包含 <span class="math">x=1</span>，因此在 <span class="math">(1,1)</span> 画实心点。','第二段要求 <span class="math">x&gt;1</span>，端点不包含 1。','把 <span class="math">x=1</span> 代入第二段得到 2，所以在 <span class="math">(1,2)</span> 画空心点。','图像在 <span class="math">x=1</span> 处发生跳跃。','关键：≤、≥ 对应实心点；&lt;、&gt; 对应空心点。']
+    },
+    {
+      n:'08',title:'比较两个复合函数',
+      prompt:'设 <span class="math">f(x)=2x+1</span>，<span class="math">g(x)=x²</span>。分别求 <span class="math">(f∘g)(x)</span> 和 <span class="math">(g∘f)(x)</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="两个顺序不同的函数机器"><rect x="95" y="85" width="150" height="70" rx="8" fill="none" stroke="var(--blue)" stroke-width="3"/><rect x="375" y="85" width="150" height="70" rx="8" fill="none" stroke="var(--coral)" stroke-width="3"/><text class="strong-label" x="130" y="128">g：平方</text><text class="strong-label" x="405" y="128">f：×2+1</text><path class="curve" d="M40 120H90M250 120H370M530 120H580"/><rect x="95" y="220" width="150" height="70" rx="8" fill="none" stroke="var(--coral)" stroke-width="3"/><rect x="375" y="220" width="150" height="70" rx="8" fill="none" stroke="var(--blue)" stroke-width="3"/><text class="strong-label" x="125" y="263">f：×2+1</text><text class="strong-label" x="412" y="263">g：平方</text><path class="curve2" d="M40 255H90M250 255H370M530 255H580"/></svg>',
+      steps:['<span class="math">f∘g</span> 表示先做 g，再做 f。','所以 <span class="math">(f∘g)(x)=f(x²)=2x²+1</span>。','<span class="math">g∘f</span> 表示先做 f，再做 g。','答案：<span class="math">(g∘f)(x)=(2x+1)²</span>，两者通常不相等。','关键：复合函数的顺序不能交换。']
+    },
+    {
+      n:'09',title:'确定复合函数的定义域',
+      prompt:'设 <span class="math">f(u)=√u</span>，<span class="math">g(x)=1−x²</span>。求 <span class="math">(f∘g)(x)</span> 的定义域。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="一减x平方必须落在非负数范围"><rect x="80" y="110" width="160" height="75" rx="8" fill="none" stroke="var(--blue)" stroke-width="3"/><rect x="380" y="110" width="160" height="75" rx="8" fill="none" stroke="var(--coral)" stroke-width="3"/><text class="strong-label" x="112" y="154">g(x)=1−x²</text><text class="strong-label" x="412" y="154">f：取平方根</text><path class="curve" d="M245 148H375"/><path class="axis" d="M100 270H520"/><path class="curve2" d="M245 270H375"/><circle class="solid-dot" cx="245" cy="270" r="8"/><circle class="solid-dot" cx="375" cy="270" r="8"/><text class="label" x="235" y="300">−1</text><text class="label" x="369" y="300">1</text></svg>',
+      steps:['复合函数为 <span class="math">√(1−x²)</span>。','平方根要求内部非负：<span class="math">1−x²≥0</span>。','等价于 <span class="math">x²≤1</span>。','答案：定义域为 <span class="math">[−1,1]</span>。','关键：中间结果必须落在外层函数的定义域内。']
+    },
+    {
+      n:'10',title:'从对应关系理解反函数',
+      prompt:'已知 <span class="math">f(1)=a，f(2)=b，f(3)=c</span>。写出反函数在 <span class="math">a,b,c</span> 处的值。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="函数和反函数的箭头方向相反"><text class="strong-label" x="140" y="55">输入</text><text class="strong-label" x="450" y="55">输出</text><circle class="solid-dot" cx="155" cy="115" r="7"/><circle class="solid-dot" cx="155" cy="185" r="7"/><circle class="solid-dot" cx="155" cy="255" r="7"/><circle class="open-dot" cx="465" cy="115" r="7"/><circle class="open-dot" cx="465" cy="185" r="7"/><circle class="open-dot" cx="465" cy="255" r="7"/><path class="curve" d="M168 115H452M168 185H452M168 255H452"/><path class="arrow" d="M440 95L180 95M440 165L180 165M440 235L180 235"/><text class="label" x="125" y="120">1</text><text class="label" x="125" y="190">2</text><text class="label" x="125" y="260">3</text><text class="label" x="485" y="120">a</text><text class="label" x="485" y="190">b</text><text class="label" x="485" y="260">c</text></svg>',
+      steps:['反函数把原函数的输入和输出交换。','因为 <span class="math">f(1)=a</span>，所以 <span class="math">f⁻¹(a)=1</span>。','同理，<span class="math">f⁻¹(b)=2</span>。','答案：<span class="math">f⁻¹(a)=1，f⁻¹(b)=2，f⁻¹(c)=3</span>。','关键：反函数不是倒数，而是把映射方向反过来。']
+    },
+    {
+      n:'11',title:'求一次函数的反函数',
+      prompt:'求 <span class="math">f(x)=(2x−3)/5</span> 的反函数。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="函数与反函数图像关于直线y等于x对称"><path class="axis" d="M60 290H570M120 325V45"/><path class="guide" d="M80 310L520 55"/><path class="curve" d="M95 285L540 155"/><path class="curve2" d="M170 320L360 45"/><text class="label" x="485" y="78">y=x</text><text class="strong-label" x="430" y="147">f</text><text class="strong-label" x="325" y="76">f⁻¹</text></svg>',
+      steps:['先写成 <span class="math">y=(2x−3)/5</span>。','交换 x 与 y：<span class="math">x=(2y−3)/5</span>。','解出 y：<span class="math">5x=2y−3</span>，所以 <span class="math">2y=5x+3</span>。','答案：<span class="math">f⁻¹(x)=(5x+3)/2</span>。','关键：交换变量后必须重新把输出变量解出来。']
+    },
+    {
+      n:'12',title:'限制定义域后得到反函数',
+      prompt:'为什么 <span class="math">f(x)=x²</span> 在实数范围内没有反函数？怎样限制定义域使它可逆？',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="抛物线不能通过水平线检验，限制为右半支后可以"><path class="axis" d="M60 300H570M310 325V45"/><path class="curve" d="M95 65Q310 500 525 65"/><path class="arrow" d="M80 145H540"/><circle class="solid-dot" cx="205" cy="145" r="7"/><circle class="solid-dot" cx="415" cy="145" r="7"/><path class="curve2" d="M310 300Q400 135 525 65"/><text class="label" x="90" y="130">同一条水平线交两次</text><text class="strong-label" x="410" y="250">保留 x≥0</text></svg>',
+      steps:['在实数范围内，<span class="math">f(2)=f(−2)=4</span>。','同一个输出 4 对应两个输入，因此反向关系不能确定唯一输出。','限制定义域为 <span class="math">[0,+∞)</span> 后，函数严格递增。','此时反函数为 <span class="math">f⁻¹(x)=√x</span>，定义域也是 <span class="math">[0,+∞)</span>。','关键：可逆的本质是不同输入不能得到相同输出。']
+    }
+  ];
+  const functionMount=document.getElementById('functionQuestionMount');
+  functionMount.innerHTML=functionQuestions.map(q=>{
+    const stepHtml=q.steps.map((s,i)=>'<li class="step"><span class="step-no">'+(i===4?'✓':i+1)+'</span><span class="step-text'+(i===3?' answer':'')+'">'+s+'</span></li>').join('');
+    return '<section class="exercise" id="f'+q.n+'" data-exercise><div class="chapter-head"><div class="chapter-no">'+q.n+'</div><div><h2>'+q.title+'</h2></div></div><div class="stage"><div class="visual">'+q.svg+'</div><div class="question-panel"><p class="prompt">'+q.prompt+'</p><div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps">'+stepHtml+'</ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div></div></div></section>';
+  }).join('');
+  const limitQuestionsMore=[
+    {
+      n:'21',title:'直接代入与极限法则',
+      prompt:'求 <span class="math">lim<sub>x→2</sub>(x²+3x−1)</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="连续曲线在x等于2处经过点九"><path class="axis" d="M60 295H570M150 325V45"/><path class="curve" d="M75 300Q230 280 330 210T545 55"/><path class="guide" d="M330 295V210M150 210H330"/><circle class="solid-dot" cx="330" cy="210" r="8"/><text class="strong-label" x="346" y="203">(2,9)</text><text class="label" x="322" y="318">2</text></svg>',
+      steps:['多项式在所有实数处都连续。','因此极限可以直接代入 <span class="math">x=2</span>。','计算：<span class="math">2²+3·2−1=4+6−1</span>。','答案：极限为 <span class="math">9</span>。','关键：连续函数在该点的极限等于函数值。']
+    },
+    {
+      n:'22',title:'组合使用极限法则',
+      prompt:'已知 <span class="math">lim f(x)=2</span>，<span class="math">lim g(x)=−1</span>。求 <span class="math">lim[3f(x)−g(x)²]</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="两个函数极限经过代数运算组合"><rect x="70" y="90" width="155" height="70" rx="8" fill="none" stroke="var(--blue)" stroke-width="3"/><rect x="70" y="220" width="155" height="70" rx="8" fill="none" stroke="var(--coral)" stroke-width="3"/><text class="strong-label" x="108" y="132">f(x) → 2</text><text class="strong-label" x="103" y="262">g(x) → −1</text><path class="curve" d="M230 125H365M230 255H365"/><rect x="370" y="140" width="180" height="85" rx="8" fill="none" stroke="var(--ink)" stroke-width="2"/><text class="strong-label" x="405" y="190">3f − g²</text></svg>',
+      steps:['常数倍法则给出 <span class="math">lim 3f(x)=3·2=6</span>。','乘方法则给出 <span class="math">lim g(x)²=(−1)²=1</span>。','再使用差的极限法则。','答案：<span class="math">6−1=5</span>。','关键：先分别取极限，再按照原来的代数运算组合。']
+    },
+    {
+      n:'23',title:'利用基本三角极限',
+      prompt:'求 <span class="math">lim<sub>x→0</sub> sin(5x)/x</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="正弦曲线在原点附近与斜率为五的直线接近"><path class="axis" d="M60 190H570M310 320V45"/><path class="curve" d="M90 285C175 250 245 210 310 190C375 170 445 130 530 95"/><path class="guide" d="M105 285L520 95"/><circle class="solid-dot" cx="310" cy="190" r="7"/><text class="strong-label" x="430" y="112">局部斜率 5</text></svg>',
+      steps:['把式子改写为 <span class="math">5·sin(5x)/(5x)</span>。','当 <span class="math">x→0</span> 时，<span class="math">5x→0</span>。','使用基本极限 <span class="math">lim<sub>u→0</sub> sin u/u=1</span>。','答案：<span class="math">5·1=5</span>。','关键：主动凑出 <span class="math">sin u/u</span> 的标准形式。']
+    },
+    {
+      n:'24',title:'由恒等式化出重要极限',
+      prompt:'求 <span class="math">lim<sub>x→0</sub>(1−cos x)/x²</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="一减余弦在零附近与二分之一x平方接近"><path class="axis" d="M60 285H570M310 315V55"/><path class="curve" d="M90 90Q310 285 530 90"/><path class="curve2" d="M90 105Q310 285 530 105"/><text class="label" x="420" y="78">1−cos x</text><text class="strong-label" x="420" y="125">x²/2</text></svg>',
+      steps:['使用恒等式 <span class="math">1−cos x=2sin²(x/2)</span>。','原式变为 <span class="math">½[sin(x/2)/(x/2)]²</span>。','括号中的比值趋向 1。','答案：极限为 <span class="math">1/2</span>。','关键：三角恒等式可以把陌生形式化成基本极限。']
+    },
+    {
+      n:'25',title:'指数函数的基本极限',
+      prompt:'求 <span class="math">lim<sub>x→0</sub>(eˣ−1)/x</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="指数函数在零点附近与切线一加x接近"><path class="axis" d="M60 270H570M260 320V45"/><path class="curve" d="M80 255C180 245 260 220 330 175C415 120 485 60 540 35"/><path class="guide" d="M90 285L525 75"/><circle class="solid-dot" cx="260" cy="220" r="7"/><text class="label" x="420" y="62">y=eˣ</text><text class="strong-label" x="430" y="118">切线 y=1+x</text></svg>',
+      steps:['这个比值是指数函数在 0 点的差商。','因为 <span class="math">e⁰=1</span>，分子正是 <span class="math">eˣ−e⁰</span>。','极限等于指数函数在 0 点的导数。','答案：<span class="math">(eˣ)′|<sub>x=0</sub>=e⁰=1</span>。','关键：重要极限也可以理解为某个函数的局部斜率。']
+    },
+    {
+      n:'26',title:'无穷远处的有理函数极限',
+      prompt:'求 <span class="math">lim<sub>x→∞</sub>(3x²−x)/(2x²+5)</span>，并写出水平渐近线。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="有理函数逐渐靠近水平直线三分之二的倒数即二分之三"><path class="axis" d="M60 285H570M100 315V55"/><path class="guide" d="M65 125H565"/><path class="curve" d="M115 245C200 185 300 145 545 128"/><text class="strong-label" x="430" y="112">y=3/2</text><path class="arrow" d="M455 135L535 129"/></svg>',
+      steps:['分子分母同时除以最高次幂 <span class="math">x²</span>。','得到 <span class="math">(3−1/x)/(2+5/x²)</span>。','当 <span class="math">x→∞</span>，有 <span class="math">1/x→0</span>、<span class="math">1/x²→0</span>。','答案：极限为 <span class="math">3/2</span>，水平渐近线是 <span class="math">y=3/2</span>。','关键：分子分母同次数时，极限由最高次项系数之比决定。']
+    },
+    {
+      n:'27',title:'辨认三类常见间断点',
+      prompt:'观察三个小图，依次判断它们属于可去间断、跳跃间断还是无穷间断。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="可去间断、跳跃间断和无穷间断的三个图"><path class="axis" d="M35 180H195M115 300V55M230 180H390M310 300V55M425 180H585M505 300V55"/><path class="curve" d="M45 245L185 105"/><circle class="open-dot" cx="115" cy="175" r="8"/><path class="curve" d="M240 235L300 195"/><path class="curve2" d="M320 120L380 85"/><circle class="open-dot" cx="310" cy="190" r="7"/><circle class="open-dot" style="stroke:var(--coral)" cx="310" cy="125" r="7"/><path class="guide" d="M505 55V300"/><path class="curve" d="M435 225C465 235 485 260 497 295"/><path class="curve2" d="M513 65C530 100 550 130 575 140"/><text class="strong-label" x="90" y="330">A</text><text class="strong-label" x="290" y="330">B</text><text class="strong-label" x="485" y="330">C</text></svg>',
+      steps:['A 的左右极限相同，但该点缺失，因此是可去间断。','B 的左右极限都是有限值，但二者不相等。','所以 B 是跳跃间断。','C 在该点附近无界，因此是无穷间断。','关键：先比较左右趋势，再判断极限是有限还是无界。']
+    },
+    {
+      n:'28',title:'用介值定理判断零点存在',
+      prompt:'证明方程 <span class="math">x³+x−1=0</span> 在区间 <span class="math">(0,1)</span> 内至少有一个实根。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="连续曲线在零和一之间穿过x轴"><path class="axis" d="M60 205H570M125 315V45"/><path class="curve" d="M85 270C185 255 270 225 350 175C425 130 490 75 545 35"/><circle class="solid-dot" cx="125" cy="260" r="7"/><circle class="solid-dot" cx="500" cy="80" r="7"/><circle class="open-dot" cx="330" cy="205" r="8"/><text class="label" x="110" y="292">f(0)=−1</text><text class="label" x="470" y="65">f(1)=1</text></svg>',
+      steps:['令 <span class="math">f(x)=x³+x−1</span>，它是多项式，所以在 <span class="math">[0,1]</span> 上连续。','计算 <span class="math">f(0)=−1&lt;0</span>。','计算 <span class="math">f(1)=1&gt;0</span>。','由介值定理，存在 <span class="math">c∈(0,1)</span> 使 <span class="math">f(c)=0</span>。','关键：连续函数从负值变到正值，途中必然经过 0。']
+    },
+    {
+      n:'29',title:'线性函数的 ε–δ 证明',
+      prompt:'用 ε–δ 定义证明 <span class="math">lim<sub>x→3</sub>(2x+1)=7</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="线性函数上的输入区间映射为输出区间"><path class="axis" d="M60 285H570M100 320V45"/><path class="curve" d="M85 300L540 60"/><path class="guide" d="M310 285V175M100 175H310M255 285V205M365 285V145M100 145H365M100 205H255"/><rect x="255" y="145" width="110" height="60" fill="rgba(53,104,192,.08)" stroke="none"/><text class="strong-label" x="296" y="312">3</text><text class="strong-label" x="72" y="180">7</text><text class="label" x="268" y="135">δ 控制输入</text><text class="label" x="372" y="176">ε 控制输出</text></svg>',
+      steps:['目标是让 <span class="math">|(2x+1)−7|&lt;ε</span>。','化简得 <span class="math">2|x−3|&lt;ε</span>。','只要令 <span class="math">|x−3|&lt;ε/2</span>，目标就成立。','因此对任意 <span class="math">ε&gt;0</span>，取 <span class="math">δ=ε/2</span> 即可。','关键：从输出误差反推输入允许的距离。']
+    },
+    {
+      n:'30',title:'二次函数的 ε–δ 证明',
+      prompt:'用 ε–δ 定义证明 <span class="math">lim<sub>x→2</sub>x²=4</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="抛物线在x等于2附近的输入带和输出带"><path class="axis" d="M60 300H570M120 325V45"/><path class="curve" d="M95 300Q245 295 520 55"/><path class="guide" d="M350 300V190M120 190H350M305 300V220M395 300V155M120 155H395M120 220H305"/><rect x="305" y="155" width="90" height="65" fill="rgba(233,93,117,.08)" stroke="none"/><circle class="solid-dot" cx="350" cy="190" r="7"/><text class="strong-label" x="340" y="322">2</text><text class="strong-label" x="88" y="195">4</text></svg>',
+      steps:['先分解：<span class="math">|x²−4|=|x−2||x+2|</span>。','需要先控制未知的因子 <span class="math">|x+2|</span>。令 <span class="math">|x−2|&lt;1</span>，则 <span class="math">1&lt;x&lt;3</span>。','于是 <span class="math">|x+2|&lt;5</span>，从而 <span class="math">|x²−4|&lt;5|x−2|</span>。','取 <span class="math">δ=min(1,ε/5)</span>，即可保证 <span class="math">|x²−4|&lt;ε</span>。','关键：先把会变化的因子控制在一个固定上界内。']
+    }
+  ];
+  const limitMoreMount=document.getElementById('limitMoreMount');
+  limitMoreMount.innerHTML=limitQuestionsMore.map(q=>{
+    const stepHtml=q.steps.map((s,i)=>'<li class="step"><span class="step-no">'+(i===4?'✓':i+1)+'</span><span class="step-text'+(i===3?' answer':'')+'">'+s+'</span></li>').join('');
+    return '<section class="exercise" id="l'+q.n+'" data-exercise><div class="chapter-head"><div class="chapter-no">'+q.n+'</div><div><h2>'+q.title+'</h2></div></div><div class="stage"><div class="visual">'+q.svg+'</div><div class="question-panel"><p class="prompt">'+q.prompt+'</p><div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps">'+stepHtml+'</ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div></div></div></section>';
+  }).join('');
+  const derivativeQuestions=[
+    {
+      n:'31',title:'用平均变化率描述运动',
+      prompt:'物体的位置为 <span class="math">s(t)=t²−4t</span>。求它在 <span class="math">t=1</span> 到 <span class="math">t=4</span> 之间的平均速度。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="位置曲线及连接两个时刻的割线"><path class="axis" d="M60 275H570M120 320V45"/><path class="curve" d="M90 170Q285 330 530 70"/><circle class="solid-dot" cx="200" cy="245" r="8"/><circle class="solid-dot" cx="455" cy="160" r="8"/><path class="curve2" d="M200 245L455 160"/><text class="label" x="186" y="274">t=1</text><text class="label" x="442" y="188">t=4</text><text class="strong-label" x="300" y="185">割线斜率</text></svg>',
+      steps:['平均速度就是位置的平均变化率。','先算位移：<span class="math">s(4)=0，s(1)=−3</span>。','时间变化量为 <span class="math">4−1=3</span>。','答案：<span class="math">[s(4)−s(1)]/(4−1)=3/3=1</span>。','关键：平均变化率对应曲线上两点之间的割线斜率。']
+    },
+    {
+      n:'32',title:'从平均速度走向瞬时速度',
+      prompt:'物体的位置为 <span class="math">s(t)=t²</span>。用极限求 <span class="math">t=3</span> 时的瞬时速度。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="抛物线上的割线逐渐变成切线"><path class="axis" d="M60 295H570M105 325V45"/><path class="curve" d="M105 295Q280 285 500 65"/><circle class="solid-dot" cx="350" cy="195" r="8"/><path class="guide" d="M230 270L470 95"/><path class="curve2" d="M235 300L480 82"/><text class="strong-label" x="360" y="188">t=3</text><text class="label" x="410" y="120">切线</text></svg>',
+      steps:['取一个很小的时间增量 <span class="math">h</span>，平均速度为 <span class="math">[(3+h)²−3²]/h</span>。','展开分子：<span class="math">9+6h+h²−9=6h+h²</span>。','约去 <span class="math">h</span>，得到 <span class="math">6+h</span>。','答案：令 <span class="math">h→0</span>，瞬时速度为 <span class="math">6</span>。','关键：瞬时速度是时间间隔趋近于 0 时的平均速度。']
+    },
+    {
+      n:'33',title:'连续不一定可导',
+      prompt:'判断 <span class="math">f(x)=|x|</span> 在 <span class="math">x=0</span> 处是否可导。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="绝对值函数在原点形成尖角"><path class="axis" d="M60 285H570M310 320V45"/><path class="curve" d="M90 75L310 285L530 75"/><circle class="solid-dot" cx="310" cy="285" r="8"/><path class="arrow" d="M255 230L300 275M365 230L320 275"/><text class="strong-label" x="330" y="265">尖角</text></svg>',
+      steps:['函数在 0 处连续，因为左右两边都趋近于 0。','左侧图像的斜率恒为 <span class="math">−1</span>。','右侧图像的斜率恒为 <span class="math">1</span>。','答案：左右导数不相等，所以 <span class="math">f</span> 在 0 处不可导。','关键：可导一定连续；连续却不一定可导，尖角就是典型反例。']
+    },
+    {
+      n:'34',title:'用定义求二次函数的导数',
+      prompt:'从导数定义出发，求 <span class="math">f(x)=x²+1</span> 在 <span class="math">x=a</span> 处的导数。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="抛物线上a与a加h两点形成的割线"><path class="axis" d="M60 295H570M115 325V45"/><path class="curve" d="M100 290Q285 300 515 60"/><circle class="solid-dot" cx="300" cy="220" r="8"/><circle class="open-dot" cx="390" cy="160" r="8"/><path class="curve2" d="M300 220L390 160"/><text class="label" x="282" y="248">a</text><text class="label" x="374" y="190">a+h</text></svg>',
+      steps:['按定义：<span class="math">f′(a)=lim<sub>h→0</sub>[f(a+h)−f(a)]/h</span>。','代入得到 <span class="math">[(a+h)²+1−(a²+1)]/h</span>。','展开并约分：<span class="math">(2ah+h²)/h=2a+h</span>。','答案：令 <span class="math">h→0</span>，得到 <span class="math">f′(a)=2a</span>。','关键：导数定义就是“割线斜率的极限”。']
+    },
+    {
+      n:'35',title:'用有理化处理根式差商',
+      prompt:'用导数定义求 <span class="math">f(x)=√x</span> 在 <span class="math">x=4</span> 处的导数。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="平方根曲线在四二点处的切线"><path class="axis" d="M60 285H570M90 320V45"/><path class="curve" d="M90 285Q250 160 535 95"/><circle class="solid-dot" cx="365" cy="135" r="8"/><path class="curve2" d="M210 185L520 92"/><text class="strong-label" x="375" y="128">(4,2)</text></svg>',
+      steps:['差商为 <span class="math"><span class="frac"><span class="num">√(4+h)−2</span><span class="den">h</span></span></span>。','乘以共轭式 <span class="math"><span class="frac"><span class="num">√(4+h)+2</span><span class="den">√(4+h)+2</span></span></span>。','分子变成 <span class="math">h</span>，约分后得到 <span class="math"><span class="frac"><span class="num">1</span><span class="den">√(4+h)+2</span></span></span>。','答案：令 <span class="math">h→0</span>，得到 <span class="math">f′(4)=1/4</span>。','关键：根式差商出现“根号之差”时，优先考虑有理化。']
+    },
+    {
+      n:'36',title:'使用幂函数与线性法则',
+      prompt:'求 <span class="math">f(x)=x⁵−3x²+4</span> 的导数。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="幂函数的指数下降一并乘到前面"><text class="strong-label" x="90" y="125">x⁵</text><path class="arrow" d="M155 120H270"/><text class="strong-label" x="305" y="125">5x⁴</text><text class="strong-label" x="90" y="235">−3x²</text><path class="arrow" d="M175 230H290"/><text class="strong-label" x="325" y="235">−6x</text><text class="label" x="220" y="305">常数 4 的导数为 0</text></svg>',
+      steps:['使用幂函数法则：<span class="math">(xⁿ)′=nxⁿ⁻¹</span>。','因此 <span class="math">(x⁵)′=5x⁴</span>。','并且 <span class="math">(−3x²)′=−6x</span>，<span class="math">4′=0</span>。','答案：<span class="math">f′(x)=5x⁴−6x</span>。','关键：和与差可以逐项求导，常数项消失。']
+    },
+    {
+      n:'37',title:'使用乘积法则',
+      prompt:'求 <span class="math">y=(x²+1)eˣ</span> 的导数。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="乘积求导分成两项"><rect x="70" y="120" width="150" height="70" rx="8" fill="none" stroke="var(--blue)" stroke-width="3"/><rect x="400" y="120" width="140" height="70" rx="8" fill="none" stroke="var(--coral)" stroke-width="3"/><text class="strong-label" x="105" y="162">u=x²+1</text><text class="strong-label" x="442" y="162">v=eˣ</text><path class="curve" d="M225 155H395"/><text class="strong-label" x="210" y="265">u′v + uv′</text></svg>',
+      steps:['令 <span class="math">u=x²+1</span>，<span class="math">v=eˣ</span>。','乘积法则：<span class="math">(uv)′=u′v+uv′</span>。','代入得到 <span class="math">2xeˣ+(x²+1)eˣ</span>。','答案：<span class="math">y′=eˣ(x²+2x+1)</span>。','关键：乘积的导数不是两个导数直接相乘。']
+    },
+    {
+      n:'38',title:'使用商法则',
+      prompt:'求 <span class="math">y=ln x/x</span>（<span class="math">x&gt;0</span>）的导数。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="商法则的分子结构"><text class="strong-label" x="185" y="115">上导×下 − 上×下导</text><path class="axis" d="M150 165H475"/><text class="strong-label" x="260" y="215">下²</text><text class="label" x="215" y="285">顺序不能反：先上导，再减上乘下导</text></svg>',
+      steps:['设分子 <span class="math">u=ln x</span>，分母 <span class="math">v=x</span>。','商法则：<span class="math">(u/v)′=(u′v−uv′)/v²</span>。','代入 <span class="math">u′=1/x，v′=1</span>。','答案：<span class="math">y′=[(1/x)x−ln x]/x²=(1−ln x)/x²</span>。','关键：分母平方，分子保持“上导下减上下导”的顺序。']
+    },
+    {
+      n:'39',title:'综合基本求导公式',
+      prompt:'求 <span class="math">f(x)=3sin x−2eˣ+ln x</span>（<span class="math">x&gt;0</span>）的导数。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="三个基本函数分别求导"><text class="strong-label" x="80" y="105">sin x</text><path class="arrow" d="M155 100H250"/><text class="strong-label" x="285" y="105">cos x</text><text class="strong-label" x="80" y="190">eˣ</text><path class="arrow" d="M155 185H250"/><text class="strong-label" x="285" y="190">eˣ</text><text class="strong-label" x="80" y="275">ln x</text><path class="arrow" d="M155 270H250"/><text class="strong-label" x="285" y="275">1/x</text></svg>',
+      steps:['使用 <span class="math">(sin x)′=cos x</span>。','使用 <span class="math">(eˣ)′=eˣ</span>。','使用 <span class="math">(ln x)′=1/x</span>。','答案：<span class="math">f′(x)=3cos x−2eˣ+1/x</span>。','关键：先认出基本函数，再保留它前面的常数系数。']
+    },
+    {
+      n:'40',title:'识别外层与内层',
+      prompt:'求 <span class="math">y=sin(x²)</span> 的导数。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="先平方再取正弦的函数机器"><rect x="80" y="125" width="155" height="75" rx="8" fill="none" stroke="var(--blue)" stroke-width="3"/><rect x="385" y="125" width="155" height="75" rx="8" fill="none" stroke="var(--coral)" stroke-width="3"/><text class="strong-label" x="127" y="170">内层：x²</text><text class="strong-label" x="420" y="170">外层：sin</text><path class="curve" d="M240 162H380"/><text class="label" x="195" y="270">外层导数 × 内层导数</text></svg>',
+      steps:['把 <span class="math">x²</span> 看成整体，记作 <span class="math">u</span>。','外层函数是 <span class="math">sin u</span>，导数为 <span class="math">cos u</span>。','内层函数 <span class="math">u=x²</span> 的导数为 <span class="math">2x</span>。','答案：<span class="math">y′=cos(x²)·2x=2xcos(x²)</span>。','关键：链式法则是“外层求导不动内层，再乘内层导数”。']
+    },
+    {
+      n:'41',title:'连续使用链式法则',
+      prompt:'求 <span class="math">y=e<sup>(3x−1)²</sup></span> 的导数。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="三层复合函数从三x减一到平方再到指数"><rect x="45" y="135" width="135" height="65" rx="7" fill="none" stroke="var(--blue)" stroke-width="3"/><rect x="245" y="135" width="125" height="65" rx="7" fill="none" stroke="#8f98a8" stroke-width="3"/><rect x="435" y="135" width="130" height="65" rx="7" fill="none" stroke="var(--coral)" stroke-width="3"/><text class="strong-label" x="72" y="175">3x−1</text><text class="strong-label" x="285" y="175">平方</text><text class="strong-label" x="478" y="175">指数</text><path class="curve" d="M185 168H240M375 168H430"/></svg>',
+      steps:['最外层是指数函数，求导后仍为 <span class="math">e<sup>(3x−1)²</sup></span>。','再乘指数 <span class="math">(3x−1)²</span> 的导数。','平方层给出 <span class="math">2(3x−1)</span>，最内层再给出 3。','答案：<span class="math">y′=6(3x−1)e<sup>(3x−1)²</sup></span>。','关键：有几层复合，就从外到内连续乘几次导数。']
+    },
+    {
+      n:'42',title:'根式中的链式法则',
+      prompt:'求 <span class="math">y=√(1+x²)</span> 的导数。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="一加x平方作为平方根内部整体"><path class="curve" d="M110 210Q310 55 510 210"/><text class="strong-label" x="205" y="145">外层：平方根</text><text class="strong-label" x="220" y="255">内层：u=1+x²</text><path class="arrow" d="M310 232V175"/></svg>',
+      steps:['写成幂的形式：<span class="math">y=(1+x²)<sup>1/2</sup></span>。','外层求导得到 <span class="math">½(1+x²)<sup>−1/2</sup></span>。','内层 <span class="math">1+x²</span> 的导数为 <span class="math">2x</span>。','答案：<span class="math">y′=<span class="frac"><span class="num">x</span><span class="den">√(1+x²)</span></span></span>。','关键：根号内不是单独的 x 时，不能漏掉内层导数。']
+    },
+    {
+      n:'43',title:'对隐函数两边同时求导',
+      prompt:'圆 <span class="math">x²+y²=25</span> 上，求 <span class="math">dy/dx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="圆上一点的切线斜率"><path class="axis" d="M60 180H570M315 325V35"/><circle cx="315" cy="180" r="125" fill="none" stroke="var(--blue)" stroke-width="4"/><circle class="solid-dot" cx="390" cy="80" r="8"/><path class="curve2" d="M270 290L475 25"/><text class="strong-label" x="402" y="78">(x,y)</text></svg>',
+      steps:['对等式两边关于 x 求导。','<span class="math">(x²)′=2x</span>；因为 y 是 x 的函数，<span class="math">(y²)′=2y·y′</span>。','右边常数 25 的导数为 0，所以 <span class="math">2x+2yy′=0</span>。','答案：<span class="math">dy/dx=−x/y</span>（<span class="math">y≠0</span>）。','关键：对含 y 的项求导时，要补上 <span class="math">dy/dx</span>。']
+    },
+    {
+      n:'44',title:'求反函数在一点的导数',
+      prompt:'设 <span class="math">f(x)=x³+x</span>。求 <span class="math">(f⁻¹)′(2)</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="函数与反函数在对应点的斜率互为倒数"><path class="guide" d="M85 300L535 55"/><path class="curve" d="M90 285C235 250 310 180 500 70"/><path class="curve2" d="M105 300C195 115 330 90 520 62"/><circle class="solid-dot" cx="335" cy="165" r="7"/><circle class="solid-dot" cx="375" cy="143" r="7"/><text class="label" x="445" y="75">y=x</text></svg>',
+      steps:['先找 2 在原函数下对应的输入：<span class="math">f(1)=1³+1=2</span>。','反函数导数公式为 <span class="math">(f⁻¹)′(y)=1/f′(x)</span>，其中 <span class="math">y=f(x)</span>。','计算 <span class="math">f′(x)=3x²+1</span>，所以 <span class="math">f′(1)=4</span>。','答案：<span class="math">(f⁻¹)′(2)=1/4</span>。','关键：先回到原函数找到对应的 x，再取原函数导数的倒数。']
+    },
+    {
+      n:'45',title:'用对数求导处理 x 的 x 次方',
+      prompt:'求 <span class="math">y=xˣ</span>（<span class="math">x&gt;0</span>）的导数。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="对数把指数移到乘法位置"><text class="strong-label" x="105" y="120">y=xˣ</text><path class="arrow" d="M195 115H310"/><text class="strong-label" x="345" y="120">ln y=x ln x</text><text class="label" x="175" y="235">先取对数，再做隐函数求导</text></svg>',
+      steps:['两边取自然对数：<span class="math">ln y=xln x</span>。','左边求导得到 <span class="math">y′/y</span>。','右边使用乘积法则，得到 <span class="math">ln x+1</span>。','答案：<span class="math">y′=y(ln x+1)=xˣ(ln x+1)</span>。','关键：变量同时出现在底数和指数时，对数求导最自然。']
+    },
+    {
+      n:'46',title:'理解二阶导数',
+      prompt:'设 <span class="math">f(x)=x³−3x</span>。求 <span class="math">f″(x)</span>，并计算 <span class="math">f″(1)</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="一阶导数描述斜率，二阶导数描述斜率如何变化"><text class="strong-label" x="75" y="115">f(x)</text><path class="arrow" d="M145 110H245"/><text class="strong-label" x="275" y="115">f′(x)</text><path class="arrow" d="M365 110H465"/><text class="strong-label" x="495" y="115">f″(x)</text><path class="curve" d="M90 285C195 230 235 80 310 180C385 280 420 105 530 65"/><text class="label" x="180" y="325">二阶导数观察“斜率的变化”</text></svg>',
+      steps:['先求一次导数：<span class="math">f′(x)=3x²−3</span>。','再对 <span class="math">f′</span> 求导。','得到 <span class="math">f″(x)=6x</span>。','答案：<span class="math">f″(1)=6</span>。','关键：二阶导数是导数的导数，描述斜率变化的快慢。']
+    },
+    {
+      n:'47',title:'用切线做线性近似',
+      prompt:'利用 <span class="math">f(x)=√x</span> 在 <span class="math">x=4</span> 附近的线性近似，估算 <span class="math">√4.1</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="平方根曲线在四附近与切线非常接近"><path class="axis" d="M60 285H570M95 320V45"/><path class="curve" d="M95 285Q260 155 535 90"/><path class="curve2" d="M210 190L525 92"/><circle class="solid-dot" cx="355" cy="140" r="8"/><circle class="open-dot" cx="370" cy="135" r="7"/><text class="strong-label" x="365" y="168">4 附近</text></svg>',
+      steps:['线性近似公式：<span class="math">f(a+h)≈f(a)+f′(a)h</span>。','取 <span class="math">a=4，h=0.1</span>。','有 <span class="math">f(4)=2</span>，且 <span class="math">f′(4)=1/4</span>。','答案：<span class="math">√4.1≈2+(1/4)·0.1=2.025</span>。','关键：在很小的范围内，光滑曲线可以用切线代替。']
+    },
+    {
+      n:'48',title:'用泰勒多项式提高近似精度',
+      prompt:'用 <span class="math">sin x</span> 在 0 点的三阶泰勒多项式估算 <span class="math">sin(0.2)</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="正弦曲线与三阶泰勒曲线在原点附近重合"><path class="axis" d="M60 190H570M310 320V45"/><path class="curve" d="M75 275C165 245 230 210 310 190C390 170 455 135 545 105"/><path class="curve2" d="M75 282C165 242 230 211 310 190C390 169 455 138 545 98"/><circle class="solid-dot" cx="345" cy="180" r="7"/><text class="strong-label" x="365" y="172">x=0.2</text></svg>',
+      steps:['在 0 点，<span class="math">sin x</span> 的三阶泰勒多项式是 <span class="math">x−x³/6</span>。','代入 <span class="math">x=0.2</span>。','得到 <span class="math">0.2−0.2³/6=0.2−0.008/6</span>。','答案：<span class="math">sin(0.2)≈0.198667</span>。','关键：保留更多阶导数信息，通常比单纯的切线近似更准确。']
+    }
+  ];
+  const derivativeMount=document.getElementById('derivativeMount');
+  derivativeMount.innerHTML=derivativeQuestions.map(q=>{
+    const stepHtml=q.steps.map((s,i)=>'<li class="step"><span class="step-no">'+(i===4?'✓':i+1)+'</span><span class="step-text'+(i===3?' answer':'')+'">'+s+'</span></li>').join('');
+    return '<section class="exercise" id="d'+q.n+'" data-exercise><div class="chapter-head"><div class="chapter-no">'+q.n+'</div><div><h2>'+q.title+'</h2></div></div><div class="stage"><div class="visual">'+q.svg+'</div><div class="question-panel"><p class="prompt">'+q.prompt+'</p><div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps">'+stepHtml+'</ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div></div></div></section>';
+  }).join('');
+  const derivativeApplications=[
+    {
+      n:'49',title:'用导数判断单调区间',
+      prompt:'求 <span class="math">f(x)=x³−3x</span> 的递增区间和递减区间。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="三次函数在负一和一处分隔单调区间"><path class="axis" d="M55 190H570M310 320V45"/><path class="curve" d="M75 295C150 70 225 95 310 190C395 285 470 290 545 65"/><path class="guide" d="M225 55V305M395 55V305"/><text class="strong-label" x="210" y="330">−1</text><text class="strong-label" x="390" y="330">1</text><path class="arrow" d="M105 245L180 105M250 120L355 250M420 260L520 95"/></svg>',
+      steps:['求导：<span class="math">f′(x)=3x²−3=3(x−1)(x+1)</span>。','临界点为 <span class="math">x=−1</span> 和 <span class="math">x=1</span>。','导数在外侧为正，在中间为负。','答案：递增区间为 <span class="math">(−∞,−1)</span>、<span class="math">(1,+∞)</span>；递减区间为 <span class="math">(−1,1)</span>。','关键：导数的正负决定函数是上升还是下降。']
+    },
+    {
+      n:'50',title:'寻找全部局部极值',
+      prompt:'求 <span class="math">f(x)=x⁴−4x²</span> 的局部极大值和局部极小值。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="W形四次函数具有一个局部极大点和两个局部极小点"><path class="axis" d="M55 180H570M310 320V40"/><path class="curve" d="M75 55C145 300 220 290 310 180C400 290 475 300 545 55"/><circle class="solid-dot" cx="205" cy="275" r="7"/><circle class="solid-dot" cx="310" cy="180" r="7"/><circle class="solid-dot" cx="415" cy="275" r="7"/><text class="label" x="180" y="305">左极小点</text><text class="label" x="303" y="205">0</text><text class="label" x="405" y="305">右极小点</text></svg>',
+      steps:['求导：<span class="math">f′(x)=4x³−8x=4x(x²−2)</span>。','临界点为 <span class="math">x=−√2,0,√2</span>。','导数符号依次为 <span class="math">−,+,−,+</span>。','答案：<span class="math">x=0</span> 处局部极大值为 0；<span class="math">x=±√2</span> 处局部极小值为 −4。','关键：导数由正变负是极大，由负变正是极小。']
+    },
+    {
+      n:'51',title:'从导数符号表读出极值',
+      prompt:'已知 <span class="math">f′(x)</span> 在区间上依次呈现 <span class="math">+，0，−，0，+</span>，零点为 1 和 4。判断极值类型。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="导数符号从正到负再到正"><path class="axis" d="M70 190H550"/><circle class="solid-dot" cx="235" cy="190" r="7"/><circle class="solid-dot" cx="415" cy="190" r="7"/><text class="strong-label" x="225" y="225">1</text><text class="strong-label" x="405" y="225">4</text><text class="strong-label" x="145" y="155">＋</text><text class="strong-label" x="320" y="155">−</text><text class="strong-label" x="485" y="155">＋</text><path class="arrow" d="M130 280L210 235M260 235L350 280M445 280L520 235"/></svg>',
+      steps:['在 <span class="math">x=1</span> 左侧，导数为正，函数上升。','经过 1 后导数变负，函数转为下降。','在 <span class="math">x=4</span> 处，导数由负变正。','答案：<span class="math">x=1</span> 是局部极大点，<span class="math">x=4</span> 是局部极小点。','关键：临界点本身不够，必须观察导数在两侧怎样变号。']
+    },
+    {
+      n:'52',title:'闭区间上的绝对最值',
+      prompt:'求 <span class="math">f(x)=x³−3x+1</span> 在 <span class="math">[−2,2]</span> 上的最大值和最小值。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="闭区间内比较端点和两个临界点"><path class="axis" d="M55 200H570M310 320V45"/><path class="curve" d="M95 255C165 90 235 75 310 175C385 275 455 290 525 95"/><path class="guide" d="M95 55V305M205 55V305M415 55V305M525 55V305"/><text class="label" x="85" y="330">−2</text><text class="label" x="195" y="330">−1</text><text class="label" x="410" y="330">1</text><text class="label" x="520" y="330">2</text></svg>',
+      steps:['闭区间最值要比较端点和区间内所有临界点。','<span class="math">f′(x)=3x²−3</span>，临界点为 <span class="math">x=±1</span>。','计算：<span class="math">f(−2)=−1，f(−1)=3，f(1)=−1，f(2)=3</span>。','答案：最大值为 3；最小值为 −1。','关键：只找局部极值会漏掉端点，闭区间题一定要列表比较。']
+    },
+    {
+      n:'53',title:'判断凹凸区间',
+      prompt:'求 <span class="math">f(x)=x³−6x²+9x</span> 的凹向上和凹向下区间。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="三次曲线在x等于2处改变弯曲方向"><path class="axis" d="M55 205H570M135 320V45"/><path class="curve" d="M75 285C180 60 285 80 350 195C415 310 485 270 550 65"/><path class="guide" d="M350 55V305"/><circle class="solid-dot" cx="350" cy="195" r="7"/><text class="strong-label" x="340" y="330">2</text><text class="label" x="180" y="105">凹向下</text><text class="label" x="425" y="265">凹向上</text></svg>',
+      steps:['先求二阶导数：<span class="math">f″(x)=6x−12=6(x−2)</span>。','当 <span class="math">x&lt;2</span> 时，<span class="math">f″(x)&lt;0</span>。','当 <span class="math">x&gt;2</span> 时，<span class="math">f″(x)&gt;0</span>。','答案：<span class="math">(−∞,2)</span> 凹向下，<span class="math">(2,+∞)</span> 凹向上。','关键：二阶导数的符号描述斜率是在减小还是增大。']
+    },
+    {
+      n:'54',title:'二阶导数为零不一定是拐点',
+      prompt:'判断 <span class="math">f(x)=x⁴</span> 的 <span class="math">x=0</span> 是否为拐点。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="四次函数在原点两侧都凹向上"><path class="axis" d="M55 290H570M310 320V40"/><path class="curve" d="M90 55C175 245 235 290 310 290C385 290 445 245 530 55"/><circle class="solid-dot" cx="310" cy="290" r="7"/><text class="label" x="105" y="235">凹向上</text><text class="label" x="430" y="235">凹向上</text></svg>',
+      steps:['计算 <span class="math">f″(x)=12x²</span>，确实有 <span class="math">f″(0)=0</span>。','但在 0 左右，<span class="math">12x²</span> 都是正数。','曲线两侧都凹向上，凹凸性没有改变。','答案：<span class="math">x=0</span> 不是拐点。','关键：拐点要求凹凸性变号，不是只要求二阶导数等于 0。']
+    },
+    {
+      n:'55',title:'使用二阶导数检验极值',
+      prompt:'用二阶导数检验 <span class="math">f(x)=x³−3x</span> 在临界点处的极值类型。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="负一处向下弯为极大，一处向上弯为极小"><path class="axis" d="M55 190H570M310 320V45"/><path class="curve" d="M75 295C150 70 225 95 310 190C395 285 470 290 545 65"/><circle class="solid-dot" cx="225" cy="95" r="7"/><circle class="solid-dot" cx="395" cy="285" r="7"/><text class="strong-label" x="160" y="75">f″&lt;0</text><text class="strong-label" x="410" y="275">f″&gt;0</text></svg>',
+      steps:['临界点由 <span class="math">f′(x)=3x²−3=0</span> 得到 <span class="math">x=±1</span>。','二阶导数为 <span class="math">f″(x)=6x</span>。','<span class="math">f″(−1)=−6&lt;0</span>，<span class="math">f″(1)=6&gt;0</span>。','答案：<span class="math">x=−1</span> 为局部极大点，<span class="math">x=1</span> 为局部极小点。','关键：临界点处二阶导数负则向下弯，正则向上弯。']
+    },
+    {
+      n:'56',title:'根据导数信息补全函数图像',
+      prompt:'某函数满足：在 <span class="math">(−∞,0)</span> 上递增，在 <span class="math">(0,2)</span> 上递减，在 <span class="math">(2,+∞)</span> 上递增。它在 0 和 2 处分别是什么点？',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="先上升再下降再上升的曲线骨架"><path class="axis" d="M55 270H570M155 320V45"/><path class="curve" d="M75 260Q210 70 320 130Q420 190 545 75"/><circle class="solid-dot" cx="320" cy="130" r="7"/><circle class="solid-dot" cx="420" cy="190" r="7"/><text class="strong-label" x="307" y="110">0</text><text class="strong-label" x="412" y="220">2</text></svg>',
+      steps:['经过 <span class="math">x=0</span> 时，函数由递增变为递减。','因此 0 对应局部极大点。','经过 <span class="math">x=2</span> 时，函数由递减变为递增。','答案：0 是局部极大点，2 是局部极小点。','关键：画图时先画升降骨架，再补凹凸、截距和渐近线。']
+    },
+    {
+      n:'57',title:'结合渐近线分析有理函数',
+      prompt:'分析 <span class="math">f(x)=1/(x−1)</span> 的垂直渐近线、水平渐近线与单调性。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="双曲线以x等于1和y等于0为渐近线"><path class="axis" d="M55 190H570M310 320V45"/><path class="guide" d="M365 45V320M55 190H570"/><path class="curve" d="M80 245C190 235 300 220 350 315M380 55C420 150 490 170 550 178"/><text class="strong-label" x="374" y="70">x=1</text><text class="label" x="505" y="210">y=0</text></svg>',
+      steps:['分母在 <span class="math">x=1</span> 为 0，所以垂直渐近线是 <span class="math">x=1</span>。','当 <span class="math">x→±∞</span> 时，函数趋向 0，所以水平渐近线是 <span class="math">y=0</span>。','<span class="math">f′(x)=−1/(x−1)²&lt;0</span>。','答案：函数在 <span class="math">(−∞,1)</span> 和 <span class="math">(1,+∞)</span> 上都严格递减。','关键：渐近线负责整体结构，导数负责每一支怎样变化。']
+    },
+    {
+      n:'58',title:'完整分析一条衰减曲线',
+      prompt:'在 <span class="math">x≥0</span> 上分析 <span class="math">f(x)=xe<sup>−x</sup></span> 的极值和长期趋势。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="函数从零上升到峰值后衰减并趋近于零"><path class="axis" d="M55 285H570M90 320V45"/><path class="curve" d="M90 285C165 140 245 95 315 125C390 155 455 235 550 270"/><circle class="solid-dot" cx="250" cy="100" r="8"/><path class="guide" d="M250 100V285"/><text class="strong-label" x="240" y="315">1</text><text class="label" x="430" y="250">→ 0</text></svg>',
+      steps:['求导：<span class="math">f′(x)=e<sup>−x</sup>(1−x)</span>。','因为指数项恒正，导数符号只由 <span class="math">1−x</span> 决定。','函数在 <span class="math">[0,1]</span> 上增，在 <span class="math">[1,+∞)</span> 上减。','答案：最大值为 <span class="math">f(1)=1/e</span>；当 <span class="math">x→∞</span> 时，函数趋于 0。','关键：指数衰减最终会压过一次多项式增长。']
+    },
+    {
+      n:'59',title:'固定周长下最大化矩形面积',
+      prompt:'一个矩形周长为 20。它的长和宽各是多少时面积最大？',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="周长固定的矩形在正方形时面积最大"><rect x="150" y="80" width="320" height="210" fill="none" stroke="var(--blue)" stroke-width="4"/><text class="strong-label" x="292" y="330">x</text><text class="strong-label" x="105" y="195">10−x</text><path class="guide" d="M150 65H470M135 80V290"/></svg>',
+      steps:['设一边为 <span class="math">x</span>，由 <span class="math">2x+2y=20</span> 得 <span class="math">y=10−x</span>。','面积函数为 <span class="math">A(x)=x(10−x)=10x−x²</span>。','<span class="math">A′(x)=10−2x=0</span>，得到 <span class="math">x=5</span>。','答案：长和宽都为 5，最大面积为 25。','关键：先用约束消去一个变量，再对目标函数求极值。']
+    },
+    {
+      n:'60',title:'裁角折成无盖盒子',
+      prompt:'从边长 12 的正方形纸板四角各剪去边长为 <span class="math">x</span> 的小正方形，再折成无盖盒子。求体积最大时的 <span class="math">x</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="正方形四角裁去小正方形后折成盒子"><rect x="105" y="55" width="260" height="260" fill="none" stroke="var(--blue)" stroke-width="4"/><rect x="105" y="55" width="52" height="52" fill="none" stroke="var(--coral)" stroke-width="3"/><rect x="313" y="55" width="52" height="52" fill="none" stroke="var(--coral)" stroke-width="3"/><rect x="105" y="263" width="52" height="52" fill="none" stroke="var(--coral)" stroke-width="3"/><rect x="313" y="263" width="52" height="52" fill="none" stroke="var(--coral)" stroke-width="3"/><path class="guide" d="M405 260L470 300L535 245L470 210Z M405 260V155L470 195V300M535 245V140L470 195"/><text class="strong-label" x="120" y="88">x</text></svg>',
+      steps:['盒子的高为 <span class="math">x</span>，底面边长为 <span class="math">12−2x</span>。','体积为 <span class="math">V(x)=x(12−2x)²</span>，其中 <span class="math">0&lt;x&lt;6</span>。','求导并因式分解：<span class="math">V′(x)=(12−2x)(12−6x)</span>。','答案：内部临界点 <span class="math">x=2</span> 给出最大体积 128。','关键：最优化模型要同时写目标函数和变量的可行范围。']
+    },
+    {
+      n:'61',title:'求曲线上离定点最近的点',
+      prompt:'求抛物线 <span class="math">y=x²</span> 上离点 <span class="math">(0,3)</span> 最近的点。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="抛物线上的两个对称点距离上方定点最近"><path class="axis" d="M55 290H570M310 320V40"/><path class="curve" d="M95 55Q310 500 525 55"/><circle class="solid-dot" cx="310" cy="70" r="8"/><circle class="solid-dot" cx="205" cy="185" r="7"/><circle class="solid-dot" cx="415" cy="185" r="7"/><path class="guide" d="M310 70L205 185M310 70L415 185"/><text class="strong-label" x="325" y="65">(0,3)</text></svg>',
+      steps:['曲线上点为 <span class="math">(x,x²)</span>，距离平方为 <span class="math">D²=x²+(x²−3)²</span>。','最小化距离与最小化距离平方等价。','求导得 <span class="math">(D²)′=2x(2x²−5)</span>。','答案：最近点为 <span class="math">(±√(5/2),5/2)</span>。','关键：含根号的距离问题通常先最小化距离平方。']
+    },
+    {
+      n:'62',title:'梯子滑动的相关变化率',
+      prompt:'长 5 的梯子靠墙。梯脚离墙的速度为 <span class="math">dx/dt=2</span>。当梯脚距墙 3 时，梯顶下降多快？',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="五米梯子与墙地构成三四五直角三角形"><path class="axis" d="M105 45V305H555"/><path class="curve" d="M105 75L430 305"/><path class="arrow" d="M390 325H500"/><path class="arrow" d="M82 110V220"/><text class="strong-label" x="260" y="165">5</text><text class="strong-label" x="260" y="330">x=3</text><text class="strong-label" x="65" y="190">y=4</text></svg>',
+      steps:['几何关系为 <span class="math">x²+y²=25</span>。','对时间求导：<span class="math">2x·dx/dt+2y·dy/dt=0</span>。','当 <span class="math">x=3</span> 时，<span class="math">y=4</span>。','答案：<span class="math">dy/dt=−(3/4)·2=−3/2</span>，即每单位时间下降 1.5。','关键：先写始终成立的关系式，再对时间做隐函数求导。']
+    },
+    {
+      n:'63',title:'圆面积增长的相关变化率',
+      prompt:'圆的半径以 <span class="math">dr/dt=3</span> 的速度增大。当 <span class="math">r=2</span> 时，面积增长多快？',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="圆半径向外增长并带动面积增长"><circle cx="310" cy="185" r="105" fill="rgba(53,104,192,.06)" stroke="var(--blue)" stroke-width="4"/><circle cx="310" cy="185" r="75" fill="none" stroke="#bcc3cf" stroke-width="2" stroke-dasharray="7 7"/><path class="arrow" d="M310 185L430 185"/><text class="strong-label" x="345" y="170">r 增大</text></svg>',
+      steps:['圆面积公式为 <span class="math">A=πr²</span>。','对时间求导：<span class="math">dA/dt=2πr·dr/dt</span>。','代入 <span class="math">r=2</span> 和 <span class="math">dr/dt=3</span>。','答案：<span class="math">dA/dt=12π</span>。','关键：公式中的量都随时间变化，求导后再代入当前时刻的数据。']
+    },
+    {
+      n:'64',title:'用洛必达法则处理 0/0',
+      prompt:'求 <span class="math">lim<sub>x→0</sub>(eˣ−1−x)/x²</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="指数函数与切线之差在零附近是二阶小量"><path class="axis" d="M55 275H570M250 320V45"/><path class="curve" d="M75 255C180 245 250 220 330 170C415 115 490 55 545 30"/><path class="guide" d="M80 285L525 70"/><circle class="solid-dot" cx="250" cy="220" r="7"/><text class="label" x="420" y="56">eˣ</text><text class="strong-label" x="390" y="125">1+x</text></svg>',
+      steps:['直接代入得到 <span class="math">0/0</span>，可以使用洛必达法则。','求一次导数后得到 <span class="math">(eˣ−1)/(2x)</span>，仍是 <span class="math">0/0</span>。','再求一次导数，得到 <span class="math">eˣ/2</span>。','答案：令 <span class="math">x→0</span>，极限为 <span class="math">1/2</span>。','关键：每次使用前都要确认仍是适用的未定式。']
+    }
+  ];
+  const derivativeApplicationsMount=document.getElementById('derivativeApplicationsMount');
+  derivativeApplicationsMount.innerHTML=derivativeApplications.map(q=>{
+    const stepHtml=q.steps.map((s,i)=>'<li class="step"><span class="step-no">'+(i===4?'✓':i+1)+'</span><span class="step-text'+(i===3?' answer':'')+'">'+s+'</span></li>').join('');
+    return '<section class="exercise" id="a'+q.n+'" data-exercise><div class="chapter-head"><div class="chapter-no">'+q.n+'</div><div><h2>'+q.title+'</h2></div></div><div class="stage"><div class="visual">'+q.svg+'</div><div class="question-panel"><p class="prompt">'+q.prompt+'</p><div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps">'+stepHtml+'</ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div></div></div></section>';
+  }).join('');
+  const definiteIntegralQuestions=[
+    {
+      n:'65',title:'用左端点矩形近似面积',
+      prompt:'用 4 个等宽左端点矩形近似 <span class="math">∫<sub>0</sub><sup>2</sup>x²dx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="抛物线下四个左端点矩形"><path class="axis" d="M60 295H570M95 320V45"/><path class="curve" d="M95 295Q290 290 520 55"/><rect x="95" y="295" width="100" height="0" fill="rgba(53,104,192,.12)" stroke="var(--blue)"/><rect x="195" y="275" width="100" height="20" fill="rgba(53,104,192,.12)" stroke="var(--blue)"/><rect x="295" y="215" width="100" height="80" fill="rgba(53,104,192,.12)" stroke="var(--blue)"/><rect x="395" y="115" width="100" height="180" fill="rgba(53,104,192,.12)" stroke="var(--blue)"/><text class="label" x="275" y="330">Δx=0.5</text></svg>',
+      steps:['区间长度为 2，分成 4 份，所以 <span class="math">Δx=0.5</span>。','左端点为 <span class="math">0,0.5,1,1.5</span>。','函数值为 <span class="math">0,0.25,1,2.25</span>。','答案：左和为 <span class="math">0.5(0+0.25+1+2.25)=7/4</span>。','关键：黎曼和等于“每个高度 × 共同宽度”后相加。']
+    },
+    {
+      n:'66',title:'把求和极限认成定积分',
+      prompt:'计算 <span class="math">lim<sub>n→∞</sub>(1/n)Σ<sub>k=1</sub><sup>n</sup>(k/n)²</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="越来越细的矩形逼近零到一上x平方曲线下的面积"><path class="axis" d="M65 295H565M100 320V50"/><path class="curve" d="M100 295Q310 290 520 65"/><path class="guide" d="M142 290V295M184 280V295M226 265V295M268 245V295M310 220V295M352 190V295M394 155V295M436 115V295M478 75V295"/><text class="strong-label" x="230" y="110">n→∞</text></svg>',
+      steps:['识别小区间宽度：<span class="math">Δx=1/n</span>。','采样点为 <span class="math">x<sub>k</sub>=k/n</span>，函数为 <span class="math">f(x)=x²</span>。','因此该极限就是 <span class="math">∫<sub>0</sub><sup>1</sup>x²dx</span>。','答案：<span class="math">[x³/3]<sub>0</sub><sup>1</sup>=1/3</span>。','关键：寻找“函数值 × 小宽度”的结构，并读出积分区间。']
+    },
+    {
+      n:'67',title:'判断近似面积偏大还是偏小',
+      prompt:'若 <span class="math">f</span> 在 <span class="math">[a,b]</span> 上递增，用左端点矩形近似曲线下面积会偏大还是偏小？',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="递增曲线下左端点矩形位于曲线下方"><path class="axis" d="M60 295H570M90 320V45"/><path class="curve" d="M90 270C220 245 350 170 530 70"/><rect x="90" y="270" width="105" height="25" fill="rgba(53,104,192,.12)" stroke="var(--blue)"/><rect x="195" y="235" width="105" height="60" fill="rgba(53,104,192,.12)" stroke="var(--blue)"/><rect x="300" y="185" width="105" height="110" fill="rgba(53,104,192,.12)" stroke="var(--blue)"/><rect x="405" y="125" width="105" height="170" fill="rgba(53,104,192,.12)" stroke="var(--blue)"/></svg>',
+      steps:['递增意味着每个小区间内，左端点函数值最小。','因此左端点矩形的高度低于该小区间内的大部分曲线。','每个矩形都少算了一小块面积。','答案：左端点和偏小；相应地，右端点和偏大。','关键：先看函数升降，再判断矩形是在曲线上方还是下方。']
+    },
+    {
+      n:'68',title:'从图像理解带符号面积',
+      prompt:'图中函数在 <span class="math">[0,2]</span> 上方形成面积 3，在 <span class="math">[2,5]</span> 下方形成面积 4。求 <span class="math">∫<sub>0</sub><sup>5</sup>f(x)dx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="x轴上方面积三与下方面积四"><path class="axis" d="M60 190H570M90 320V45"/><path class="curve" d="M90 190Q185 60 280 190Q420 320 545 190"/><path d="M90 190Q185 60 280 190Z" fill="rgba(53,104,192,.12)"/><path d="M280 190Q420 320 545 190Z" fill="rgba(233,93,117,.12)"/><text class="strong-label" x="170" y="135">+3</text><text class="strong-label" x="400" y="255">−4</text></svg>',
+      steps:['定积分计算的是带符号面积。','x 轴上方的面积记为正，所以第一部分贡献 3。','x 轴下方的面积记为负，所以第二部分贡献 −4。','答案：<span class="math">3−4=−1</span>。','关键：定积分不等于几何面积；下方区域会抵消上方区域。']
+    },
+    {
+      n:'69',title:'利用积分的可加性',
+      prompt:'已知 <span class="math">∫<sub>0</sub><sup>2</sup>f(x)dx=5</span>，<span class="math">∫<sub>2</sub><sup>5</sup>f(x)dx=−1</span>。求 <span class="math">∫<sub>5</sub><sup>0</sup>f(x)dx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="积分区间零到二与二到五拼接再反向"><path class="axis" d="M80 190H550"/><circle class="solid-dot" cx="105" cy="190" r="7"/><circle class="solid-dot" cx="285" cy="190" r="7"/><circle class="solid-dot" cx="525" cy="190" r="7"/><path class="curve" d="M110 150H280M290 150H520"/><path class="arrow" d="M520 245H110"/><text class="strong-label" x="95" y="225">0</text><text class="strong-label" x="278" y="225">2</text><text class="strong-label" x="518" y="225">5</text></svg>',
+      steps:['先拼接同方向区间：<span class="math">∫<sub>0</sub><sup>5</sup>f=5+(−1)=4</span>。','交换积分上下限会改变符号。','因此 <span class="math">∫<sub>5</sub><sup>0</sup>f=−∫<sub>0</sub><sup>5</sup>f</span>。','答案：<span class="math">−4</span>。','关键：区间可以拼接；方向反过来，积分值也反号。']
+    },
+    {
+      n:'70',title:'用函数界估计积分',
+      prompt:'已知在 <span class="math">[1,4]</span> 上恒有 <span class="math">2≤f(x)≤5</span>。估计 <span class="math">∫<sub>1</sub><sup>4</sup>f(x)dx</span> 的范围。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="函数曲线被高度二和五两条水平线夹住"><path class="axis" d="M60 295H570M95 320V45"/><path class="guide" d="M95 235H535M95 85H535"/><path class="curve" d="M95 180C190 120 270 210 360 135C430 85 485 180 535 145"/><text class="strong-label" x="545" y="90">5</text><text class="strong-label" x="545" y="240">2</text><rect x="95" y="85" width="440" height="150" fill="rgba(53,104,192,.05)" stroke="none"/></svg>',
+      steps:['积分区间长度为 <span class="math">4−1=3</span>。','下界函数 2 形成面积 <span class="math">2·3=6</span>。','上界函数 5 形成面积 <span class="math">5·3=15</span>。','答案：<span class="math">6≤∫<sub>1</sub><sup>4</sup>f(x)dx≤15</span>。','关键：逐点夹住函数，就能用两个矩形夹住它的积分。']
+    },
+    {
+      n:'71',title:'用微积分基本定理计算定积分',
+      prompt:'计算 <span class="math">∫<sub>0</sub><sup>2</sup>(3x²−2x)dx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="变化率通过原函数端点差得到总累积"><text class="strong-label" x="75" y="120">3x²−2x</text><path class="arrow" d="M190 115H315"/><text class="strong-label" x="345" y="120">x³−x²</text><path class="guide" d="M125 235H495"/><circle class="solid-dot" cx="170" cy="235" r="7"/><circle class="solid-dot" cx="450" cy="235" r="7"/><text class="label" x="160" y="270">0</text><text class="label" x="443" y="270">2</text></svg>',
+      steps:['寻找被积函数的一个原函数。','<span class="math">3x²−2x</span> 的原函数是 <span class="math">F(x)=x³−x²</span>。','由基本定理，积分等于 <span class="math">F(2)−F(0)</span>。','答案：<span class="math">(8−4)−0=4</span>。','关键：定积分计算最终变成“原函数在右端点减左端点”。']
+    },
+    {
+      n:'72',title:'累积函数的导数',
+      prompt:'设 <span class="math">F(x)=∫<sub>1</sub><sup>x</sup>(t²+1)dt</span>。求 <span class="math">F′(x)</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="上限移动一小段时新增一条窄面积"><path class="axis" d="M60 295H570M95 320V45"/><path class="curve" d="M95 265Q290 230 525 65"/><path class="guide" d="M190 295V245M445 295V120"/><rect x="445" y="116" width="18" height="179" fill="rgba(233,93,117,.18)" stroke="var(--coral)"/><text class="strong-label" x="438" y="325">x</text><text class="label" x="455" y="105">新增面积</text></svg>',
+      steps:['当上限 x 增加一点 <span class="math">Δx</span>，积分只新增末端的一条窄面积。','新增面积约为 <span class="math">(x²+1)Δx</span>。','除以 <span class="math">Δx</span> 并令它趋近于 0。','答案：<span class="math">F′(x)=x²+1</span>。','关键：对“从固定点累积到 x”的函数求导，会回到当前的被积函数。']
+    },
+    {
+      n:'73',title:'积分上限是复合函数',
+      prompt:'设 <span class="math">G(x)=∫<sub>0</sub><sup>x²</sup>cos tdt</span>。求 <span class="math">G′(x)</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="积分上限x平方经过链式法则"><rect x="70" y="130" width="150" height="70" rx="8" fill="none" stroke="var(--blue)" stroke-width="3"/><rect x="395" y="130" width="150" height="70" rx="8" fill="none" stroke="var(--coral)" stroke-width="3"/><text class="strong-label" x="118" y="173">x → x²</text><text class="strong-label" x="420" y="173">cos(x²)</text><path class="curve" d="M225 165H390"/><text class="label" x="180" y="270">再乘上限 x² 的导数 2x</text></svg>',
+      steps:['先把上限 <span class="math">x²</span> 看成一个整体 <span class="math">u</span>。','基本定理给出外层导数 <span class="math">cos u</span>。','再使用链式法则乘 <span class="math">u′=2x</span>。','答案：<span class="math">G′(x)=2xcos(x²)</span>。','关键：上限不是单独的 x 时，别漏掉上限的导数。']
+    },
+    {
+      n:'74',title:'计算绝对值函数下的面积',
+      prompt:'计算 <span class="math">∫<sub>−1</sub><sup>2</sup>|x|dx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="绝对值V形图像下左右两个三角形"><path class="axis" d="M60 285H570M310 320V45"/><path class="curve" d="M120 95L310 285L540 55"/><path d="M215 190L310 285L310 190Z" fill="rgba(53,104,192,.12)"/><path d="M310 285L500 95L500 285Z" fill="rgba(233,93,117,.12)"/><text class="strong-label" x="205" y="315">−1</text><text class="strong-label" x="493" y="315">2</text></svg>',
+      steps:['绝对值在 0 处分段：<span class="math">|x|=−x</span>（x&lt;0），<span class="math">|x|=x</span>（x≥0）。','所以积分拆成 <span class="math">∫<sub>−1</sub><sup>0</sup>(−x)dx+∫<sub>0</sub><sup>2</sup>xdx</span>。','两部分分别是面积 <span class="math">1/2</span> 和 <span class="math">2</span>。','答案：<span class="math">5/2</span>。','关键：遇到绝对值，先在符号发生变化的位置分段。']
+    },
+    {
+      n:'75',title:'换元后识别完整微分',
+      prompt:'计算 <span class="math">∫<sub>0</sub><sup>√(π/2)</sup>2xcos(x²)dx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="令u等于x平方后积分上下限也随之变化"><text class="strong-label" x="85" y="115">u=x²</text><path class="arrow" d="M170 110H300"/><text class="strong-label" x="335" y="115">du=2xdx</text><path class="guide" d="M125 235H500"/><text class="label" x="105" y="270">x：原积分上下限</text><text class="label" x="335" y="270">u：0 → π/2</text></svg>',
+      steps:['令 <span class="math">u=x²</span>，则 <span class="math">du=2xdx</span>。','上下限随之变为：<span class="math">x=0→u=0</span>，<span class="math">x=√(π/2)→u=π/2</span>。','原积分变成 <span class="math">∫<sub>0</sub><sup>π/2</sup>cos udu</span>。','答案：<span class="math">[sin u]<sub>0</sub><sup>π/2</sup>=1</span>。','关键：定积分换元时，要么同时换上下限，要么最后换回原变量。']
+    },
+    {
+      n:'76',title:'用换元处理分式',
+      prompt:'计算 <span class="math">∫<sub>0</sub><sup>1</sup>x/(1+x²)dx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="分母一加x平方的导数与分子x匹配"><text class="strong-label" x="90" y="120">1+x²</text><path class="arrow" d="M190 115H315"/><text class="strong-label" x="350" y="120">2x</text><text class="label" x="150" y="235">分子差一个常数 1/2</text><path class="curve" d="M160 270H460"/></svg>',
+      steps:['令 <span class="math">u=1+x²</span>，则 <span class="math">du=2xdx</span>。','所以 <span class="math">xdx=du/2</span>。','上下限从 <span class="math">x=0,1</span> 变为 <span class="math">u=1,2</span>。','答案：<span class="math">½∫<sub>1</sub><sup>2</sup>du/u=½ln2</span>。','关键：分母的导数出现在分子时，通常会得到对数。']
+    },
+    {
+      n:'77',title:'由速度求净位移',
+      prompt:'物体速度为 <span class="math">v(t)=t²−2t</span>。求 <span class="math">0≤t≤3</span> 内的净位移。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="速度曲线先在时间轴下方后在上方，正负面积相抵"><path class="axis" d="M60 190H570M95 320V45"/><path class="curve" d="M95 190Q275 310 500 65"/><path class="guide" d="M365 55V305"/><text class="strong-label" x="355" y="220">2</text><path d="M95 190Q220 275 365 190Z" fill="rgba(233,93,117,.12)"/><path d="M365 190Q435 120 500 65L500 190Z" fill="rgba(53,104,192,.12)"/></svg>',
+      steps:['净位移等于速度在时间区间上的定积分。','计算 <span class="math">∫<sub>0</sub><sup>3</sup>(t²−2t)dt</span>。','原函数为 <span class="math">t³/3−t²</span>。','答案：<span class="math">[t³/3−t²]<sub>0</sub><sup>3</sup>=9−9=0</span>。','关键：净位移允许正负运动相互抵消；它不等于总路程。']
+    },
+    {
+      n:'78',title:'求函数的平均值',
+      prompt:'求 <span class="math">f(x)=x²</span> 在 <span class="math">[0,3]</span> 上的平均值。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="曲线下的面积与高度为平均值的矩形面积相同"><path class="axis" d="M60 295H570M95 320V45"/><path class="curve" d="M95 295Q285 290 515 55"/><rect x="95" y="215" width="420" height="80" fill="rgba(53,104,192,.08)" stroke="var(--blue)" stroke-width="2"/><path class="guide" d="M95 215H515"/><text class="strong-label" x="525" y="220">平均高度</text></svg>',
+      steps:['平均值公式为 <span class="math">f<sub>avg</sub>=1/(b−a)∫<sub>a</sub><sup>b</sup>f(x)dx</span>。','这里区间长度为 3。','积分为 <span class="math">∫<sub>0</sub><sup>3</sup>x²dx=[x³/3]<sub>0</sub><sup>3</sup>=9</span>。','答案：平均值为 <span class="math">9/3=3</span>。','关键：平均值是与曲线下净面积相同的等高矩形的高度。']
+    }
+  ];
+  const definiteIntegralMount=document.getElementById('definiteIntegralMount');
+  definiteIntegralMount.innerHTML=definiteIntegralQuestions.map(q=>{
+    const stepHtml=q.steps.map((s,i)=>'<li class="step"><span class="step-no">'+(i===4?'✓':i+1)+'</span><span class="step-text'+(i===3?' answer':'')+'">'+s+'</span></li>').join('');
+    return '<section class="exercise" id="i'+q.n+'" data-exercise><div class="chapter-head"><div class="chapter-no">'+q.n+'</div><div><h2>'+q.title+'</h2></div></div><div class="stage"><div class="visual">'+q.svg+'</div><div class="question-panel"><p class="prompt">'+q.prompt+'</p><div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps">'+stepHtml+'</ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div></div></div></section>';
+  }).join('');
+  const integrationMethodQuestions=[
+    {
+      n:'79',title:'分部积分处理多项式乘指数',
+      prompt:'计算 <span class="math">∫xeˣdx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="分部积分将x微分并将e的x次方积分"><rect x="70" y="105" width="170" height="75" rx="8" fill="none" stroke="var(--blue)" stroke-width="3"/><rect x="380" y="105" width="170" height="75" rx="8" fill="none" stroke="var(--coral)" stroke-width="3"/><text class="strong-label" x="118" y="150">u=x</text><text class="strong-label" x="424" y="150">dv=eˣdx</text><path class="arrow" d="M155 200V280M465 200V280"/><text class="label" x="120" y="310">du=dx</text><text class="label" x="420" y="310">v=eˣ</text></svg>',
+      steps:['使用公式 <span class="math">∫udv=uv−∫vdu</span>。','取 <span class="math">u=x</span>，<span class="math">dv=eˣdx</span>，则 <span class="math">du=dx</span>，<span class="math">v=eˣ</span>。','代入得到 <span class="math">xeˣ−∫eˣdx</span>。','答案：<span class="math">eˣ(x−1)+C</span>。','关键：让多项式部分微分后变简单，让容易积分的部分进入 dv。']
+    },
+    {
+      n:'80',title:'给对数补一个因子',
+      prompt:'计算 <span class="math">∫ln xdx</span>（<span class="math">x&gt;0</span>）。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="把自然对数乘以隐藏的常数一"><text class="strong-label" x="105" y="125">ln x</text><path class="arrow" d="M195 120H320"/><text class="strong-label" x="355" y="125">1 · ln x</text><text class="label" x="155" y="240">取 u=ln x，dv=dx</text></svg>',
+      steps:['把积分看成 <span class="math">∫1·ln xdx</span>。','取 <span class="math">u=ln x</span>，<span class="math">dv=dx</span>。','于是 <span class="math">du=dx/x</span>，<span class="math">v=x</span>。','答案：<span class="math">xln x−∫1dx=xln x−x+C</span>。','关键：只有一个对数或反三角函数时，隐藏的另一个因子通常是 1。']
+    },
+    {
+      n:'81',title:'连续两次分部积分',
+      prompt:'计算 <span class="math">∫<sub>0</sub><sup>1</sup>x²eˣdx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="x平方连续微分两次后变为零"><text class="strong-label" x="90" y="95">x²</text><path class="arrow" d="M145 90H240"/><text class="strong-label" x="275" y="95">2x</text><path class="arrow" d="M330 90H425"/><text class="strong-label" x="460" y="95">2</text><path class="curve" d="M95 220H500"/><text class="label" x="140" y="260">每次让多项式次数降低 1</text></svg>',
+      steps:['第一次分部积分：<span class="math">∫x²eˣdx=x²eˣ−∫2xeˣdx</span>。','再对 <span class="math">∫2xeˣdx</span> 分部积分。','得到原函数 <span class="math">eˣ(x²−2x+2)</span>。','答案：<span class="math">[eˣ(x²−2x+2)]<sub>0</sub><sup>1</sup>=e−2</span>。','关键：多项式乘指数或三角函数时，常需重复分部积分。']
+    },
+    {
+      n:'82',title:'偶次三角幂使用降幂公式',
+      prompt:'计算 <span class="math">∫sin²xdx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="正弦平方通过半角公式降为一减余弦二x的一半"><text class="strong-label" x="90" y="120">sin²x</text><path class="arrow" d="M190 115H315"/><text class="strong-label" x="350" y="120">(1−cos2x)/2</text><path class="curve" d="M110 240C180 170 250 310 320 240C390 170 460 310 530 240"/></svg>',
+      steps:['正弦的幂为偶数，使用降幂公式。','<span class="math">sin²x=(1−cos2x)/2</span>。','逐项积分：<span class="math">½∫1dx−½∫cos2xdx</span>。','答案：<span class="math">x/2−sin2x/4+C</span>。','关键：sin 或 cos 的偶次幂通常先用半角公式降幂。']
+    },
+    {
+      n:'83',title:'保留一个三角因子再换元',
+      prompt:'计算 <span class="math">∫sin³xcos xdx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="余弦x正好是正弦x的导数"><text class="strong-label" x="80" y="120">sin³x</text><text class="strong-label" x="250" y="120">· cos x dx</text><path class="arrow" d="M345 145V245"/><text class="strong-label" x="265" y="285">du，令 u=sin x</text></svg>',
+      steps:['注意到 <span class="math">sin x</span> 的导数是 <span class="math">cos x</span>。','令 <span class="math">u=sin x</span>，则 <span class="math">du=cos xdx</span>。','积分变为 <span class="math">∫u³du</span>。','答案：<span class="math">sin⁴x/4+C</span>。','关键：一个三角因子的导数完整出现时，直接把它设为 u。']
+    },
+    {
+      n:'84',title:'圆根式使用正弦换元',
+      prompt:'计算 <span class="math">∫√(9−x²)dx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="令x等于三sin theta后由勾股关系化简根式"><path class="axis" d="M75 285H550M310 315V55"/><path class="curve" d="M105 285Q310 65 515 285"/><path class="guide" d="M310 285L445 150L445 285"/><text class="strong-label" x="350" y="215">3</text><text class="label" x="385" y="305">3cosθ</text><text class="label" x="450" y="230">3sinθ</text></svg>',
+      steps:['根式是 <span class="math">√(a²−x²)</span> 型，令 <span class="math">x=3sinθ</span>。','则 <span class="math">dx=3cosθdθ</span>，根式变为 <span class="math">3cosθ</span>。','积分化为 <span class="math">9∫cos²θdθ</span>，再用降幂公式。','答案：<span class="math">x√(9−x²)/2+(9/2)arcsin(x/3)+C</span>。','关键：正弦换元把 <span class="math">1−sin²θ</span> 化成 <span class="math">cos²θ</span>。']
+    },
+    {
+      n:'85',title:'平方和使用正切换元',
+      prompt:'计算 <span class="math">∫dx/(x²+9)</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="令x等于三tan theta后平方和化为sec平方"><path class="guide" d="M135 285H500M255 285L430 120M430 120V285"/><text class="strong-label" x="315" y="190">3secθ</text><text class="label" x="325" y="310">3</text><text class="label" x="440" y="220">x=3tanθ</text></svg>',
+      steps:['分母是 <span class="math">x²+a²</span> 型，令 <span class="math">x=3tanθ</span>。','则 <span class="math">dx=3sec²θdθ</span>，分母为 <span class="math">9sec²θ</span>。','约分后积分变成 <span class="math">(1/3)∫dθ</span>。','答案：<span class="math">(1/3)arctan(x/3)+C</span>。','关键：正切换元利用恒等式 <span class="math">1+tan²θ=sec²θ</span>。']
+    },
+    {
+      n:'86',title:'分解两个不同的一次因子',
+      prompt:'计算 <span class="math">∫dx/(x²−1)</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="x平方减一分解为x减一乘x加一"><text class="strong-label" x="80" y="110">1/(x²−1)</text><path class="arrow" d="M205 105H305"/><text class="strong-label" x="335" y="110">A/(x−1)+B/(x+1)</text><path class="guide" d="M110 230H510"/><circle class="open-dot" cx="250" cy="230" r="8"/><circle class="open-dot" cx="390" cy="230" r="8"/><text class="label" x="235" y="270">−1</text><text class="label" x="382" y="270">1</text></svg>',
+      steps:['先因式分解：<span class="math">x²−1=(x−1)(x+1)</span>。','设 <span class="math">1/(x²−1)=A/(x−1)+B/(x+1)</span>。','比较得到 <span class="math">A=1/2，B=−1/2</span>。','答案：<span class="math">½ln|x−1|−½ln|x+1|+C</span>。','关键：部分分式把难积分的有理式拆成若干个对数型积分。']
+    },
+    {
+      n:'87',title:'先分解再求部分分式系数',
+      prompt:'计算 <span class="math">∫(3x+5)/(x²+3x+2)dx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="二次分母分解为x加一和x加二"><text class="strong-label" x="85" y="95">x²+3x+2</text><path class="arrow" d="M225 90H330"/><text class="strong-label" x="360" y="95">(x+1)(x+2)</text><text class="strong-label" x="145" y="230">2/(x+1)</text><text class="strong-label" x="365" y="230">1/(x+2)</text></svg>',
+      steps:['分母分解为 <span class="math">(x+1)(x+2)</span>。','设 <span class="math">(3x+5)/[(x+1)(x+2)]=A/(x+1)+B/(x+2)</span>。','比较系数得到 <span class="math">A=2，B=1</span>。','答案：<span class="math">2ln|x+1|+ln|x+2|+C</span>。','关键：积分前先检查分式是否真分式，并尽可能因式分解分母。']
+    },
+    {
+      n:'88',title:'判断 p 型反常积分收敛',
+      prompt:'判断并计算 <span class="math">∫<sub>1</sub><sup>∞</sup>1/x²dx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="一除以x平方曲线尾部面积有限"><path class="axis" d="M60 295H570M95 320V45"/><path class="curve" d="M150 65C175 170 225 235 545 285"/><path d="M150 65C175 170 225 235 545 285L545 295H150Z" fill="rgba(53,104,192,.10)"/><text class="strong-label" x="138" y="325">1</text><text class="label" x="455" y="260">尾部趋薄</text></svg>',
+      steps:['把无穷上限改写成极限：<span class="math">lim<sub>b→∞</sub>∫<sub>1</sub><sup>b</sup>x⁻²dx</span>。','原函数为 <span class="math">−1/x</span>。','得到 <span class="math">lim<sub>b→∞</sub>(−1/b+1)</span>。','答案：积分收敛，值为 <span class="math">1</span>。','关键：无穷区间不是直接代入 ∞，必须先写成有限区间积分的极限。']
+    },
+    {
+      n:'89',title:'识别临界的发散积分',
+      prompt:'判断 <span class="math">∫<sub>1</sub><sup>∞</sup>1/xdx</span> 是否收敛。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="一除以x虽然趋近零但尾部总面积无限"><path class="axis" d="M60 295H570M95 320V45"/><path class="curve" d="M145 65C185 155 265 225 550 275"/><path d="M145 65C185 155 265 225 550 275L550 295H145Z" fill="rgba(233,93,117,.10)"/><text class="label" x="375" y="235">高度趋零</text><text class="strong-label" x="360" y="325">但面积仍会无限累积</text></svg>',
+      steps:['写成 <span class="math">lim<sub>b→∞</sub>∫<sub>1</sub><sup>b</sup>dx/x</span>。','有限区间积分为 <span class="math">ln b−ln1=ln b</span>。','当 <span class="math">b→∞</span> 时，<span class="math">ln b→∞</span>。','答案：该反常积分发散。','关键：函数趋近于 0 并不足以保证无穷区间上的面积有限。']
+    },
+    {
+      n:'90',title:'用辛普森公式做数值积分',
+      prompt:'用 4 个等宽小区间的辛普森公式近似 <span class="math">∫<sub>0</sub><sup>2</sup>e<sup>−x²</sup>dx</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="用成对抛物线弧近似钟形曲线下的面积"><path class="axis" d="M60 295H570M95 320V45"/><path class="curve" d="M95 70C165 85 240 160 310 235C380 285 455 294 535 295"/><path class="curve2" d="M95 70Q200 80 310 235Q420 300 535 295"/><path class="guide" d="M95 70V295M205 120V295M315 240V295M425 285V295M535 295V295"/></svg>',
+      steps:['步长为 <span class="math">h=(2−0)/4=0.5</span>。','节点函数值约为 <span class="math">1,0.7788,0.3679,0.1054,0.0183</span>。','辛普森权重依次为 <span class="math">1,4,2,4,1</span>。','答案：<span class="math">(h/3)[f₀+4f₁+2f₂+4f₃+f₄]≈0.8818</span>。','关键：辛普森公式用抛物线段近似曲线，通常比同样分段数的矩形法更准确。']
+    }
+  ];
+  const integrationMethodsMount=document.getElementById('integrationMethodsMount');
+  integrationMethodsMount.innerHTML=integrationMethodQuestions.map(q=>{
+    const stepHtml=q.steps.map((s,i)=>'<li class="step"><span class="step-no">'+(i===4?'✓':i+1)+'</span><span class="step-text'+(i===3?' answer':'')+'">'+s+'</span></li>').join('');
+    return '<section class="exercise" id="m'+q.n+'" data-exercise><div class="chapter-head"><div class="chapter-no">'+q.n+'</div><div><h2>'+q.title+'</h2></div></div><div class="stage"><div class="visual">'+q.svg+'</div><div class="question-panel"><p class="prompt">'+q.prompt+'</p><div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps">'+stepHtml+'</ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div></div></div></section>';
+  }).join('');
+  const integralApplicationQuestions=[
+    {
+      n:'91',title:'两条曲线之间的面积',
+      prompt:'求 <span class="math">y=x</span> 与 <span class="math">y=x²</span> 在 <span class="math">0≤x≤1</span> 之间围成的面积。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="零到一之间直线在抛物线上方"><path class="axis" d="M60 295H570M95 320V45"/><path class="curve" d="M95 295L500 70"/><path class="curve2" d="M95 295Q300 290 500 70"/><path d="M95 295L500 70Q300 290 95 295Z" fill="rgba(53,104,192,.10)"/><rect x="305" y="185" width="12" height="55" fill="rgba(233,93,117,.20)" stroke="var(--coral)"/><text class="label" x="320" y="205">上−下</text></svg>',
+      steps:['先找上下关系：在 <span class="math">0&lt;x&lt;1</span> 上有 <span class="math">x&gt;x²</span>。','竖直小条的高度为 <span class="math">x−x²</span>。','面积为 <span class="math">∫<sub>0</sub><sup>1</sup>(x−x²)dx</span>。','答案：<span class="math">[x²/2−x³/3]<sub>0</sub><sup>1</sup>=1/6</span>。','关键：竖直切片的面积公式是“上函数减下函数”。']
+    },
+    {
+      n:'92',title:'改用水平切片计算面积',
+      prompt:'求曲线 <span class="math">x=y²</span> 与直线 <span class="math">x=2y</span> 围成的面积。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="横向切片连接右侧直线与左侧抛物线"><path class="axis" d="M70 290H560M120 320V45"/><path class="curve" d="M120 290Q220 210 500 70"/><path class="curve2" d="M120 290L500 70"/><path d="M120 290Q220 210 500 70L120 290Z" fill="rgba(53,104,192,.10)"/><rect x="235" y="190" width="115" height="12" fill="rgba(233,93,117,.20)" stroke="var(--coral)"/><text class="label" x="245" y="180">右−左</text></svg>',
+      steps:['交点满足 <span class="math">y²=2y</span>，所以 <span class="math">y=0,2</span>。','对固定 y，右边界是 <span class="math">x=2y</span>，左边界是 <span class="math">x=y²</span>。','面积为 <span class="math">∫<sub>0</sub><sup>2</sup>(2y−y²)dy</span>。','答案：<span class="math">[y²−y³/3]<sub>0</sub><sup>2</sup>=4/3</span>。','关键：水平切片用“右函数减左函数”，变量改为 y。']
+    },
+    {
+      n:'93',title:'圆盘法求旋转体体积',
+      prompt:'将 <span class="math">y=√x</span>、x 轴及 <span class="math">0≤x≤4</span> 围成的区域绕 x 轴旋转。求体积。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="根号曲线下区域绕x轴形成圆盘旋转体"><path class="axis" d="M65 260H565M95 310V45"/><path class="curve" d="M95 260Q260 120 515 75"/><path class="guide" d="M350 260V115"/><ellipse cx="350" cy="187" rx="18" ry="73" fill="rgba(53,104,192,.10)" stroke="var(--blue)" stroke-width="2"/><path class="arrow" d="M300 285Q350 320 410 282"/><text class="label" x="365" y="185">圆盘半径 y</text></svg>',
+      steps:['垂直于旋转轴取切片，旋转后得到圆盘。','圆盘半径为 <span class="math">R(x)=√x</span>，截面积为 <span class="math">πR²=πx</span>。','体积为 <span class="math">π∫<sub>0</sub><sup>4</sup>xdx</span>。','答案：<span class="math">π[x²/2]<sub>0</sub><sup>4</sup>=8π</span>。','关键：圆盘法积分的是横截面积 <span class="math">πR²</span>。']
+    },
+    {
+      n:'94',title:'圆环法处理内外半径',
+      prompt:'将 <span class="math">y=x</span> 与 <span class="math">y=x²</span> 在 <span class="math">[0,1]</span> 间的区域绕 x 轴旋转。求体积。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="两条曲线之间区域旋转形成带孔圆环"><path class="axis" d="M65 285H565M95 320V45"/><path class="curve" d="M95 285L500 70"/><path class="curve2" d="M95 285Q300 280 500 70"/><ellipse cx="340" cy="205" rx="30" ry="70" fill="rgba(53,104,192,.10)" stroke="var(--blue)" stroke-width="2"/><ellipse cx="340" cy="205" rx="14" ry="33" fill="#fff" stroke="var(--coral)" stroke-width="2"/><text class="label" x="375" y="160">R=x</text><text class="label" x="375" y="230">r=x²</text></svg>',
+      steps:['旋转后横截面是圆环而不是实心圆盘。','外半径 <span class="math">R=x</span>，内半径 <span class="math">r=x²</span>。','截面积为 <span class="math">π(R²−r²)=π(x²−x⁴)</span>。','答案：<span class="math">π∫<sub>0</sub><sup>1</sup>(x²−x⁴)dx=2π/15</span>。','关键：圆环面积是外圆面积减内圆面积。']
+    },
+    {
+      n:'95',title:'薄壳法求绕纵轴的体积',
+      prompt:'将 <span class="math">y=x</span>、x 轴和 <span class="math">0≤x≤1</span> 围成的区域绕 y 轴旋转。用薄壳法求体积。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="竖直小条绕y轴形成圆柱薄壳"><path class="axis" d="M85 290H560M130 320V45"/><path class="curve" d="M130 290L490 80"/><rect x="335" y="170" width="12" height="120" fill="rgba(233,93,117,.22)" stroke="var(--coral)"/><ellipse cx="341" cy="170" rx="120" ry="28" fill="none" stroke="var(--blue)" stroke-width="2"/><path class="guide" d="M221 170V290M461 170V290"/><text class="label" x="350" y="155">半径 x，高 x</text></svg>',
+      steps:['竖直小条绕 y 轴形成半径为 x 的圆柱薄壳。','薄壳高度为 <span class="math">y=x</span>，周长为 <span class="math">2πx</span>。','体积微元为 <span class="math">2πx·x dx</span>。','答案：<span class="math">2π∫<sub>0</sub><sup>1</sup>x²dx=2π/3</span>。','关键：薄壳法使用“周长 × 高度 × 厚度”。']
+    },
+    {
+      n:'96',title:'把曲线分成许多短线段',
+      prompt:'求 <span class="math">y=(2/3)x<sup>3/2</sup></span> 在 <span class="math">0≤x≤1</span> 上的弧长。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="曲线由许多短斜线段近似"><path class="axis" d="M60 295H570M95 320V45"/><path class="curve" d="M95 295C220 285 350 220 515 70"/><path class="curve2" d="M95 295L150 290L205 280L260 260L315 230L370 195L425 150L480 100L515 70"/><text class="label" x="250" y="120">每一小段近似直线</text></svg>',
+      steps:['弧长公式为 <span class="math">L=∫√(1+(y′)²)dx</span>。','求导得到 <span class="math">y′=√x</span>。','因此 <span class="math">L=∫<sub>0</sub><sup>1</sup>√(1+x)dx</span>。','答案：<span class="math">(2/3)[(1+x)<sup>3/2</sup>]<sub>0</sub><sup>1</sup>=(2/3)(2√2−1)</span>。','关键：弧长来自勾股定理，把每一小段看成斜边。']
+    },
+    {
+      n:'97',title:'旋转曲线得到曲面面积',
+      prompt:'将线段 <span class="math">y=x</span>（<span class="math">0≤x≤1</span>）绕 x 轴旋转。求所得曲面的面积。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="斜线绕x轴旋转形成圆锥侧面"><path class="axis" d="M65 180H565M100 320V40"/><path class="curve" d="M100 180L480 70"/><path class="curve2" d="M100 180L480 290"/><ellipse cx="480" cy="180" rx="25" ry="110" fill="none" stroke="var(--blue)" stroke-width="2"/><path class="guide" d="M480 70V290"/><text class="label" x="350" y="115">半径 y=x</text></svg>',
+      steps:['曲面面积公式为 <span class="math">S=2π∫y√(1+(y′)²)dx</span>。','这里 <span class="math">y=x</span>，<span class="math">y′=1</span>。','所以 <span class="math">S=2π∫<sub>0</sub><sup>1</sup>x√2dx</span>。','答案：<span class="math">π√2</span>。','关键：每段弧长旋转时扫出一个周长约为 <span class="math">2πy</span> 的窄带。']
+    },
+    {
+      n:'98',title:'计算拉伸弹簧所做的功',
+      prompt:'弹簧常数为 <span class="math">k=10 N/m</span>。把弹簧从自然长度拉伸到 <span class="math">0.3 m</span>，需要做多少功？',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="弹簧力随伸长量线性增加"><path class="axis" d="M70 285H560M105 320V45"/><path class="curve" d="M105 285L500 70"/><path d="M105 285L500 70L500 285Z" fill="rgba(53,104,192,.10)"/><text class="strong-label" x="505" y="315">0.3</text><text class="label" x="380" y="125">F=10x</text></svg>',
+      steps:['胡克定律给出拉力 <span class="math">F(x)=kx=10x</span>。','拉伸一小段 <span class="math">dx</span> 所做的功约为 <span class="math">F(x)dx</span>。','总功为 <span class="math">∫<sub>0</sub><sup>0.3</sup>10xdx</span>。','答案：<span class="math">[5x²]<sub>0</sub><sup>0.3</sup>=0.45 J</span>。','关键：力随位置变化时，不能直接用“最终力 × 距离”。']
+    },
+    {
+      n:'99',title:'非均匀细杆的质量与质心',
+      prompt:'一根细杆占据 <span class="math">0≤x≤2</span>，线密度为 <span class="math">ρ(x)=x+1</span>。求质量和质心。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="细杆从左到右密度逐渐增大，质心偏右"><path d="M95 180H525" stroke="var(--blue)" stroke-width="16" stroke-linecap="round"/><circle cx="150" cy="180" r="5" fill="#fff"/><circle cx="245" cy="180" r="7" fill="#fff"/><circle cx="340" cy="180" r="9" fill="#fff"/><circle cx="435" cy="180" r="11" fill="#fff"/><circle class="solid-dot" cx="346" cy="180" r="9"/><text class="strong-label" x="325" y="145">x̄=7/6</text><text class="label" x="90" y="230">0</text><text class="label" x="520" y="230">2</text></svg>',
+      steps:['质量为 <span class="math">m=∫<sub>0</sub><sup>2</sup>ρ(x)dx=∫<sub>0</sub><sup>2</sup>(x+1)dx=4</span>。','关于原点的一阶矩为 <span class="math">M=∫<sub>0</sub><sup>2</sup>xρ(x)dx</span>。','计算得 <span class="math">M=∫<sub>0</sub><sup>2</sup>(x²+x)dx=14/3</span>。','答案：质量为 4，质心 <span class="math">x̄=M/m=7/6</span>。','关键：质心是按质量加权的位置平均值，因此会偏向密度较大的一侧。']
+    },
+    {
+      n:'100',title:'均匀三角形薄片的质心',
+      prompt:'求区域 <span class="math">0≤y≤x≤1</span> 的均匀薄片质心。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="直角三角形薄片及位于三分线交点的质心"><path class="axis" d="M70 290H560M110 320V45"/><path d="M110 290L500 290L500 70Z" fill="rgba(53,104,192,.10)" stroke="var(--blue)" stroke-width="3"/><circle class="solid-dot" cx="370" cy="217" r="9"/><path class="guide" d="M110 290L500 180M305 290L500 70"/><text class="strong-label" x="382" y="210">(2/3,1/3)</text></svg>',
+      steps:['区域是顶点为 <span class="math">(0,0),(1,0),(1,1)</span> 的直角三角形。','均匀三角形的质心坐标等于三个顶点坐标的平均。','所以 <span class="math">x̄=(0+1+1)/3=2/3</span>，<span class="math">ȳ=(0+0+1)/3=1/3</span>。','答案：质心为 <span class="math">(2/3,1/3)</span>。','关键：一般区域要用二重积分；三角形可直接利用顶点平均这一结论。']
+    }
+  ];
+  const integralApplicationsMount=document.getElementById('integralApplicationsMount');
+  integralApplicationsMount.innerHTML=integralApplicationQuestions.map(q=>{
+    const stepHtml=q.steps.map((s,i)=>'<li class="step"><span class="step-no">'+(i===4?'✓':i+1)+'</span><span class="step-text'+(i===3?' answer':'')+'">'+s+'</span></li>').join('');
+    return '<section class="exercise" id="p'+q.n+'" data-exercise><div class="chapter-head"><div class="chapter-no">'+q.n+'</div><div><h2>'+q.title+'</h2></div></div><div class="stage"><div class="visual">'+q.svg+'</div><div class="question-panel"><p class="prompt">'+q.prompt+'</p><div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps">'+stepHtml+'</ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div></div></div></section>';
+  }).join('');
+  const differentialEquationQuestions=[
+    {
+      n:'101',title:'从方向场猜出解的形状',
+      prompt:'微分方程为 <span class="math">y′=x</span>。根据方向场写出它的通解。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="斜率只随x变化的方向场与一族抛物线"><path class="axis" d="M60 190H570M310 320V45"/><g stroke="#aab1bd" stroke-width="2"><path d="M95 81l28 14M95 131l28 14M95 181l28 14M95 231l28 14M190 82l25 8M190 132l25 8M190 182l25 8M190 232l25 8M298 90h25M298 140h25M298 190h25M298 240h25M405 90l25 -8M405 140l25 -8M405 190l25 -8M405 240l25 -8M500 90l28 -14M500 140l28 -14M500 190l28 -14M500 240l28 -14"/></g><path class="curve" d="M85 95Q310 285 535 95"/><path class="curve2" d="M85 45Q310 235 535 45"/></svg>',
+      steps:['方向场显示：同一个 x 位置上的短线斜率相同，与 y 无关。','要找导数为 x 的函数。','积分得到 <span class="math">y=∫xdx=x²/2+C</span>。','答案：通解为 <span class="math">y=x²/2+C</span>。','关键：微分方程给斜率，求解就是寻找具有这些斜率的曲线族。']
+    },
+    {
+      n:'102',title:'判断函数是否为微分方程的解',
+      prompt:'验证 <span class="math">y=Ce<sup>2x</sup></span> 是否满足 <span class="math">y′=2y</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="不同常数C对应一族指数解曲线"><path class="axis" d="M60 260H570M170 320V45"/><path class="curve" d="M75 245C190 235 310 185 520 60"/><path class="curve2" d="M75 252C210 248 350 225 535 150"/><path class="guide" d="M75 268C230 275 390 300 535 330"/><text class="label" x="430" y="75">C&gt;0</text><text class="label" x="430" y="165">较小的 C</text></svg>',
+      steps:['对候选函数直接求导。','<span class="math">y′=C·2e<sup>2x</sup>=2Ce<sup>2x</sup></span>。','而 <span class="math">2y=2Ce<sup>2x</sup></span>。','答案：两边相等，所以任意常数 C 都给出一个解。','关键：验证解不需要重新求方程，只要代回原方程检查即可。']
+    },
+    {
+      n:'103',title:'分离变量并使用初值',
+      prompt:'解初值问题 <span class="math">dy/dx=xy</span>，<span class="math">y(0)=2</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="将所有y移到左边所有x移到右边"><text class="strong-label" x="85" y="85">dy/dx=xy</text><path class="arrow" d="M220 80H330"/><text class="strong-label" x="365" y="85">dy/y=x dx</text><path class="curve" d="M85 120Q300 310 535 120"/><circle class="solid-dot" cx="300" cy="285" r="7"/><text class="label" x="312" y="280">y(0)=2</text></svg>',
+      steps:['把 y 项移到左边、x 项移到右边：<span class="math">dy/y=xdx</span>。','两边积分：<span class="math">ln|y|=x²/2+C</span>。','指数化得到 <span class="math">y=Ae<sup>x²/2</sup></span>。','答案：由 <span class="math">y(0)=2</span> 得 <span class="math">A=2</span>，所以 <span class="math">y=2e<sup>x²/2</sup></span>。','关键：通解中的常数要在最后用初值确定。']
+    },
+    {
+      n:'104',title:'两边都出现平方和',
+      prompt:'解初值问题 <span class="math">dy/dx=(1+y²)/(1+x²)</span>，<span class="math">y(0)=0</span>。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="分离后两边都积分为反正切"><text class="strong-label" x="65" y="105">dy/(1+y²)</text><text class="strong-label" x="275" y="105">=</text><text class="strong-label" x="335" y="105">dx/(1+x²)</text><path class="arrow" d="M175 150V245M445 150V245"/><text class="strong-label" x="105" y="285">arctan y</text><text class="strong-label" x="380" y="285">arctan x</text></svg>',
+      steps:['分离变量：<span class="math">dy/(1+y²)=dx/(1+x²)</span>。','两边积分得到 <span class="math">arctan y=arctan x+C</span>。','代入初值 <span class="math">(0,0)</span>，得到 <span class="math">C=0</span>。','答案：<span class="math">arctan y=arctan x</span>，所以 <span class="math">y=x</span>。','关键：分离变量后的两边可能对应同一种标准原函数。']
+    },
+    {
+      n:'105',title:'建立指数增长模型',
+      prompt:'某种细菌数量的增长率与当前数量成正比，比例常数为 0.3，初始数量为 100。写出数量函数。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="数量越多增长越快的指数曲线"><path class="axis" d="M60 290H570M95 320V45"/><path class="curve" d="M95 270C220 260 350 210 520 55"/><circle class="solid-dot" cx="95" cy="270" r="7"/><text class="strong-label" x="105" y="260">P(0)=100</text><path class="arrow" d="M380 170L455 95"/><text class="label" x="300" y="190">越多 → 增长越快</text></svg>',
+      steps:['“增长率与当前数量成正比”翻译为 <span class="math">P′=0.3P</span>。','该方程的通解为 <span class="math">P(t)=Ce<sup>0.3t</sup></span>。','初值 <span class="math">P(0)=100</span> 给出 <span class="math">C=100</span>。','答案：<span class="math">P(t)=100e<sup>0.3t</sup></span>。','关键：指数模型的核心假设是“单位数量拥有相同的增长能力”。']
+    },
+    {
+      n:'106',title:'由半衰期确定衰减常数',
+      prompt:'某物质按指数规律衰减，半衰期为 10 年。30 年后还剩初始量的多少？',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="每经过十年数量减半的阶梯标记与衰减曲线"><path class="axis" d="M60 290H570M95 320V45"/><path class="curve" d="M95 70C180 140 270 205 520 275"/><path class="guide" d="M95 70H205M205 180H315M315 235H425M205 70V290M315 70V290M425 70V290"/><text class="strong-label" x="180" y="315">10</text><text class="strong-label" x="290" y="315">20</text><text class="strong-label" x="400" y="315">30</text><text class="label" x="115" y="105">1</text><text class="label" x="215" y="175">1/2</text><text class="label" x="325" y="230">1/4</text><text class="label" x="435" y="260">1/8</text></svg>',
+      steps:['每经过一个半衰期，剩余量乘以 <span class="math">1/2</span>。','30 年包含 <span class="math">30/10=3</span> 个半衰期。','因此剩余比例为 <span class="math">(1/2)³</span>。','答案：剩余初始量的 <span class="math">1/8</span>，即 12.5%。','关键：半衰期题可以直接按周期计数，也可以写成指数衰减方程。']
+    },
+    {
+      n:'107',title:'读懂 Logistic 模型的平衡点',
+      prompt:'人口满足 <span class="math">P′=0.2P(1−P/1000)</span>。求平衡点，并判断增长最快时的人口。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="S形Logistic曲线趋近承载量一千并在五百附近最陡"><path class="axis" d="M60 290H570M95 320V45"/><path class="guide" d="M95 75H545"/><path class="curve" d="M95 280C180 275 235 250 290 185C345 120 410 82 545 76"/><circle class="solid-dot" cx="300" cy="175" r="8"/><text class="strong-label" x="550" y="80">1000</text><text class="strong-label" x="310" y="165">500</text></svg>',
+      steps:['平衡点满足 <span class="math">P′=0</span>。','由 <span class="math">0.2P(1−P/1000)=0</span> 得 <span class="math">P=0</span> 或 <span class="math">P=1000</span>。','增长率关于 P 是一条开口向下的二次函数，顶点在两个零点中间。','答案：平衡点为 0 和 1000；增长最快时 <span class="math">P=500</span>。','关键：承载量 K 是稳定上限，而增长最快发生在 K/2。']
+    },
+    {
+      n:'108',title:'求 Logistic 模型达到一半承载量的时间',
+      prompt:'已知 <span class="math">P′=0.5P(1−P/100)</span>，<span class="math">P(0)=20</span>。求 <span class="math">P=50</span> 时的时间。',
+      svg:'<svg viewBox="0 0 620 360" role="img" aria-label="Logistic曲线从二十增长并在五十处达到最陡点"><path class="axis" d="M60 290H570M95 320V45"/><path class="guide" d="M95 80H545M95 185H545"/><path class="curve" d="M95 250C185 245 250 215 310 155C370 100 440 82 545 80"/><circle class="solid-dot" cx="280" cy="185" r="8"/><text class="strong-label" x="548" y="85">100</text><text class="strong-label" x="548" y="190">50</text><text class="label" x="285" y="215">t=?</text></svg>',
+      steps:['Logistic 解的形式为 <span class="math">P(t)=K/[1+Ae<sup>−rt</sup>]</span>。','由 <span class="math">K=100</span>、<span class="math">P(0)=20</span> 得 <span class="math">A=4</span>。','令 <span class="math">50=100/[1+4e<sup>−0.5t</sup>]</span>，得到 <span class="math">e<sup>−0.5t</sup>=1/4</span>。','答案：<span class="math">t=2ln4≈2.77</span>。','关键：先由初值确定常数 A，再代入目标数量解时间。']
+    }
+  ];
+  const differentialEquationsMount=document.getElementById('differentialEquationsMount');
+  differentialEquationsMount.innerHTML=differentialEquationQuestions.map(q=>{
+    const stepHtml=q.steps.map((s,i)=>'<li class="step"><span class="step-no">'+(i===4?'✓':i+1)+'</span><span class="step-text'+(i===3?' answer':'')+'">'+s+'</span></li>').join('');
+    return '<section class="exercise" id="e'+q.n+'" data-exercise><div class="chapter-head"><div class="chapter-no">'+q.n+'</div><div><h2>'+q.title+'</h2></div></div><div class="stage"><div class="visual">'+q.svg+'</div><div class="question-panel"><p class="prompt">'+q.prompt+'</p><div class="answer-label"><span>逐步解析</span><span class="count">0 / 5</span></div><ol class="steps">'+stepHtml+'</ol><div class="controls"><button class="reveal">展开第 1 步</button><button class="reset" hidden>重新思考</button></div></div></div></section>';
+  }).join('');
+  function typesetRadicals(scope=document){
+    scope.querySelectorAll('.math').forEach(math=>{
+      const walker=document.createTreeWalker(math,NodeFilter.SHOW_TEXT);
+      const nodes=[];
+      while(walker.nextNode())nodes.push(walker.currentNode);
+      nodes.forEach(node=>{
+        if(!node.nodeValue.includes('√')||node.parentElement.closest('.radical'))return;
+        const source=node.nodeValue,fragment=document.createDocumentFragment();
+        let cursor=0;
+        while(cursor<source.length){
+          const mark=source.indexOf('√',cursor);
+          if(mark<0){fragment.append(source.slice(cursor));break;}
+          fragment.append(source.slice(cursor,mark));
+          let start=mark+1,end=start,radicand='';
+          if(source[start]==='('){
+            let depth=1;end=start+1;
+            while(end<source.length&&depth){
+              if(source[end]==='(')depth++;
+              else if(source[end]===')')depth--;
+              end++;
+            }
+            if(depth===0)radicand=source.slice(start+1,end-1);
+          }else if(/[0-9.]/.test(source[start]||'')){
+            while(end<source.length&&/[0-9.]/.test(source[end]))end++;
+            radicand=source.slice(start,end);
+          }else if(source[start]){
+            end=start+1;
+            while(end<source.length&&/[⁰¹²³⁴⁵⁶⁷⁸⁹′]/.test(source[end]))end++;
+            radicand=source.slice(start,end);
+          }
+          if(!radicand){fragment.append('√');cursor=start;continue;}
+          const radical=document.createElement('span');
+          radical.className='radical';
+          radical.setAttribute('aria-label','平方根 '+radicand);
+          const body=document.createElement('span');
+          body.className='radicand';
+          body.textContent=radicand;
+          radical.append(body);
+          fragment.append(radical);
+          cursor=end;
+        }
+        node.replaceWith(fragment);
+      });
+    });
+  }
+  typesetRadicals();
+  const exercises=[...document.querySelectorAll('[data-exercise]')];
+  const done=new Set();
+  function updateProgress(){
+    document.getElementById('doneCount').textContent=done.size;
+    document.getElementById('progressBar').style.width=(done.size/exercises.length*100)+'%';
+  }
+  exercises.forEach((box,index)=>{
+    const steps=[...box.querySelectorAll('.step')],button=box.querySelector('.reveal'),reset=box.querySelector('.reset'),count=box.querySelector('.count');
+    let visible=0;
+    const paint=()=>{
+      count.textContent=visible+' / '+steps.length;
+      reset.hidden=visible===0;
+      if(visible===0) button.textContent='展开第 1 步';
+      else if(visible<steps.length-1) button.textContent='继续下一步';
+      else if(visible===steps.length-1) button.textContent='查看一句话总结';
+      else {button.textContent='已全部展开';button.disabled=true;done.add(index);updateProgress();}
+    };
+    button.addEventListener('click',()=>{
+      if(visible>=steps.length)return;
+      steps[visible].classList.add('visible');
+      visible+=1;paint();
+    });
+    reset.addEventListener('click',()=>{
+      steps.forEach(s=>s.classList.remove('visible'));visible=0;button.disabled=false;done.delete(index);updateProgress();paint();button.focus();
+    });
+    paint();
+  });
+  const path=document.getElementById('oscillation');
+  if(path){
+    let d='';
+    for(let px=82;px<=538;px+=2){
+      const x=(px-310)/84;
+      const y=190-17*x*x*Math.sin(9/(Math.abs(x)<.035?(x<0?-.035:.035):x));
+      d+=(px===82?'M':'L')+px.toFixed(1)+' '+y.toFixed(1)+' ';
+    }
+    path.setAttribute('d',d);
+  }
+  const links=[...document.querySelectorAll('nav a')];
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}
+  }),{rootMargin:'-35% 0px -55% 0px'});
+  exercises.forEach(x=>observer.observe(x));
+</script>
+</body>
+</html>
