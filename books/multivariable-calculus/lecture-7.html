@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="多元微积分在线书：第7讲 曲面积分">
+<title>第7讲 · 曲面积分 | 多元微积分在线书</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<style>
+:root{--bg:#08090b;--panel:#0d0f13;--line:#2a2e35;--text:#f3f5f6;--muted:#a0a5ad;--weak:#656b75;--gold:#f7cc63;--blue:#6cb6ff;--teal:#54e1c3;--purple:#c9a4ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--gold);text-decoration:none}a:hover{color:#ffe29a}.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;background:rgba(8,9,11,.94);backdrop-filter:blur(12px);z-index:20;font-size:13px}.topbar .brand{color:var(--muted);letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1440px;margin:auto}.sidebar{position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--line);padding:28px 18px 40px 24px}.side-label{font-size:11px;color:var(--weak);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}.chapter-list{list-style:none;padding:0;margin:0 0 28px}.chapter-list li{margin:4px 0}.chapter-list a{display:block;color:var(--muted);font-size:13px;line-height:1.55;padding:8px 10px;border-radius:6px}.chapter-list a.active{background:#17150f;color:var(--gold);border-left:2px solid var(--gold)}.anchor-list{border-top:1px solid var(--line);padding-top:18px}.anchor-list a{display:block;padding:5px 10px;color:var(--weak);font-size:12px;line-height:1.5}.anchor-list a:hover{color:var(--text)}
+main{width:min(860px,calc(100% - 72px));margin:0 auto;padding:72px 0 100px}.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.2;letter-spacing:-.04em;margin:0 0 12px;color:var(--gold);font-weight:650}.hero .subtitle{font-size:18px;color:var(--muted);margin:0 0 26px}.hero .intro{font-size:16px;line-height:2;color:#d5d8dc;border-left:2px solid var(--gold);padding-left:20px;margin:30px 0 52px}
+section{margin:0 0 66px;scroll-margin-top:85px}h2{font-size:27px;line-height:1.4;color:var(--gold);margin:0 0 22px;font-weight:650}h3{font-size:19px;color:var(--text);margin:30px 0 10px}p{margin:0 0 17px;color:#d9dce0}strong,b{color:var(--text)}.key{color:var(--gold)}.section-lead{color:var(--muted)}figure{margin:28px 0 30px;padding:12px 0 0}figure svg{display:block;width:100%;height:auto;max-height:360px;overflow:visible}figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:13px}
+.formula{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px 22px;margin:20px 0 24px;overflow-x:auto;color:var(--text)}.formula .katex-display{margin:.25em 0}.katex,.katex *{color:var(--text)!important}.katex-display{overflow-x:auto;overflow-y:hidden}
+.note{border-left:2px solid var(--teal);padding:12px 18px;margin:24px 0;color:var(--muted);background:rgba(84,225,195,.045)}.note b{color:var(--teal)}.takeaway{border:1px solid var(--line);border-radius:10px;padding:22px 24px;background:#0b0d10;margin-top:38px}.takeaway>b{color:var(--gold);font-size:17px}.takeaway p{margin:8px 0 0;color:#cbd0d5}
+.roadmap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 28px}.roadmap div{padding:13px 15px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.roadmap b{display:block;color:var(--gold);font-size:13px}.roadmap span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.problem{border-top:1px solid var(--line);padding:20px 0 18px}.problem h3{font-size:17px;margin:0 0 8px;color:var(--gold)}.problem p{margin-bottom:12px}details{margin-top:14px}summary{display:inline-block;cursor:pointer;color:var(--gold);font-size:13px;border:1px solid #5d4b25;border-radius:6px;padding:5px 12px;list-style:none}summary::-webkit-details-marker{display:none}details[open] summary{background:#1b170d}details>p,details>.formula{margin-top:15px}
+.pager{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:26px;margin-top:70px}.pager a{border:1px solid var(--line);padding:12px 16px;border-radius:8px;color:var(--muted);font-size:13px;max-width:48%}.pager a:hover{border-color:var(--gold);color:var(--gold)}.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding-top:22px;color:var(--weak);font-size:12px;margin-top:70px}
+.mobile-toc{display:none}
+@media(max-width:900px){.layout{display:block}.sidebar{position:relative;top:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 20px}.chapter-list{display:flex;overflow-x:auto;gap:5px;margin:0}.chapter-list li{flex:0 0 auto}.chapter-list a{white-space:nowrap}.side-label{display:none}.anchor-list{display:flex;flex-wrap:wrap;gap:3px;max-height:92px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.anchor-list a{padding:3px 7px}main{width:min(820px,calc(100% - 40px));padding:48px 0 70px}.topbar{padding:0 18px}}
+@media(max-width:560px){body{font-size:15px}.topbar{height:52px;font-size:11px}.sidebar{padding:9px 10px}.chapter-list a{font-size:11px;padding:7px 9px}main{width:calc(100% - 34px);padding-top:38px}.hero h1{font-size:35px}.hero .subtitle{font-size:16px}.hero .intro{font-size:14px;padding-left:14px;margin-bottom:40px}h2{font-size:23px}.roadmap{grid-template-columns:1fr}.formula{padding:13px 12px;font-size:14px}.pager a{font-size:11px;padding:10px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a href="../../index.html">← 个人学习首页</a><span class="brand">多元微积分 · 在线书</span></header>
+<div class="layout">
+<aside class="sidebar">
+<p class="side-label">BOOK CONTENTS</p>
+<ul class="chapter-list">
+<li><a href="lecture-1.html">第 1 讲 · 向量与空间几何</a></li>
+<li><a href="lecture-2.html">第 2 讲 · 多元函数微分</a></li>
+<li><a href="lecture-3.html">第 3 讲 · 泰勒公式与最优化</a></li>
+<li><a href="lecture-4.html">第 4 讲 · 多重积分</a></li>
+<li><a href="lecture-5.html">第 5 讲 · 向量场与曲线积分</a></li>
+<li><a href="lecture-6.html">第 6 讲 · 保守场与格林定理</a></li>
+<li><a href="lecture-7.html" class="active">第 7 讲 · 曲面积分</a></li>
+<li><a href="lecture-8.html">第 8 讲 · 向量积分定理</a></li>
+</ul>
+<div class="anchor-list"><p class="side-label">本讲目录</p><a href="#surface">曲面参数化</a>
+<a href="#tangent">面元与法向量</a>
+<a href="#scalar">标量曲面积分</a>
+<a href="#flux">通量</a>
+<a href="#orientation">方向与计算例子</a>
+<a href="#practice">基础重要习题</a></div>
+</aside>
+<main>
+<div class="hero">
+<div class="eyebrow">MULTIVARIABLE CALCULUS · LECTURE 07</div>
+<h1>第 7 讲 · 曲面积分</h1>
+<p class="subtitle">把曲面切成小片：累加面积，或计算穿过曲面的流量</p>
+<p class="intro">第五、六讲沿曲线累加场的作用；本讲把积分对象从一条线扩展成一张曲面。把曲面想象成一张滤网：我们可以计算薄膜本身累积了多少质量，也可以计算有多少水流真正穿过它。理解这两种曲面积分，关键是看懂曲面小片的面积和法向量。</p>
+</div>
+
+<section id="surface">
+<h2>1. 曲面参数化：用两个参数描出一张曲面</h2>
+<p>一条曲线通常只需要一个参数：参数 \(u\) 改变时，点沿着曲线移动。一张曲面有两个方向可以移动，因此通常需要两个参数 \(u,v\)。你可以把它想成一张布：一个参数沿着“经向”移动，另一个参数沿着“纬向”移动；两个参数一起决定曲面上的一个点。</p>
+<div class="formula">$$\mathbf r(u,v)=\langle x(u,v),y(u,v),z(u,v)\rangle,\qquad (u,v)\in D.$$</div>
+<figure><svg viewBox="0 0 680 330" role="img" aria-label="曲面参数化及两个参数方向"><path d="M100 225 Q250 70 570 155 Q440 290 100 225Z" fill="#54e1c3" fill-opacity=".10" stroke="#54e1c3" stroke-width="2.5"/><path d="M150 210 Q280 90 520 160 M205 235 Q330 120 555 175 M265 250 Q390 145 570 190" fill="none" stroke="#6cb6ff" stroke-width="1.5"/><path d="M170 175 Q210 220 240 255 M280 130 Q320 185 350 245 M410 125 Q445 175 480 215" fill="none" stroke="#c9a4ff" stroke-width="1.5"/><circle cx="350" cy="170" r="5" fill="#f7cc63"/><path d="M350 170 L435 145" stroke="#f7cc63" stroke-width="2.5"/><path d="M435 145 l-12 -2 l6 10" fill="none" stroke="#f7cc63" stroke-width="2"/><path d="M350 170 L315 220" stroke="#c9a4ff" stroke-width="2.5"/><path d="M315 220 l2 -12 l9 6" fill="none" stroke="#c9a4ff" stroke-width="2"/><text x="443" y="143" fill="#f7cc63" font-size="15">u 方向</text><text x="270" y="238" fill="#c9a4ff" font-size="15">v 方向</text><text x="365" y="165" fill="#f3f5f6" font-size="14">r(u,v)</text><text x="95" y="290" fill="#a0a5ad" font-size="14">改变 u、v，就能走遍参数区域 D 对应的曲面片</text></svg><figcaption>两个参数方向在曲面上形成两条切向方向；参数平面中的小矩形对应曲面上的小片。</figcaption></figure>
+<p>最常见的例子是图形曲面 \(z=g(x,y)\)。直接令 \(u=x,\ v=y\)，就得到</p>
+<div class="formula">$$\mathbf r(u,v)=\langle u,v,g(u,v)\rangle.$$</div>
+<p>参数化的价值在于：把曲面上的几何问题，转成参数平面 \(D\) 上的二重积分。</p>
+</section>
+
+<section id="tangent">
+<h2>2. 面元与法向量：叉积同时给出方向和面积</h2>
+<p>把曲面想象成一块很薄的网。参数平面里取一个很小的矩形，边长分别是 \(\Delta u,\Delta v\)。映射到曲面上后，它近似成为一个由两条切向量张成的平行四边形。</p>
+<p>两条切向量分别是</p>
+<div class="formula">$$\mathbf r_u=\frac{\partial\mathbf r}{\partial u},\qquad \mathbf r_v=\frac{\partial\mathbf r}{\partial v}.$$</div>
+<figure><svg viewBox="0 0 680 330" role="img" aria-label="曲面上的小平行四边形和叉积法向量"><path d="M170 230 L340 170 L500 215 L330 275 Z" fill="#54e1c3" fill-opacity=".15" stroke="#54e1c3" stroke-width="2.5"/><path d="M330 275 L330 100" stroke="#a0a5ad" stroke-dasharray="5 5" stroke-width="1.5"/><path d="M330 275 L460 85" stroke="#6cb6ff" stroke-width="3"/><path d="M460 85 l-3 15 l-9 -6" fill="none" stroke="#6cb6ff" stroke-width="2"/><path d="M330 275 L170 230" stroke="#f7cc63" stroke-width="3"/><path d="M170 230 l13 -7 l-3 12" fill="none" stroke="#f7cc63" stroke-width="2"/><path d="M330 275 L330 90" stroke="#c9a4ff" stroke-width="3"/><path d="M330 90 l-7 13 l14 0" fill="none" stroke="#c9a4ff" stroke-width="2"/><text x="466" y="82" fill="#6cb6ff" font-size="15">rᵤ</text><text x="120" y="220" fill="#f7cc63" font-size="15">rᵥ</text><text x="345" y="102" fill="#c9a4ff" font-size="15">法向量 rᵤ × rᵥ</text><text x="350" y="305" fill="#a0a5ad" font-size="14">小曲面片 ≈ 两条切向量张成的平行四边形</text></svg><figcaption>叉积方向垂直于两条切向量；叉积的模长就是它们张成的平行四边形面积。</figcaption></figure>
+<p>因此，小曲面片面积近似为 \(\|\mathbf r_u\times\mathbf r_v\|\Delta u\Delta v\)。把小片缩得足够细，就得到面元公式：</p>
+<div class="formula">$$dS=\|\mathbf r_u\times\mathbf r_v\|\,du\,dv.$$</div>
+<p>而 \(\mathbf r_u\times\mathbf r_v\) 本身是一个法向量。若需要单位法向量，就把它除以自己的长度：</p>
+<div class="formula">$$\mathbf n=\frac{\mathbf r_u\times\mathbf r_v}{\|\mathbf r_u\times\mathbf r_v\|}.$$</div>
+<p>交换叉积顺序会反转方向：\(\mathbf r_v\times\mathbf r_u=-(\mathbf r_u\times\mathbf r_v)\)。这正是曲面“朝上”还是“朝下”、闭曲面“朝外”还是“朝内”的来源。</p>
+</section>
+
+<section id="scalar">
+<h2>3. 标量曲面积分：把曲面铺成小片后逐片累加</h2>
+<p>假设一张薄膜上每个位置都有面密度 \(f(x,y,z)\)。薄膜总质量怎么计算？把曲面切成很多小片，每片质量约等于“该处面密度 × 小片面积”，然后把所有小片加起来。</p>
+<figure><svg viewBox="0 0 680 320" role="img" aria-label="曲面网格小片上累加标量密度"><path d="M95 220 Q240 55 575 145 Q430 285 95 220Z" fill="#54e1c3" fill-opacity=".09" stroke="#54e1c3" stroke-width="2"/><g stroke="#6cb6ff" stroke-width="1.4" fill="none"><path d="M140 205 Q270 95 535 155 M190 225 Q320 125 560 175 M250 245 Q380 155 565 195"/><path d="M175 170 Q210 210 245 245 M275 130 Q310 180 345 240 M385 115 Q420 165 455 220 M490 130 Q520 170 545 200"/></g><path d="M320 153 L365 135 L395 157 L350 177 Z" fill="#f7cc63" fill-opacity=".22" stroke="#f7cc63" stroke-width="2"/><text x="405" y="130" fill="#f7cc63" font-size="15">小片面积 ΔS</text><text x="100" y="280" fill="#a0a5ad" font-size="14">每一片贡献约为 f × ΔS，再把所有小片相加</text></svg><figcaption>曲面被分成小面片；每片的密度乘面积，累加得到总量。</figcaption></figure>
+<p>这就是标量曲面积分：</p>
+<div class="formula">$$\iint_S f\,dS.$$</div>
+<p>若曲面由 \(\mathbf r(u,v)\) 参数化，则</p>
+<div class="formula">$$\iint_S f\,dS=\iint_D f(\mathbf r(u,v))\,\|\mathbf r_u\times\mathbf r_v\|\,du\,dv.$$</div>
+<p>对于图形曲面 \(z=g(x,y)\)，可直接使用</p>
+<div class="formula">$$dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy.$$</div>
+<p>所以</p>
+<div class="formula">$$\iint_S f\,dS=\iint_D f(x,y,g(x,y))\sqrt{1+g_x^2+g_y^2}\,dx\,dy.$$</div>
+<p>标量曲面积分不依赖法向量朝向：把曲面翻面，面积和密度都没有改变。</p>
+</section>
+
+<section id="flux">
+<h2>4. 通量：水流穿过一张滤网的总流量</h2>
+<p>现在不再问曲面上“有多少质量”，而是问有多少水真正穿过曲面。假设 \(\mathbf F\) 是水流速度场，曲面像一张滤网。水流若垂直穿过滤网，穿过量最大；若水流沿着滤网表面滑过，就几乎没有水穿过去。</p>
+<figure><svg viewBox="0 0 680 330" role="img" aria-label="水流穿过有法向量的曲面产生通量"><path d="M170 230 Q300 70 510 160 L470 245 Q280 175 170 230Z" fill="#54e1c3" fill-opacity=".12" stroke="#54e1c3" stroke-width="2.5"/><path d="M335 180 L335 48" stroke="#f7cc63" stroke-width="3"/><path d="M335 48 l-8 14 h16 Z" fill="#f7cc63"/><text x="350" y="55" fill="#f7cc63" font-size="15">法向 n</text><g stroke="#6cb6ff" stroke-width="2.6" fill="none"><path d="M245 35 L275 115 l-8 -7 m8 7 l4 -11"/><path d="M335 18 L335 105 l-7 -10 m7 10 l7 -10"/><path d="M425 30 L400 120 l-2 -12 m2 12 l9 -8"/></g><text x="455" y="38" fill="#6cb6ff" font-size="15">流速 F</text><path d="M350 180 L420 155" stroke="#a0a5ad" stroke-dasharray="4 4" stroke-width="1.5"/><text x="90" y="290" fill="#a0a5ad" font-size="14">只有速度在法向上的分量，才真正穿过曲面</text></svg><figcaption>通量只计算水流穿过曲面的法向分量；沿着曲面滑动的部分不贡献通量。</figcaption></figure>
+<p>因此，单位面积上的穿过量由点积 \(\mathbf F\cdot\mathbf n\) 表示。总通量为</p>
+<div class="formula">$$\iint_S\mathbf F\cdot\mathbf n\,dS.$$</div>
+<p>将单位法向量与面元合并，就得到计算时更方便的形式：</p>
+<div class="formula">$$\iint_S\mathbf F\cdot d\mathbf S=\iint_D\mathbf F(\mathbf r(u,v))\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv.$$</div>
+<p>注意方向：若把法向量反过来，通量就变号。对封闭曲面，通常约定<strong>向外</strong>为正方向。</p>
+</section>
+
+<section id="orientation">
+<h2>5. 方向与一个完整计算例子</h2>
+<p>先看图形曲面 \(z=g(x,y)\)。其参数化为 \(\mathbf r(x,y)=\langle x,y,g(x,y)\rangle\)，两个切向量叉积给出</p>
+<div class="formula">$$\mathbf r_x\times\mathbf r_y=\langle-g_x,-g_y,1\rangle.$$</div>
+<p>这个向量的 \(z\) 分量为正，因此指向上方。若需要向下的法向量，只需整体乘以 \(-1\)。对应的面积元是</p>
+<div class="formula">$$dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy.$$</div>
+<figure><svg viewBox="0 0 680 310" role="img" aria-label="图形曲面的向上和向下法向量"><path d="M120 220 Q250 100 540 170 L500 245 Q270 200 120 220Z" fill="#54e1c3" fill-opacity=".12" stroke="#54e1c3" stroke-width="2.5"/><path d="M330 180 L330 55" stroke="#f7cc63" stroke-width="3"/><path d="M330 55 l-8 14 h16 Z" fill="#f7cc63"/><path d="M400 170 L400 285" stroke="#c9a4ff" stroke-width="3"/><path d="M400 285 l-8 -14 h16 Z" fill="#c9a4ff"/><text x="345" y="60" fill="#f7cc63" font-size="15">向上 n</text><text x="415" y="282" fill="#c9a4ff" font-size="15">向下 −n</text><text x="100" y="275" fill="#a0a5ad" font-size="14">同一张曲面有两种法向选择，通量符号随之改变</text></svg><figcaption>曲面本身没有固定的正反面；选定法向量，就确定了曲面的方向。</figcaption></figure>
+<h3>例子：水平圆盘上的均匀垂直流</h3>
+<p>令 \(S\) 为半径 \(a\) 的水平圆盘 \(z=0\)，取向上法向量 \(\mathbf n=\langle0,0,1\rangle\)，速度场为 \(\mathbf F=\langle0,0,c\rangle\)。则</p>
+<div class="formula">$$\iint_S\mathbf F\cdot\mathbf n\,dS=\iint_S c\,dS=c\pi a^2.$$</div>
+<p>若 \(c&gt;0\)，流体向上穿过圆盘，通量为正；若改取向下法向量，结果变为 \(-c\pi a^2\)。</p>
+<div class="takeaway"><b>本讲主线</b><p>曲面参数化把曲面问题变成参数平面上的二重积分；叉积给出小片面积和法向方向；标量曲面积分累加“每片有多少”，通量积分累加“有多少穿过每片”。下一讲会把曲面通量与曲面边界、曲面内部联系起来。</p></div>
+</section>
+
+<section id="practice">
+<h2>基础重要习题</h2><p class="section-lead">练习面元、法向量、标量曲面积分与通量的基本计算。</p>
+<article class="problem"><h3>练习 1 · 参数曲面</h3><p>曲面由 \(\mathbf r(u,v)=\langle u,v,u+v\rangle\) 给出，求 \(\mathbf r_u\) 与 \(\mathbf r_v\)。</p><details><summary>查看解答</summary><p>分别对参数求偏导：</p><div class="formula">$$\mathbf r_u=\langle1,0,1\rangle,\qquad \mathbf r_v=\langle0,1,1\rangle.$$</div></details></article>
+<article class="problem"><h3>练习 2 · 面元与法向量</h3><p>对上一题的曲面，求 \(\mathbf r_u\times\mathbf r_v\) 及面积因子。</p><details><summary>查看解答</summary><p>叉积为 \(\langle-1,-1,1\rangle\)，其模长为 \(\sqrt3\)。所以</p><div class="formula">$$dS=\sqrt3\,du\,dv.$$</div></details></article>
+<article class="problem"><h3>练习 3 · 图形曲面的面积元</h3><p>曲面 \(z=2x+3y\) 的面积元 \(dS\) 是什么？</p><details><summary>查看解答</summary><p>\(g_x=2,\ g_y=3\)，因此</p><div class="formula">$$dS=\sqrt{1+2^2+3^2}\,dx\,dy=\sqrt{14}\,dx\,dy.$$</div></details></article>
+<article class="problem"><h3>练习 4 · 标量曲面积分</h3><p>半径为 2 的球面 \(S\) 上，若 \(f=1\)，求 \(\iint_S f\,dS\)。</p><details><summary>查看解答</summary><p>积分就是球面面积：\(4\pi r^2=4\pi(2^2)=16\pi\)。</p></details></article>
+<article class="problem"><h3>练习 5 · 通量与方向</h3><p>水平圆盘面积为 \(3\)，向上法向量为 \(\mathbf n=\mathbf k\)，速度场为 \(\mathbf F=\langle0,0,4\rangle\)。求向上通量；若法向量改向下，结果如何？</p><details><summary>查看解答</summary><p>向上时 \(\mathbf F\cdot\mathbf n=4\)，通量为 \(4\times3=12\)。向下时法向量反向，通量为 \(-12\)。</p></details></article>
+</section>
+
+<nav class="pager"><a href="lecture-6.html">← 上一讲<br><span>第 6 讲 · 保守场与格林定理</span></a><a class="next" href="lecture-8.html">下一讲 →<br><span>第 8 讲 · 向量积分定理</span></a></nav>
+<footer>课程参考：香港中文大学 ENGG1130 Vector Calculus · Lecture Notes Volume 2，曲面参数化、法向量与通量部分（约第 26–32 页）。 本章以几何与物理直觉组织内容，省略繁琐证明。公式使用 KaTeX 渲染；首次打开需要网络连接加载 CDN。</footer>
+</main>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});"></script>
+</body>
+</html>

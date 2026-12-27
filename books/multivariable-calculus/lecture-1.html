@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="多元微积分在线书：第1讲 向量与空间几何">
+<title>第1讲 · 向量与空间几何 | 多元微积分在线书</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<style>
+:root{--bg:#08090b;--panel:#0d0f13;--line:#2a2e35;--text:#f3f5f6;--muted:#a0a5ad;--weak:#656b75;--gold:#f7cc63;--blue:#6cb6ff;--teal:#54e1c3;--purple:#c9a4ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--gold);text-decoration:none}a:hover{color:#ffe29a}.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;background:rgba(8,9,11,.94);backdrop-filter:blur(12px);z-index:20;font-size:13px}.topbar .brand{color:var(--muted);letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1440px;margin:auto}.sidebar{position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--line);padding:28px 18px 40px 24px}.side-label{font-size:11px;color:var(--weak);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}.chapter-list{list-style:none;padding:0;margin:0 0 28px}.chapter-list li{margin:4px 0}.chapter-list a{display:block;color:var(--muted);font-size:13px;line-height:1.55;padding:8px 10px;border-radius:6px}.chapter-list a.active{background:#17150f;color:var(--gold);border-left:2px solid var(--gold)}.anchor-list{border-top:1px solid var(--line);padding-top:18px}.anchor-list a{display:block;padding:5px 10px;color:var(--weak);font-size:12px;line-height:1.5}.anchor-list a:hover{color:var(--text)}
+main{width:min(860px,calc(100% - 72px));margin:0 auto;padding:72px 0 100px}.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.2;letter-spacing:-.04em;margin:0 0 12px;color:var(--gold);font-weight:650}.hero .subtitle{font-size:18px;color:var(--muted);margin:0 0 26px}.hero .intro{font-size:16px;line-height:2;color:#d5d8dc;border-left:2px solid var(--gold);padding-left:20px;margin:30px 0 52px}
+section{margin:0 0 66px;scroll-margin-top:85px}h2{font-size:27px;line-height:1.4;color:var(--gold);margin:0 0 22px;font-weight:650}h3{font-size:19px;color:var(--text);margin:30px 0 10px}p{margin:0 0 17px;color:#d9dce0}strong,b{color:var(--text)}.key{color:var(--gold)}.section-lead{color:var(--muted)}figure{margin:28px 0 30px;padding:12px 0 0}figure svg{display:block;width:100%;height:auto;max-height:360px;overflow:visible}figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:13px}
+.formula{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px 22px;margin:20px 0 24px;overflow-x:auto;color:var(--text)}.formula .katex-display{margin:.25em 0}.katex,.katex *{color:var(--text)!important}.katex-display{overflow-x:auto;overflow-y:hidden}
+.note{border-left:2px solid var(--teal);padding:12px 18px;margin:24px 0;color:var(--muted);background:rgba(84,225,195,.045)}.note b{color:var(--teal)}.takeaway{border:1px solid var(--line);border-radius:10px;padding:22px 24px;background:#0b0d10;margin-top:38px}.takeaway>b{color:var(--gold);font-size:17px}.takeaway p{margin:8px 0 0;color:#cbd0d5}
+.roadmap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 28px}.roadmap div{padding:13px 15px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.roadmap b{display:block;color:var(--gold);font-size:13px}.roadmap span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.problem{border-top:1px solid var(--line);padding:20px 0 18px}.problem h3{font-size:17px;margin:0 0 8px;color:var(--gold)}.problem p{margin-bottom:12px}details{margin-top:14px}summary{display:inline-block;cursor:pointer;color:var(--gold);font-size:13px;border:1px solid #5d4b25;border-radius:6px;padding:5px 12px;list-style:none}summary::-webkit-details-marker{display:none}details[open] summary{background:#1b170d}details>p,details>.formula{margin-top:15px}
+.pager{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:26px;margin-top:70px}.pager a{border:1px solid var(--line);padding:12px 16px;border-radius:8px;color:var(--muted);font-size:13px;max-width:48%}.pager a:hover{border-color:var(--gold);color:var(--gold)}.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding-top:22px;color:var(--weak);font-size:12px;margin-top:70px}
+.mobile-toc{display:none}
+@media(max-width:900px){.layout{display:block}.sidebar{position:relative;top:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 20px}.chapter-list{display:flex;overflow-x:auto;gap:5px;margin:0}.chapter-list li{flex:0 0 auto}.chapter-list a{white-space:nowrap}.side-label{display:none}.anchor-list{display:flex;flex-wrap:wrap;gap:3px;max-height:92px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.anchor-list a{padding:3px 7px}main{width:min(820px,calc(100% - 40px));padding:48px 0 70px}.topbar{padding:0 18px}}
+@media(max-width:560px){body{font-size:15px}.topbar{height:52px;font-size:11px}.sidebar{padding:9px 10px}.chapter-list a{font-size:11px;padding:7px 9px}main{width:calc(100% - 34px);padding-top:38px}.hero h1{font-size:35px}.hero .subtitle{font-size:16px}.hero .intro{font-size:14px;padding-left:14px;margin-bottom:40px}h2{font-size:23px}.roadmap{grid-template-columns:1fr}.formula{padding:13px 12px;font-size:14px}.pager a{font-size:11px;padding:10px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a href="../../index.html">← 个人学习首页</a><span class="brand">多元微积分 · 在线书</span></header>
+<div class="layout">
+<aside class="sidebar">
+<p class="side-label">BOOK CONTENTS</p>
+<ul class="chapter-list"><li><a href="lecture-1.html" class="active">第 1 讲 · 向量与空间几何</a></li>
+<li><a href="lecture-2.html" class="">第 2 讲 · 多元函数微分</a></li>
+<li><a href="lecture-3.html" class="">第 3 讲 · 泰勒公式与最优化</a></li>
+<li><a href="lecture-4.html" class="">第 4 讲 · 多重积分</a></li>
+<li><a href="lecture-5.html" class="">第 5 讲 · 向量场与曲线积分</a></li>
+<li><a href="lecture-6.html" class="">第 6 讲 · 保守场与格林定理</a></li>
+<li><a href="lecture-7.html" class="">第 7 讲 · 曲面积分</a></li>
+<li><a href="lecture-8.html" class="">第 8 讲 · 向量积分定理</a></li></ul>
+<div class="anchor-list"><p class="side-label">本讲目录</p><a href="#roadmap">全书导览</a>
+<a href="#cross">叉积：同时垂直于两个方向</a>
+<a href="#line-plane">直线与平面</a>
+<a href="#param">用参数描述一条曲线</a>
+<a href="#tangent">切向量：曲线此刻朝哪里走</a>
+<a href="#length">弧长：沿着曲线走了多远</a>
+<a href="#practice">基础重要习题</a></div>
+</aside>
+<main>
+<div class="hero">
+<div class="eyebrow">MULTIVARIABLE CALCULUS · LECTURE 01</div>
+<h1>第 1 讲 · 向量与空间几何</h1>
+<p class="subtitle">从方向、位置到空间中的曲线</p>
+<p class="intro">多元微积分要处理的对象不再只是一条数轴上的函数曲线，而是平面和空间中的位置、曲面、运动与变化。整本书会沿着一条主线展开：先用向量描述空间；再研究多变量函数如何变化；接着用微分寻找近似与最优；然后用多重积分计算面积、体积与总量；最后把积分推广到曲线和曲面上，并理解格林定理、散度定理与斯托克斯定理如何把局部变化和整体累积联系起来。</p>
+</div>
+
+<section id="roadmap">
+<h2>全书导览：从空间几何走向积分定理</h2>
+<p>可以把多元微积分理解成研究“空间中的量如何变化，以及这些变化如何累积”的工具。八讲之间不是八个孤立公式，而是一条连续的路线：</p>
+<div class="roadmap">
+<div><b>01 · 空间语言</b><span>向量、直线、平面、曲线</span></div><div><b>02 · 局部变化</b><span>偏导、梯度、方向导数、切平面</span></div>
+<div><b>03 · 近似与决策</b><span>泰勒公式、极值与约束最优化</span></div><div><b>04 · 区域累积</b><span>二重积分、三重积分与体积</span></div>
+<div><b>05 · 沿路径累积</b><span>向量场、曲线积分与做功</span></div><div><b>06 · 路径与边界</b><span>保守场、势函数与格林定理</span></div>
+<div><b>07 · 穿过曲面</b><span>曲面参数化、法向量与曲面积分</span></div><div><b>08 · 三个整体定理</b><span>格林、散度与斯托克斯定理的统一视角</span></div>
+</div>
+<p>第一讲先建立空间语言。我们要回答：怎样描述一个方向？怎样用向量写出直线和平面？一条弯曲的路径又怎样表示？这些准备会在后面反复出现。</p>
+</section>
+
+<section id="cross">
+<h2>1. 叉积：同时垂直于两个方向</h2>
+<p>在二维平面里，两条不平行的方向可以张成一个平行四边形；到了三维，我们还常常需要找一个同时垂直于这两个方向的向量。例如，知道平面内两个方向，就能找到这个平面的法向量。<span class="key">叉积正是完成这件事的运算。</span></p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="两个向量张成平行四边形，叉积垂直于平面">
+<defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#6cb6ff"/></marker><marker id="g1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#f7cc63"/></marker></defs>
+<path d="M130 220 L350 220 L490 85 L270 85 Z" fill="#54e1c3" fill-opacity=".12" stroke="#54e1c3" stroke-width="2"/>
+<path d="M130 220 L350 220" stroke="#6cb6ff" stroke-width="4" marker-end="url(#a1)"/><path d="M130 220 L270 85" stroke="#6cb6ff" stroke-width="4" marker-end="url(#a1)"/>
+<path d="M130 220 L130 35" stroke="#f7cc63" stroke-width="4" marker-end="url(#g1)"/>
+<path d="M130 220 L270 85" stroke="#a0a5ad" stroke-dasharray="5 6" fill="none"/>
+<text x="360" y="231" fill="#6cb6ff" font-size="20">a</text><text x="245" y="77" fill="#6cb6ff" font-size="20">b</text><text x="91" y="36" fill="#f7cc63" font-size="18">a × b</text><text x="380" y="155" fill="#54e1c3" font-size="16">平行四边形</text><text x="145" y="252" fill="#a0a5ad" font-size="14">a、b 所在的平面</text>
+</svg><figcaption>叉积方向垂直于 a、b 所在平面；其长度等于平行四边形面积。</figcaption></figure>
+<h3>定义与计算</h3>
+<p>对非零向量 \(\mathbf a,\mathbf b\)，叉积 \(\mathbf a\times\mathbf b\) 是一个向量，它垂直于二者，方向由右手准则确定，大小为：</p>
+<div class="formula">$$\lVert\mathbf a\times\mathbf b\rVert=\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert\sin\theta$$</div>
+<p>若 \(\mathbf a=\langle a_1,a_2,a_3\rangle\)、\(\mathbf b=\langle b_1,b_2,b_3\rangle\)，则</p>
+<div class="formula">$$\mathbf a\times\mathbf b=
+\left\langle a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1\right\rangle.$$</div>
+<p>右手准则的操作是：右手四指从第一个向量 \(\mathbf a\) 的方向弯向第二个向量 \(\mathbf b\)，拇指所指就是 \(\mathbf a\times\mathbf b\) 的方向。交换顺序会反向：</p>
+<div class="formula">$$\mathbf a\times\mathbf b=-(\mathbf b\times\mathbf a).$$</div>
+<div class="note"><b>几何意义：</b>叉积的长度是“底为 \(\lVert\mathbf a\rVert\)、另一边为 \(\lVert\mathbf b\rVert\)”的平行四边形面积。若两向量平行，面积为零，叉积就是零向量。</div>
+<h3>一个计算例子</h3>
+<p>设 \(\mathbf a=\langle1,2,0\rangle\)，\(\mathbf b=\langle0,1,3\rangle\)。逐项代入：</p>
+<div class="formula">$$\mathbf a\times\mathbf b=\langle 2\cdot3-0,\ 0-1\cdot3,\ 1\cdot1-2\cdot0\rangle=\langle6,-3,1\rangle.$$</div>
+<p>这个结果既垂直于 \(\mathbf a\)，也垂直于 \(\mathbf b\)。可以用点积检查：两个点积都等于 0。</p>
+</section>
+
+<section id="line-plane">
+<h2>2. 直线与平面：用方向和法向量描述</h2>
+<p>在空间中，一条直线由“线上一个点”和“沿着它前进的方向”决定；一个平面则由“平面上一点”和“垂直于平面的方向”决定。这里的方向向量与法向量，是把几何对象写成方程的关键。</p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="空间直线与方向向量示意图">
+<defs><marker id="larr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#6cb6ff"/></marker></defs>
+<path d="M80 240 L570 60" stroke="#6cb6ff" stroke-width="3"/><path d="M260 174 L390 126" stroke="#f7cc63" stroke-width="4" marker-end="url(#larr)"/>
+<circle cx="260" cy="174" r="6" fill="#f3f5f6"/><text x="238" y="198" fill="#f3f5f6" font-size="18">P₀</text><text x="400" y="121" fill="#f7cc63" font-size="18">方向 d</text><text x="525" y="48" fill="#a0a5ad" font-size="15">直线 L</text><path d="M260 174 L260 240" stroke="#a0a5ad" stroke-dasharray="5 5"/><text x="270" y="250" fill="#a0a5ad" font-size="14">经过的点</text>
+</svg><figcaption>一条空间直线由一个固定点和一个方向向量确定。</figcaption></figure>
+<h3>直线的向量方程</h3>
+<p>若直线经过点 \(P_0(x_0,y_0,z_0)\)，方向向量为 \(\mathbf d=\langle a,b,c\rangle\)，则直线上任一点的位置向量可以写成：</p>
+<div class="formula">$$\mathbf r(t)=\mathbf r_0+t\mathbf d,\qquad t\in\mathbb R.$$</div>
+<p>展开就是参数方程：</p><div class="formula">$$x=x_0+at,\quad y=y_0+bt,\quad z=z_0+ct.$$</div>
+<p>参数 \(t\) 变化时，点沿着直线移动。\(t=0\) 回到已知点，\(t=1\) 沿方向向量走一步。</p>
+<h3>平面的点法式</h3>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="平面法向量垂直于平面">
+<polygon points="115,205 300,250 560,125 375,80" fill="#54e1c3" fill-opacity=".13" stroke="#54e1c3" stroke-width="2"/>
+<path d="M335 166 L335 28" stroke="#f7cc63" stroke-width="4"/><path d="M335 28 l-8 14 m8 -14 l8 14" stroke="#f7cc63" stroke-width="3"/>
+<circle cx="335" cy="166" r="5" fill="#f3f5f6"/><text x="348" y="35" fill="#f7cc63" font-size="18">n（法向量）</text><text x="345" y="190" fill="#f3f5f6" font-size="16">P₀</text><text x="430" y="225" fill="#54e1c3" font-size="17">平面</text>
+</svg><figcaption>法向量与平面内每一个方向都垂直。</figcaption></figure>
+<p>若平面经过 \(P_0(x_0,y_0,z_0)\)，法向量为 \(\mathbf n=\langle A,B,C\rangle\)，则平面上任意点 \(P(x,y,z)\) 都满足 \(\overrightarrow{P_0P}\) 与 \(\mathbf n\) 垂直，即：</p>
+<div class="formula">$$\mathbf n\cdot(\mathbf r-\mathbf r_0)=0$$</div>
+<p>写成坐标形式：</p><div class="formula">$$A(x-x_0)+B(y-y_0)+C(z-z_0)=0.$$</div>
+<div class="note">如果题目给出平面内两个不平行向量 \(\mathbf u,\mathbf v\)，可以先算 \(\mathbf n=\mathbf u\times\mathbf v\)，再用点法式写出平面方程。这就是叉积在空间几何中的一个直接用途。</div>
+<h3>例子</h3>
+<p>平面经过 \(P_0=(1,0,2)\)，法向量为 \(\langle2,-1,3\rangle\)，则</p>
+<div class="formula">$$2(x-1)-y+3(z-2)=0.$$</div>
+</section>
+
+<section id="param">
+<h2>3. 用参数描述一条曲线</h2>
+<p>直线上的点可以用一个参数表示。对弯曲路径也一样：让时间 \(t\) 变化，同时给出位置的三个坐标，就能让一个点沿着曲线运动。参数化不仅告诉我们曲线在哪里，还告诉我们点按什么顺序、朝哪个方向经过它。</p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="螺旋曲线参数化">
+<path d="M110 245 C180 245 210 220 270 220 C330 220 355 195 410 195 C465 195 500 170 555 170" stroke="#a0a5ad" stroke-width="1.5" fill="none" stroke-dasharray="4 6"/>
+<path d="M150 230 C220 210 250 165 180 145 C110 125 145 80 230 90 C315 100 345 160 270 180 C195 200 210 245 305 240 C400 235 425 190 355 165 C285 140 310 95 395 100 C480 105 510 155 440 175" fill="none" stroke="#6cb6ff" stroke-width="3"/>
+<circle cx="150" cy="230" r="5" fill="#f7cc63"/><circle cx="440" cy="175" r="5" fill="#f7cc63"/><text x="116" y="258" fill="#f7cc63" font-size="16">t = a</text><text x="452" y="176" fill="#f7cc63" font-size="16">t = b</text><text x="275" y="58" fill="#a0a5ad" font-size="15">参数逐渐变化，点沿曲线前进</text>
+</svg><figcaption>参数 \(t\) 像一个“进度旋钮”：每个 \(t\) 对应曲线上的一个位置。</figcaption></figure>
+<p>空间曲线的参数方程通常写成：</p>
+<div class="formula">$$\mathbf r(t)=\langle x(t),y(t),z(t)\rangle,\qquad a\le t\le b.$$</div>
+<p>例如半径为 \(R\) 的圆可以表示为：</p><div class="formula">$$\mathbf r(t)=\langle R\cos t,R\sin t,0\rangle,\quad 0\le t\le2\pi.$$</div>
+<p>因为 \(\cos^2t+\sin^2t=1\)，所以 \(x^2+y^2=R^2\)，点始终在圆上。参数从 \(0\) 增加到 \(2\pi\)，点绕圆一周。</p>
+<figure><svg viewBox="0 0 680 290" role="img" aria-label="圆的参数化和参数角度">
+<circle cx="300" cy="145" r="95" fill="none" stroke="#54e1c3" stroke-width="2.5"/><path d="M300 145 L395 145" stroke="#a0a5ad" stroke-dasharray="5 5"/><path d="M300 145 L367 78" stroke="#6cb6ff" stroke-width="3"/><path d="M350 145 A50 50 0 0 0 335 110" fill="none" stroke="#f7cc63" stroke-width="2"/><circle cx="367" cy="78" r="5" fill="#f7cc63"/><text x="404" y="151" fill="#a0a5ad" font-size="15">x</text><text x="283" y="35" fill="#a0a5ad" font-size="15">y</text><text x="340" y="100" fill="#f7cc63" font-size="16">t</text><text x="378" y="70" fill="#6cb6ff" font-size="16">r(t)</text><text x="284" y="166" fill="#f3f5f6" font-size="15">O</text><text x="280" y="265" fill="#a0a5ad" font-size="15">x = R cos t，y = R sin t</text>
+</svg><figcaption>圆的参数 \(t\) 可以看作从正 \(x\) 轴开始测量的角度。</figcaption></figure>
+<div class="note"><b>注意：</b>同一条几何曲线可能有不同参数化。它们可能改变运动快慢、起点或方向，但描绘的点集可以相同。</div>
+</section>
+
+<section id="tangent">
+<h2>4. 切向量：曲线此刻朝哪里走</h2>
+<p>汽车沿弯道行驶时，某一瞬间的速度方向就是道路在该点的切线方向。对参数曲线而言，位置是 \(\mathbf r(t)\)，对参数求导得到的 \(\mathbf r'(t)\)，就是该点的切向量。</p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="曲线某点的切线和切向量">
+<path d="M85 235 C165 60 285 70 365 155 S520 250 595 80" fill="none" stroke="#6cb6ff" stroke-width="3"/>
+<circle cx="365" cy="155" r="6" fill="#f3f5f6"/><path d="M260 220 L470 90" stroke="#f7cc63" stroke-width="3"/><path d="M365 155 L430 115" stroke="#f7cc63" stroke-width="4"/><path d="M430 115 l-16 2 l8 13" fill="none" stroke="#f7cc63" stroke-width="3"/><text x="380" y="178" fill="#f3f5f6" font-size="16">P = r(t₀)</text><text x="444" y="106" fill="#f7cc63" font-size="16">r′(t₀)</text><text x="500" y="72" fill="#a0a5ad" font-size="15">切线</text>
+</svg><figcaption>切向量沿着曲线在该点的瞬时前进方向；切线是经过该点、方向为切向量的直线。</figcaption></figure>
+<p>对 \(\mathbf r(t)=\langle x(t),y(t),z(t)\rangle\)，逐个分量求导：</p>
+<div class="formula">$$\mathbf r'(t)=\langle x'(t),y'(t),z'(t)\rangle.$$</div>
+<p>在 \(t=t_0\) 处，切线的向量方程是：</p><div class="formula">$$\mathbf q(s)=\mathbf r(t_0)+s\,\mathbf r'(t_0).$$</div>
+<p>若需要单位切向量（长度为 1 的切向量），就把切向量除以自己的长度：</p><div class="formula">$$\mathbf T(t)=\frac{\mathbf r'(t)}{\lVert\mathbf r'(t)\rVert}.$$</div>
+<h3>例子：圆周运动</h3>
+<p>令 \(\mathbf r(t)=\langle2\cos t,2\sin t,0\rangle\)。则</p>
+<div class="formula">$$\mathbf r'(t)=\langle-2\sin t,2\cos t,0\rangle.$$</div>
+<p>在 \(t=0\) 时，点为 \((2,0,0)\)，切向量为 \(\langle0,2,0\rangle\)。所以此刻的运动方向沿正 \(y\) 轴。</p>
+</section>
+
+<section id="length">
+<h2>5. 弧长：沿着曲线走了多远</h2>
+<p>从 A 到 B 的直线距离是两点之间的最短距离；但如果实际沿着弯曲道路行驶，路程通常更长。弧长计算的就是沿曲线本身的长度，而不是起点与终点之间的直线距离。</p>
+<figure><svg viewBox="0 0 680 280" role="img" aria-label="曲线分割成许多短线段近似弧长">
+<path d="M75 210 C160 30 250 260 345 130 S520 30 600 175" fill="none" stroke="#6cb6ff" stroke-width="3"/>
+<path d="M75 210 L150 116 L225 163 L300 177 L375 111 L450 65 L525 104 L600 175" fill="none" stroke="#f7cc63" stroke-width="2" stroke-dasharray="5 4"/>
+<g fill="#f3f5f6"><circle cx="75" cy="210" r="4"/><circle cx="150" cy="116" r="4"/><circle cx="225" cy="163" r="4"/><circle cx="300" cy="177" r="4"/><circle cx="375" cy="111" r="4"/><circle cx="450" cy="65" r="4"/><circle cx="525" cy="104" r="4"/><circle cx="600" cy="175" r="4"/></g>
+<text x="95" y="248" fill="#a0a5ad" font-size="15">把曲线分成短段，再累加每段长度</text>
+</svg><figcaption>用折线逼近曲线：分段越细，折线总长越接近曲线弧长。</figcaption></figure>
+<p>当曲线由 \(\mathbf r(t)\) 参数化，参数从 \(a\) 走到 \(b\)，弧长公式为：</p>
+<div class="formula">$$L=\int_a^b\lVert\mathbf r'(t)\rVert\,dt
+=\int_a^b\sqrt{[x'(t)]^2+[y'(t)]^2+[z'(t)]^2}\,dt.$$</div>
+<p>其中 \(\lVert\mathbf r'(t)\rVert\) 是速度的大小，也就是沿曲线前进的瞬时速率。弧长就是把每一小段的“速率 × 时间增量”累加起来。</p>
+<h3>例子：半径为 2 的圆走一整圈</h3>
+<p>取 \(\mathbf r(t)=\langle2\cos t,2\sin t,0\rangle\)，\(0\le t\le2\pi\)。则 \(\mathbf r'(t)=\langle-2\sin t,2\cos t,0\rangle\)，因此速度大小恒为 2：</p>
+<div class="formula">$$L=\int_0^{2\pi}\sqrt{4\sin^2t+4\cos^2t}\,dt
+=\int_0^{2\pi}2\,dt=4\pi.$$</div>
+<p>这与圆周长 \(2\pi R=4\pi\) 一致。</p>
+<div class="takeaway"><b>本讲主线</b><p>叉积帮我们找到垂直方向；方向向量和法向量帮我们描述直线与平面；参数化把曲线写成位置函数；求导得到切向量；对速度大小积分得到弧长。</p></div>
+</section>
+
+<section id="practice">
+<h2>基础重要习题</h2>
+<p class="section-lead">建议先独立完成，再展开解答。题目覆盖本讲最常用的几何关系与计算方法。</p>
+<article class="problem"><h3>练习 1 · 叉积与垂直</h3><p>设 \(\mathbf a=\langle1,0,2\rangle\)，\(\mathbf b=\langle0,3,1\rangle\)。求 \(\mathbf a\times\mathbf b\)，并验证结果与两个原向量垂直。</p><details><summary>查看解答</summary><p>按分量公式：</p><div class="formula">$$\mathbf a\times\mathbf b=\langle0\cdot1-2\cdot3,\ 2\cdot0-1\cdot1,\ 1\cdot3-0\cdot0\rangle=\langle-6,-1,3\rangle.$$</div><p>验证：\(\langle-6,-1,3\rangle\cdot\langle1,0,2\rangle=-6+6=0\)，与 \(\mathbf a\) 垂直；与 \(\mathbf b\) 的点积为 \(0-3+3=0\)，也与 \(\mathbf b\) 垂直。</p></details></article>
+<article class="problem"><h3>练习 2 · 平行四边形面积</h3><p>两条邻边向量为 \(\mathbf u=\langle1,2,0\rangle\)、\(\mathbf v=\langle2,0,1\rangle\)。求平行四边形面积。</p><details><summary>查看解答</summary><p>面积等于叉积的模：</p><div class="formula">$$\mathbf u\times\mathbf v=\langle2,-1,-4\rangle,\qquad A=\sqrt{2^2+(-1)^2+(-4)^2}=\sqrt{21}.$$</div></details></article>
+<article class="problem"><h3>练习 3 · 直线方程</h3><p>写出经过 \(P=(1,-1,2)\)，方向向量为 \(\mathbf d=\langle2,0,-1\rangle\) 的直线参数方程。</p><details><summary>查看解答</summary><div class="formula">$$\mathbf r(t)=\langle1,-1,2\rangle+t\langle2,0,-1\rangle.$$</div><p>所以 \(x=1+2t,\ y=-1,\ z=2-t\)。</p></details></article>
+<article class="problem"><h3>练习 4 · 参数曲线的切向量</h3><p>曲线 \(\mathbf r(t)=\langle t,t^2,2t\rangle\)。求 \(t=1\) 时的点和切向量。</p><details><summary>查看解答</summary><p>位置为 \(\mathbf r(1)=\langle1,1,2\rangle\)。逐分量求导得 \(\mathbf r'(t)=\langle1,2t,2\rangle\)，故 \(\mathbf r'(1)=\langle1,2,2\rangle\)。</p></details></article>
+<article class="problem"><h3>练习 5 · 弧长</h3><p>曲线 \(\mathbf r(t)=\langle3t,4t,0\rangle\)，\(0\le t\le2\)。求弧长。</p><details><summary>查看解答</summary><p>\(\mathbf r'(t)=\langle3,4,0\rangle\)，其模为 \(5\)。因此</p><div class="formula">$$L=\int_0^2 5\,dt=10.$$</div></details></article>
+</section>
+
+<nav class="pager"><a href="../../index.html">← 个人学习首页</a><a class="next" href="lecture-2.html">下一讲 →<br><span>第 2 讲 · 多元函数微分</span></a></nav>
+<footer>课程参考：香港中文大学 ENGG1130 课程讲义及项目所附 Vector Calculus 资料。本文为入门导读，公式与例题按章节主线重新组织。</footer>
+</main>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});"></script>
+</body>
+</html>

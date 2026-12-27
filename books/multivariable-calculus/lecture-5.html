@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="多元微积分在线书：第5讲 向量场与曲线积分">
+<title>第5讲 · 向量场与曲线积分 | 多元微积分在线书</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<style>
+:root{--bg:#08090b;--panel:#0d0f13;--line:#2a2e35;--text:#f3f5f6;--muted:#a0a5ad;--weak:#656b75;--gold:#f7cc63;--blue:#6cb6ff;--teal:#54e1c3;--purple:#c9a4ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--gold);text-decoration:none}a:hover{color:#ffe29a}.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;background:rgba(8,9,11,.94);backdrop-filter:blur(12px);z-index:20;font-size:13px}.topbar .brand{color:var(--muted);letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1440px;margin:auto}.sidebar{position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--line);padding:28px 18px 40px 24px}.side-label{font-size:11px;color:var(--weak);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}.chapter-list{list-style:none;padding:0;margin:0 0 28px}.chapter-list li{margin:4px 0}.chapter-list a{display:block;color:var(--muted);font-size:13px;line-height:1.55;padding:8px 10px;border-radius:6px}.chapter-list a.active{background:#17150f;color:var(--gold);border-left:2px solid var(--gold)}.anchor-list{border-top:1px solid var(--line);padding-top:18px}.anchor-list a{display:block;padding:5px 10px;color:var(--weak);font-size:12px;line-height:1.5}.anchor-list a:hover{color:var(--text)}
+main{width:min(860px,calc(100% - 72px));margin:0 auto;padding:72px 0 100px}.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.2;letter-spacing:-.04em;margin:0 0 12px;color:var(--gold);font-weight:650}.hero .subtitle{font-size:18px;color:var(--muted);margin:0 0 26px}.hero .intro{font-size:16px;line-height:2;color:#d5d8dc;border-left:2px solid var(--gold);padding-left:20px;margin:30px 0 52px}
+section{margin:0 0 66px;scroll-margin-top:85px}h2{font-size:27px;line-height:1.4;color:var(--gold);margin:0 0 22px;font-weight:650}h3{font-size:19px;color:var(--text);margin:30px 0 10px}p{margin:0 0 17px;color:#d9dce0}strong,b{color:var(--text)}.key{color:var(--gold)}.section-lead{color:var(--muted)}figure{margin:28px 0 30px;padding:12px 0 0}figure svg{display:block;width:100%;height:auto;max-height:360px;overflow:visible}figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:13px}
+.formula{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px 22px;margin:20px 0 24px;overflow-x:auto;color:var(--text)}.formula .katex-display{margin:.25em 0}.katex,.katex *{color:var(--text)!important}.katex-display{overflow-x:auto;overflow-y:hidden}
+.note{border-left:2px solid var(--teal);padding:12px 18px;margin:24px 0;color:var(--muted);background:rgba(84,225,195,.045)}.note b{color:var(--teal)}.takeaway{border:1px solid var(--line);border-radius:10px;padding:22px 24px;background:#0b0d10;margin-top:38px}.takeaway>b{color:var(--gold);font-size:17px}.takeaway p{margin:8px 0 0;color:#cbd0d5}
+.roadmap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 28px}.roadmap div{padding:13px 15px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.roadmap b{display:block;color:var(--gold);font-size:13px}.roadmap span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.problem{border-top:1px solid var(--line);padding:20px 0 18px}.problem h3{font-size:17px;margin:0 0 8px;color:var(--gold)}.problem p{margin-bottom:12px}details{margin-top:14px}summary{display:inline-block;cursor:pointer;color:var(--gold);font-size:13px;border:1px solid #5d4b25;border-radius:6px;padding:5px 12px;list-style:none}summary::-webkit-details-marker{display:none}details[open] summary{background:#1b170d}details>p,details>.formula{margin-top:15px}
+.pager{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:26px;margin-top:70px}.pager a{border:1px solid var(--line);padding:12px 16px;border-radius:8px;color:var(--muted);font-size:13px;max-width:48%}.pager a:hover{border-color:var(--gold);color:var(--gold)}.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding-top:22px;color:var(--weak);font-size:12px;margin-top:70px}
+.mobile-toc{display:none}
+@media(max-width:900px){.layout{display:block}.sidebar{position:relative;top:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 20px}.chapter-list{display:flex;overflow-x:auto;gap:5px;margin:0}.chapter-list li{flex:0 0 auto}.chapter-list a{white-space:nowrap}.side-label{display:none}.anchor-list{display:flex;flex-wrap:wrap;gap:3px;max-height:92px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.anchor-list a{padding:3px 7px}main{width:min(820px,calc(100% - 40px));padding:48px 0 70px}.topbar{padding:0 18px}}
+@media(max-width:560px){body{font-size:15px}.topbar{height:52px;font-size:11px}.sidebar{padding:9px 10px}.chapter-list a{font-size:11px;padding:7px 9px}main{width:calc(100% - 34px);padding-top:38px}.hero h1{font-size:35px}.hero .subtitle{font-size:16px}.hero .intro{font-size:14px;padding-left:14px;margin-bottom:40px}h2{font-size:23px}.roadmap{grid-template-columns:1fr}.formula{padding:13px 12px;font-size:14px}.pager a{font-size:11px;padding:10px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a href="../../index.html">← 个人学习首页</a><span class="brand">多元微积分 · 在线书</span></header>
+<div class="layout">
+<aside class="sidebar">
+<p class="side-label">BOOK CONTENTS</p>
+<ul class="chapter-list"><li><a href="lecture-1.html" class="">第 1 讲 · 向量与空间几何</a></li><li><a href="lecture-2.html" class="">第 2 讲 · 多元函数微分</a></li><li><a href="lecture-3.html" class="">第 3 讲 · 泰勒公式与最优化</a></li><li><a href="lecture-4.html" class="">第 4 讲 · 多重积分</a></li><li><a href="lecture-5.html" class="active">第 5 讲 · 向量场与曲线积分</a></li><li><a href="lecture-6.html" class="">第 6 讲 · 保守场与格林定理</a></li><li><a href="lecture-7.html" class="">第 7 讲 · 曲面积分</a></li><li><a href="lecture-8.html" class="">第 8 讲 · 向量积分定理</a></li></ul>
+<div class="anchor-list"><p class="side-label">本讲目录</p><a href="#fields">标量场与向量场</a><a href="#scalar-line">标量曲线积分</a><a href="#vector-line">向量曲线积分</a><a href="#compare">两类曲线积分比较</a><a href="#parameter">参数化计算</a><a href="#practice">基础重要习题</a></div>
+</aside>
+<main>
+<div class="hero">
+<div class="eyebrow">MULTIVARIABLE CALCULUS · LECTURE 05</div>
+<h1>第 5 讲 · 向量场与曲线积分</h1>
+<p class="subtitle">沿着一条路径，累加场在每个位置的作用</p>
+<p class="intro">第四讲把积分从平面区域扩展到空间体积。本讲换一个方向：不再对整片区域累加，而是沿着一条指定曲线累加。风、水流和力都可以看成向量场；当我们沿着道路或运动轨迹前进时，就会遇到两种曲线积分：一种累加标量密度，另一种累加向量场沿运动方向的作用。</p>
+</div>
+
+<section id="fields">
+<h2>1. 标量场与向量场：每个位置记录什么？</h2>
+<p>想象一片空间里有风。你站在不同位置，测到的风速和风向可能不同。若每个位置只记录温度、气压这样的一个数，我们得到<strong>标量场</strong>；若每个位置记录一个带方向的量，例如风速向量或水流速度，我们得到<strong>向量场</strong>。</p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="标量场等值线与向量场箭头对照"><g fill="none" stroke="#54e1c3" stroke-width="2"><ellipse cx="170" cy="145" rx="105" ry="75"/><ellipse cx="170" cy="145" rx="68" ry="46"/><ellipse cx="170" cy="145" rx="30" ry="20"/></g><g fill="#f7cc63" font-size="15"><text x="80" y="255">标量场：每点一个数</text></g><g stroke="#6cb6ff" stroke-width="2.5" stroke-linecap="round"><path d="M390 70 l30 -12 m-30 12 l8 -10 m-8 10 l12 3"/><path d="M480 75 l38 0 m-38 0 l10 -7 m-10 7 l10 7"/><path d="M565 105 l28 18 m-28 -18 l12 0 m-12 0 l4 11"/><path d="M390 155 l25 -18 m-25 18 l5 -12 m-5 12 l13 -1"/><path d="M480 155 l35 -4 m-35 4 l9 -8 m-9 8 l10 6"/><path d="M565 190 l20 28 m-20 -28 l11 4 m-11 -4 l-1 12"/><path d="M400 235 l15 -25 m-15 25 l1 -12 m-1 12 l11 -6"/></g><text x="405" y="275" fill="#f7cc63" font-size="15">向量场：每点一个向量</text></svg><figcaption>左侧用等值线表达标量大小；右侧用箭头表达每个位置的方向与大小。</figcaption></figure>
+<p>数学上，标量场可以写成 \(f(x,y)\) 或 \(f(x,y,z)\)；二维向量场常写成 \(\mathbf F(x,y)=\langle P(x,y),Q(x,y)\rangle\)。三维向量场则有三个分量。</p>
+<div class="formula">$$f:\mathbb R^2\to\mathbb R,\qquad \mathbf F:\mathbb R^2\to\mathbb R^2.$$</div>
+<p>本讲要研究的不是在整片区域上积分，而是<strong>沿着一条指定路径累加</strong>。路径可以是道路、管道、轨迹，也可以是物体运动的路线。</p>
+</section>
+
+<section id="scalar-line">
+<h2>2. 标量曲线积分：沿路径累加“每单位长度的量”</h2>
+<p>设一条道路上每个位置都有单位长度的质量密度 \(f(x,y)\)。要计算整条道路上的总质量，就把道路切成很多小段：每一段的贡献约等于“该处密度 × 小段长度”，再把所有小段相加。</p>
+<figure><svg viewBox="0 0 680 310" role="img" aria-label="曲线路径切片并累加标量密度"><path d="M75 230 C155 55 260 255 355 130 S520 55 600 190" fill="none" stroke="#54e1c3" stroke-width="3"/><g stroke="#f7cc63" stroke-width="5" stroke-linecap="round"><path d="M132 137 l13 -10"/><path d="M205 170 l14 3"/><path d="M292 190 l13 -12"/><path d="M383 115 l13 -11"/><path d="M485 92 l14 4"/></g><g fill="#a0a5ad" font-size="14"><text x="100" y="110">小段 Δs</text><text x="230" y="225">密度 f</text><text x="430" y="55">路径 C</text></g><path d="M140 122 L180 95" stroke="#a0a5ad" stroke-dasharray="4 4"/></svg><figcaption>把曲线切成小段，每一段贡献约为 \(f\,\Delta s\)，总量是这些贡献的累加。</figcaption></figure>
+<p>当分割越来越细，得到第一类曲线积分：</p>
+<div class="formula">$$\int_C f\,ds.$$</div>
+<p>若曲线用参数 \(\mathbf r(t)=\langle x(t),y(t)\rangle\)，\(a\le t\le b\) 表示，则小弧长满足 \(ds=\|\mathbf r'(t)\|dt\)，所以</p>
+<div class="formula">$$\int_C f\,ds=\int_a^b f(x(t),y(t))\,\|\mathbf r'(t)\|\,dt.$$</div>
+<p>三维曲线完全类似，只需把 \(\mathbf r(t)\) 看成三维向量。注意：\(ds\) 是长度元，不带方向；把路径反向走，第一类曲线积分不变。</p>
+<h3>例子：均匀线密度的圆周</h3>
+<p>半径为 \(a\) 的圆周，线密度恒为 \(k\)。总质量就是 \(k\) 乘圆周长：</p>
+<div class="formula">$$\int_C k\,ds=k(2\pi a).$$</div>
+</section>
+
+<section id="vector-line">
+<h2>3. 向量曲线积分：力沿着位移做了多少功？</h2>
+<p>现在考虑一个物体沿曲线移动，空间中存在一个力场 \(\mathbf F\)。物体每前进一小段位移 \(d\mathbf r\)，力在位移方向上的分量才真正做功。因此每一小段的功约为 \(\mathbf F\cdot d\mathbf r\)，沿全程累加得到第二类曲线积分。</p>
+<figure><svg viewBox="0 0 680 310" role="img" aria-label="物体沿曲线运动，力与切向位移的点积"><path d="M70 230 C180 60 320 260 430 130 S540 80 610 170" fill="none" stroke="#54e1c3" stroke-width="3"/><circle cx="315" cy="198" r="7" fill="#f3f5f6"/><path d="M315 198 L385 145" stroke="#f7cc63" stroke-width="3"/><path d="M385 145 l-13 3 l7 10" fill="none" stroke="#f7cc63" stroke-width="2"/><path d="M315 198 L360 95" stroke="#6cb6ff" stroke-width="3"/><path d="M360 95 l-10 9 l12 5" fill="none" stroke="#6cb6ff" stroke-width="2"/><path d="M315 198 L360 198" stroke="#a0a5ad" stroke-width="1.5" stroke-dasharray="4 4"/><text x="390" y="140" fill="#f7cc63" font-size="15">位移 d r</text><text x="370" y="92" fill="#6cb6ff" font-size="15">力 F</text><text x="80" y="275" fill="#a0a5ad" font-size="14">只有力在运动方向上的分量贡献功</text></svg><figcaption>点积 \(\mathbf F\cdot d\mathbf r\) 只保留力沿瞬时运动方向的分量。</figcaption></figure>
+<div class="formula">$$\int_C \mathbf F\cdot d\mathbf r.$$</div>
+<p>用二维分量 \(\mathbf F=\langle P,Q\rangle\) 表示时：</p>
+<div class="formula">$$\int_C\mathbf F\cdot d\mathbf r=\int_C P\,dx+Q\,dy.$$</div>
+<p>若用参数 \(\mathbf r(t)\) 描述路径，则 \(d\mathbf r=\mathbf r'(t)dt\)，因此</p>
+<div class="formula">$$\int_C\mathbf F\cdot d\mathbf r=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt.$$</div>
+<p>这就是计算向量曲线积分最直接的公式：把路径代入力场，再与速度向量点乘，最后对参数积分。</p>
+<h3>例子：恒力沿直线移动</h3>
+<p>若 \(\mathbf F=\langle 2,1\rangle\)，路径从 \((0,0)\) 到 \((3,2)\)，沿直线运动，则总位移为 \(\langle3,2\rangle\)，功为</p>
+<div class="formula">$$W=\mathbf F\cdot\Delta\mathbf r=2(3)+1(2)=8.$$</div>
+</section>
+
+<section id="compare">
+<h2>4. 两类曲线积分：同一条路径，两种不同的累加方式</h2>
+<p>第一类曲线积分问：沿路累加一个标量值，通常不考虑行进方向。第二类曲线积分问：向量场在运动方向上做了多少功，方向非常重要。</p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="第一类与第二类曲线积分比较"><path d="M85 145 C190 40 300 240 405 130 S530 50 600 155" fill="none" stroke="#54e1c3" stroke-width="3"/><g fill="#f7cc63"><circle cx="140" cy="105" r="5"/><circle cx="240" cy="130" r="5"/><circle cx="340" cy="190" r="5"/><circle cx="450" cy="105" r="5"/><circle cx="550" cy="100" r="5"/></g><g stroke="#6cb6ff" stroke-width="2.5"><path d="M145 90 l25 -12 m-25 12 l7 -10 m-7 10 l12 2"/><path d="M250 115 l24 12 m-24 -12 l12 0 m-12 0 l5 10"/><path d="M345 175 l25 -18 m-25 18 l6 -12 m-6 12 l12 -2"/><path d="M455 90 l28 0 m-28 0 l10 -7 m-10 7 l10 7"/></g><text x="75" y="260" fill="#f7cc63" font-size="15">标量累加：f ds（路径方向无关）</text><text x="390" y="285" fill="#6cb6ff" font-size="15">向量做功：F · dr（方向有关）</text></svg><figcaption>同样沿曲线走，标量积分累加密度；向量积分累加沿途力在切向上的作用。</figcaption></figure>
+<table>
+<thead><tr><th>比较</th><th>第一类</th><th>第二类</th></tr></thead>
+<tbody>
+<tr><td>形式</td><td>\(\int_C f\,ds\)</td><td>\(\int_C\mathbf F\cdot d\mathbf r\)</td></tr>
+<tr><td>累加对象</td><td>标量 × 长度</td><td>力在位移方向上的分量 × 位移</td></tr>
+<tr><td>方向反转</td><td>数值不变</td><td>积分变号</td></tr>
+<tr><td>常见应用</td><td>线质量、细线总量</td><td>力做功、流场沿路径的作用</td></tr>
+</tbody></table>
+<p>两者都可以用参数化计算。区别在于第一类要乘速度的长度 \(\|\mathbf r'(t)\|\)，第二类要点乘速度向量 \(\mathbf r'(t)\)。</p>
+<div class="note"><b>记忆方法：</b>\(ds\) 是“走了多长”，不管方向；\(d\mathbf r\) 是“往哪走、走了多少”，保留方向。</div>
+</section>
+
+<section id="parameter">
+<h2>5. 参数化计算：把曲线问题变成一元积分</h2>
+<p>曲线积分看起来是在弯曲路径上积分，但参数化之后，路径上的每个点都由一个参数 \(t\) 决定。于是 \(x,y\)、场函数以及位移元都可以写成 \(t\) 的函数，最后就回到熟悉的一元定积分。</p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="参数t沿曲线从起点走向终点"><path d="M90 220 C180 40 310 250 420 125 S540 80 600 170" fill="none" stroke="#54e1c3" stroke-width="3"/><circle cx="90" cy="220" r="6" fill="#f7cc63"/><circle cx="600" cy="170" r="6" fill="#f7cc63"/><path d="M90 220 L170 132 L260 150 L350 190 L440 115 L520 100 L600 170" fill="none" stroke="#a0a5ad" stroke-dasharray="4 5" stroke-width="1.5"/><g fill="#f3f5f6" font-size="14"><text x="65" y="250">t=a</text><text x="580" y="205">t=b</text><text x="300" y="65">r(t)</text></g><path d="M420 125 L452 102" stroke="#f7cc63" stroke-width="3"/><text x="458" y="100" fill="#f7cc63" font-size="14">r′(t)</text></svg><figcaption>参数 \(t\) 从 \(a\) 走到 \(b\)，\(\mathbf r(t)\) 描述位置，\(\mathbf r'(t)\) 描述瞬时切向速度。</figcaption></figure>
+<p>以圆弧为例，半径为 1 的上半圆可参数化为 \(\mathbf r(t)=\langle\cos t,\sin t\rangle,\ 0\le t\le\pi\)。若向量场为 \(\mathbf F=\langle-y,x\rangle\)，则</p>
+<div class="formula">$$\mathbf F(\mathbf r(t))=\langle-\sin t,\cos t\rangle,\quad \mathbf r'(t)=\langle-\sin t,\cos t\rangle.$$</div>
+<p>所以向量曲线积分为</p>
+<div class="formula">$$\int_0^\pi\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt=\int_0^\pi 1\,dt=\pi.$$</div>
+<p>第一类曲线积分则使用 \(\|\mathbf r'(t)\|\)。本例速度长度恒为 1，因此若标量场恒为 \(k\)，上半圆的积分为 \(k\pi\)。</p>
+<div class="takeaway"><b>本讲主线</b><p>场描述空间中每个位置的量；曲线描述沿哪条路线移动；曲线积分则把场沿着这条路线的贡献累加。下一讲会发现：某些向量场的积分甚至不需要知道整条路径，只需起点和终点。</p></div>
+</section>
+
+<section id="practice">
+<h2>基础重要习题</h2><p class="section-lead">练习辨别积分类型，并熟悉参数化代入。</p>
+<article class="problem"><h3>练习 1 · 标量场还是向量场</h3><p>温度 \(T(x,y)\) 与速度场 \(\mathbf v(x,y)=\langle P,Q\rangle\) 分别属于哪一类场？</p><details><summary>查看解答</summary><p>\(T(x,y)\) 在每个点给出一个数，是标量场；\(\mathbf v(x,y)\) 在每个点给出一个向量，是向量场。</p></details></article>
+<article class="problem"><h3>练习 2 · 第一类曲线积分</h3><p>线段 \(C\) 从 \((0,0)\) 到 \((3,4)\)，若 \(f=2\)，求 \(\int_C f\,ds\)。</p><details><summary>查看解答</summary><p>线段长度为 \(5\)，所以积分为 \(2\times5=10\)。</p></details></article>
+<article class="problem"><h3>练习 3 · 参数化向量积分</h3><p>令 \(\mathbf F=\langle x,y\rangle\)，路径为 \(\mathbf r(t)=\langle t,2t\rangle,\ 0\le t\le1\)。计算 \(\int_C\mathbf F\cdot d\mathbf r\)。</p><details><summary>查看解答</summary><p>\(\mathbf F(\mathbf r(t))=\langle t,2t\rangle\)，\(\mathbf r'(t)=\langle1,2\rangle\)。点积为 \(5t\)，所以</p><div class="formula">$$\int_0^1 5t\,dt=\frac52.$$</div></details></article>
+<article class="problem"><h3>练习 4 · 路径反向</h3><p>若 \(C^{-1}\) 表示把曲线 \(C\) 反向走，第一类与第二类曲线积分分别如何变化？</p><details><summary>查看解答</summary><p>\(\int_C f\,ds\) 不变，因为弧长元 \(ds\) 不带方向；\(\int_C\mathbf F\cdot d\mathbf r\) 变为原来的相反数，因为 \(d\mathbf r\) 方向反转。</p></details></article>
+<article class="problem"><h3>练习 5 · 物理意义</h3><p>物体沿曲线运动，力始终垂直于瞬时运动方向。该力做功是多少？</p><details><summary>查看解答</summary><p>每一点都有 \(\mathbf F\cdot d\mathbf r=0\)，因此整条路径上的功为 \(0\)。力可以改变运动方向，但不沿位移方向做功。</p></details></article>
+</section>
+
+<nav class="pager"><a href="lecture-4.html">← 上一讲<br><span>第 4 讲 · 多重积分</span></a><a class="next" href="lecture-6.html">下一讲 →<br><span>第 6 讲 · 保守场与格林定理</span></a></nav>
+<footer>课程参考：香港中文大学 ENGG1130 Vector Calculus · Lecture Notes Volume 2，尤其是第 2–5 页的标量与向量曲线积分、参数化及做功解释。 本章为入门导读，围绕几何直觉、参数化计算与基本定理重新组织。公式使用 KaTeX 渲染；首次打开需要网络连接加载 CDN。</footer>
+</main>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="多元微积分在线书：第8讲 向量积分定理">
+<title>第8讲 · 向量积分定理 | 多元微积分在线书</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<style>
+:root{--bg:#08090b;--panel:#0d0f13;--line:#2a2e35;--text:#f3f5f6;--muted:#a0a5ad;--weak:#656b75;--gold:#f7cc63;--blue:#6cb6ff;--teal:#54e1c3;--purple:#c9a4ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--gold);text-decoration:none}a:hover{color:#ffe29a}.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;background:rgba(8,9,11,.94);backdrop-filter:blur(12px);z-index:20;font-size:13px}.topbar .brand{color:var(--muted);letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1440px;margin:auto}.sidebar{position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--line);padding:28px 18px 40px 24px}.side-label{font-size:11px;color:var(--weak);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}.chapter-list{list-style:none;padding:0;margin:0 0 28px}.chapter-list li{margin:4px 0}.chapter-list a{display:block;color:var(--muted);font-size:13px;line-height:1.55;padding:8px 10px;border-radius:6px}.chapter-list a.active{background:#17150f;color:var(--gold);border-left:2px solid var(--gold)}.anchor-list{border-top:1px solid var(--line);padding-top:18px}.anchor-list a{display:block;padding:5px 10px;color:var(--weak);font-size:12px;line-height:1.5}.anchor-list a:hover{color:var(--text)}
+main{width:min(860px,calc(100% - 72px));margin:0 auto;padding:72px 0 100px}.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.2;letter-spacing:-.04em;margin:0 0 12px;color:var(--gold);font-weight:650}.hero .subtitle{font-size:18px;color:var(--muted);margin:0 0 26px}.hero .intro{font-size:16px;line-height:2;color:#d5d8dc;border-left:2px solid var(--gold);padding-left:20px;margin:30px 0 52px}
+section{margin:0 0 66px;scroll-margin-top:85px}h2{font-size:27px;line-height:1.4;color:var(--gold);margin:0 0 22px;font-weight:650}h3{font-size:19px;color:var(--text);margin:30px 0 10px}p{margin:0 0 17px;color:#d9dce0}strong,b{color:var(--text)}.key{color:var(--gold)}.section-lead{color:var(--muted)}figure{margin:28px 0 30px;padding:12px 0 0}figure svg{display:block;width:100%;height:auto;max-height:360px;overflow:visible}figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:13px}
+.formula{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px 22px;margin:20px 0 24px;overflow-x:auto;color:var(--text)}.formula .katex-display{margin:.25em 0}.katex,.katex *{color:var(--text)!important}.katex-display{overflow-x:auto;overflow-y:hidden}
+.note{border-left:2px solid var(--teal);padding:12px 18px;margin:24px 0;color:var(--muted);background:rgba(84,225,195,.045)}.note b{color:var(--teal)}.takeaway{border:1px solid var(--line);border-radius:10px;padding:22px 24px;background:#0b0d10;margin-top:38px}.takeaway>b{color:var(--gold);font-size:17px}.takeaway p{margin:8px 0 0;color:#cbd0d5}
+.roadmap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 28px}.roadmap div{padding:13px 15px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.roadmap b{display:block;color:var(--gold);font-size:13px}.roadmap span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.problem{border-top:1px solid var(--line);padding:20px 0 18px}.problem h3{font-size:17px;margin:0 0 8px;color:var(--gold)}.problem p{margin-bottom:12px}details{margin-top:14px}summary{display:inline-block;cursor:pointer;color:var(--gold);font-size:13px;border:1px solid #5d4b25;border-radius:6px;padding:5px 12px;list-style:none}summary::-webkit-details-marker{display:none}details[open] summary{background:#1b170d}details>p,details>.formula{margin-top:15px}
+.pager{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:26px;margin-top:70px}.pager a{border:1px solid var(--line);padding:12px 16px;border-radius:8px;color:var(--muted);font-size:13px;max-width:48%}.pager a:hover{border-color:var(--gold);color:var(--gold)}.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding-top:22px;color:var(--weak);font-size:12px;margin-top:70px}
+.mobile-toc{display:none}
+@media(max-width:900px){.layout{display:block}.sidebar{position:relative;top:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 20px}.chapter-list{display:flex;overflow-x:auto;gap:5px;margin:0}.chapter-list li{flex:0 0 auto}.chapter-list a{white-space:nowrap}.side-label{display:none}.anchor-list{display:flex;flex-wrap:wrap;gap:3px;max-height:92px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.anchor-list a{padding:3px 7px}main{width:min(820px,calc(100% - 40px));padding:48px 0 70px}.topbar{padding:0 18px}}
+@media(max-width:560px){body{font-size:15px}.topbar{height:52px;font-size:11px}.sidebar{padding:9px 10px}.chapter-list a{font-size:11px;padding:7px 9px}main{width:calc(100% - 34px);padding-top:38px}.hero h1{font-size:35px}.hero .subtitle{font-size:16px}.hero .intro{font-size:14px;padding-left:14px;margin-bottom:40px}h2{font-size:23px}.roadmap{grid-template-columns:1fr}.formula{padding:13px 12px;font-size:14px}.pager a{font-size:11px;padding:10px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a href="../../index.html">← 个人学习首页</a><span class="brand">多元微积分 · 在线书</span></header>
+<div class="layout">
+<aside class="sidebar">
+<p class="side-label">BOOK CONTENTS</p>
+<ul class="chapter-list">
+<li><a href="lecture-1.html">第 1 讲 · 向量与空间几何</a></li>
+<li><a href="lecture-2.html">第 2 讲 · 多元函数微分</a></li>
+<li><a href="lecture-3.html">第 3 讲 · 泰勒公式与最优化</a></li>
+<li><a href="lecture-4.html">第 4 讲 · 多重积分</a></li>
+<li><a href="lecture-5.html">第 5 讲 · 向量场与曲线积分</a></li>
+<li><a href="lecture-6.html">第 6 讲 · 保守场与格林定理</a></li>
+<li><a href="lecture-7.html">第 7 讲 · 曲面积分</a></li>
+<li><a href="lecture-8.html" class="active">第 8 讲 · 向量积分定理</a></li>
+</ul>
+<div class="anchor-list"><p class="side-label">本讲目录</p><a href="#divergence">散度</a>
+<a href="#curl">旋度</a>
+<a href="#stokes">斯托克斯定理</a>
+<a href="#divtheorem">散度定理</a>
+<a href="#unify">整门课程的统一图景</a>
+<a href="#practice">基础重要习题</a></div>
+</aside>
+<main>
+<div class="hero">
+<div class="eyebrow">MULTIVARIABLE CALCULUS · LECTURE 08</div>
+<h1>第 8 讲 · 向量积分定理</h1>
+<p class="subtitle">散度、旋度，以及内部变化与边界效应之间的联系</p>
+<p class="intro">最后一讲把整门课程收束起来。散度描述局部净流出，旋度描述局部旋转；斯托克斯定理和散度定理则把这些局部变化与边界上的整体积分联系起来。它们与一元微积分基本定理有同一个核心思想：内部的变化，可以通过边界上的总效应来表达。</p>
+</div>
+
+<section id="divergence">
+<h2>1. 散度：这里是水流的源头，还是汇点？</h2>
+<p>想象在流动的水中放一个极小的气球。观察它周围的水：如果流出的水比流入的多，这个位置像一个喷泉，是<strong>源头</strong>；如果流入的比流出的多，这个位置像一个排水口，是<strong>汇点</strong>。描述这种局部净流出趋势的量叫散度。</p>
+<figure><svg viewBox="0 0 680 310" role="img" aria-label="散度正值源点与负值汇点"><g stroke="#6cb6ff" stroke-width="2.6" fill="none"><path d="M130 155 L55 155 M55 155 l12 -7 m-12 7 l12 7 M130 155 L205 155 M205 155 l-12 -7 m12 7 l-12 7 M130 155 L130 80 M130 80 l-7 12 m7 -12 l7 12 M130 155 L130 230 M130 230 l-7 -12 m7 12 l7 -12"/></g><circle cx="130" cy="155" r="8" fill="#f7cc63"/><text x="75" y="275" fill="#f7cc63" font-size="15">源点：净流出，div F &gt; 0</text><g stroke="#54e1c3" stroke-width="2.6" fill="none"><path d="M350 155 L408 155 M408 155 l-12 -7 m12 7 l-12 7 M490 155 L432 155 M432 155 l12 -7 m-12 7 l12 7 M420 85 L420 143 M420 143 l-7 -12 m7 12 l7 -12 M420 225 L420 167 M420 167 l-7 12 m7 -12 l7 12"/></g><circle cx="420" cy="155" r="8" fill="#f7cc63"/><text x="355" y="275" fill="#54e1c3" font-size="15">汇点：净流入，div F &lt; 0</text><text x="80" y="35" fill="#a0a5ad" font-size="14">箭头向外</text><text x="365" y="35" fill="#a0a5ad" font-size="14">箭头向内</text></svg><figcaption>散度衡量局部净流出：正值像源头，负值像汇点，零表示局部没有净流出趋势。</figcaption></figure>
+<p>对三维向量场 \(\mathbf F=\langle P,Q,R\rangle\)，散度定义为</p>
+<div class="formula">$$\operatorname{div}\mathbf F=\nabla\cdot\mathbf F=P_x+Q_y+R_z.$$</div>
+<p>散度是一个<strong>标量场</strong>：它在每个位置给出一个数。它不是“箭头有多长”，而是描述该处流体的局部净流出趋势。</p>
+<h3>例子</h3>
+<p>若 \(\mathbf F=\langle x,y,z\rangle\)，则</p>
+<div class="formula">$$\operatorname{div}\mathbf F=1+1+1=3.$$</div>
+<p>每个位置散度都为正，表示这个场处处具有向外扩张的趋势。</p>
+</section>
+
+<section id="curl">
+<h2>2. 旋度：放一只小风车，看它会不会转</h2>
+<p>再想象把一只极小的风车放进风场。若风场使风车产生局部转动，就说这里有旋转趋势。旋度描述这种局部旋转的方向和强弱。它与散度不同：散度看“流出还是流入”，旋度看“绕着转不转”。</p>
+<figure><svg viewBox="0 0 680 320" role="img" aria-label="二维旋转向量场和小风车"><g stroke="#6cb6ff" stroke-width="2.4" fill="none"><path d="M330 55 L400 55 l-10 -7 m10 7 l-10 7 M430 110 L465 160 l-2 -12 m2 12 l8 -10 M330 225 L260 225 l10 -7 m-10 7 l10 7 M225 160 L195 110 l2 12 m-2 -12 l-8 10"/></g><path d="M330 55 Q465 55 465 160 Q465 265 330 265 Q195 265 195 160 Q195 55 330 55" fill="none" stroke="#54e1c3" stroke-width="2" stroke-dasharray="5 5"/><circle cx="330" cy="160" r="8" fill="#f7cc63"/><path d="M330 160 L330 88 M330 160 L405 160 M330 160 L330 232 M330 160 L255 160" stroke="#f7cc63" stroke-width="4" stroke-linecap="round"/><circle cx="330" cy="160" r="15" fill="none" stroke="#f7cc63" stroke-width="2"/><text x="465" y="50" fill="#f7cc63" font-size="15">局部旋转</text><text x="75" y="295" fill="#a0a5ad" font-size="14">小风车的转动趋势对应旋度，而不是散度</text></svg><figcaption>局部流动可以没有净流出，却仍然使小风车转动；旋度捕捉这种局部旋转。</figcaption></figure>
+<p>三维旋度定义为一个向量：</p>
+<div class="formula">$$\operatorname{curl}\mathbf F=\nabla\times\mathbf F=\left\langle R_y-Q_z,\ P_z-R_x,\ Q_x-P_y\right\rangle.$$</div>
+<p>旋度方向由右手定则确定：右手四指沿局部旋转方向弯曲，拇指所指就是旋度方向。二维场 \(\mathbf F=\langle P,Q\rangle\) 可以看作第三分量为零的三维场，其旋度只剩 \(z\) 分量：</p>
+<div class="formula">$$\operatorname{curl}\mathbf F=\left(Q_x-P_y\right)\mathbf k.$$</div>
+<p>这也正是上一讲格林定理中出现的局部旋转量。</p>
+</section>
+
+<section id="stokes">
+<h2>3. 斯托克斯定理：曲面上的旋转总量，等于边界环流</h2>
+<p>第五、六讲研究过沿曲线的向量积分。第七讲把积分对象扩展到曲面。现在把两者连接起来：给定一张有方向的曲面 \(S\)，它的边缘是一条闭合曲线 \(C\)。斯托克斯定理说，沿边界的环流等于曲面上旋度沿法向的通量。</p>
+<div class="formula">$$\oint_C\mathbf F\cdot d\mathbf r=\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS.$$</div>
+<figure><svg viewBox="0 0 680 340" role="img" aria-label="曲面边界环流与曲面旋度通量"><path d="M120 220 Q240 65 540 145 L485 255 Q265 205 120 220Z" fill="#54e1c3" fill-opacity=".12" stroke="#54e1c3" stroke-width="2.5"/><path d="M120 220 Q240 65 540 145" fill="none" stroke="#f7cc63" stroke-width="4"/><path d="M540 145 l-15 -4 l9 13" fill="none" stroke="#f7cc63" stroke-width="2"/><path d="M330 175 L330 55" stroke="#c9a4ff" stroke-width="3"/><path d="M330 55 l-8 14 h16 Z" fill="#c9a4ff"/><g stroke="#6cb6ff" stroke-width="2.2" fill="none"><path d="M220 160 l35 -18 m-35 18 l6 -12 m-6 12 l13 -1"/><path d="M390 190 l32 -10 m-32 10 l9 -9 m-9 9 l11 5"/></g><text x="550" y="140" fill="#f7cc63" font-size="15">边界 C</text><text x="345" y="55" fill="#c9a4ff" font-size="15">法向 n</text><text x="80" y="300" fill="#a0a5ad" font-size="14">边界上的环流 = 曲面内部旋度穿过曲面的总量</text></svg><figcaption>曲面 \(S\) 的边界 \(C\) 与曲面法向量方向相互关联；边界环流等于旋度通量。</figcaption></figure>
+<p>方向必须匹配：选定曲面法向量后，用右手定则确定边界正向。右手拇指指向法向量，四指弯曲的方向就是边界 \(C\) 的正向。</p>
+<p>为什么这个定理合理？把曲面切成许多小片。每个小片边缘都有局部环流；相邻小片共享的边被反方向走过，贡献抵消。最后只剩最外侧的边界，而小片内部的局部旋转总和变成曲面积分。</p>
+</section>
+
+<section id="divtheorem">
+<h2>4. 散度定理：封闭曲面的总流出，等于内部源汇总量</h2>
+<p>斯托克斯定理连接“曲面上的旋度”与“边界上的环流”。散度定理则连接“封闭曲面上的通量”与“体积内部的散度”。想象一个封闭气球：测量所有位置向外穿过气球表面的流量总和，等于气球内部所有微小源头和汇点的净贡献总和。</p>
+<div class="formula">$$\iint_{\partial E}\mathbf F\cdot\mathbf n\,dS=\iiint_E\operatorname{div}\mathbf F\,dV.$$</div>
+<figure><svg viewBox="0 0 680 330" role="img" aria-label="封闭球面向外通量和内部散度"><ellipse cx="330" cy="165" rx="185" ry="112" fill="#54e1c3" fill-opacity=".08" stroke="#54e1c3" stroke-width="2.5"/><path d="M145 165 Q330 35 515 165 Q330 295 145 165" fill="none" stroke="#6cb6ff" stroke-width="1.4" stroke-dasharray="5 5"/><circle cx="330" cy="165" r="7" fill="#f7cc63"/><g stroke="#f7cc63" stroke-width="2.5" fill="none"><path d="M330 165 L330 28 M330 28 l-7 12 m7 -12 l7 12"/><path d="M330 165 L535 165 M535 165 l-12 -7 m12 7 l-12 7"/><path d="M330 165 L330 300 M330 300 l-7 -12 m7 12 l7 -12"/><path d="M330 165 L125 165 M125 165 l12 -7 m-12 7 l12 7"/></g><text x="350" y="35" fill="#f7cc63" font-size="14">向外通量</text><text x="270" y="185" fill="#f3f5f6" font-size="14">内部源汇</text><text x="85" y="315" fill="#a0a5ad" font-size="14">封闭边界上的总流出 = 体积内部散度的总和</text></svg><figcaption>封闭曲面的外向通量，等于内部散度在整个体积上的三重积分。</figcaption></figure>
+<p>这里 \(\partial E\) 表示实体 \(E\) 的边界曲面，\(\mathbf n\) 取向外的单位法向量。它把一个曲面积分转换为三重积分，有时能显著简化计算。</p>
+<h3>例子：径向场穿出球面</h3>
+<p>令 \(\mathbf F=\langle x,y,z\rangle\)，\(E\) 为半径 \(a\) 的球体。散度为 \(3\)，因此</p>
+<div class="formula">$$\iint_{\partial E}\mathbf F\cdot\mathbf n\,dS=\iiint_E3\,dV=3\cdot\frac43\pi a^3=4\pi a^3.$$</div>
+</section>
+
+<section id="unify">
+<h2>5. 把整门多元微积分串起来：积分定理的共同结构</h2>
+<p>回头看整本书，会发现这些定理并不是彼此孤立的公式。它们都在表达同一个思想：<strong>一个区域内部的变化，能够通过它的边界来描述；反过来，边界上的总量也能转换成内部局部变化的累加。</strong></p>
+<figure><svg viewBox="0 0 760 500" role="img" aria-label="微积分基本定理到散度定理的统一关系全景图">
+<rect x="235" y="20" width="290" height="65" rx="10" fill="#0d0f13" stroke="#f7cc63" stroke-width="1.6"/><text x="380" y="46" text-anchor="middle" fill="#f7cc63" font-size="17">微积分基本定理</text><text x="380" y="68" text-anchor="middle" fill="#f3f5f6" font-size="13">区间内部导数 → 两端点函数差</text>
+<path d="M380 85 V118" stroke="#a0a5ad" stroke-width="1.7"/><path d="M374 110 L380 119 L386 110" fill="none" stroke="#a0a5ad" stroke-width="1.7"/>
+<rect x="210" y="120" width="340" height="65" rx="10" fill="#0d0f13" stroke="#6cb6ff" stroke-width="1.6"/><text x="380" y="146" text-anchor="middle" fill="#6cb6ff" font-size="17">曲线积分基本定理</text><text x="380" y="168" text-anchor="middle" fill="#f3f5f6" font-size="13">路径上的梯度积分 → 起终点势函数差</text>
+<path d="M380 185 V218" stroke="#a0a5ad" stroke-width="1.7"/><path d="M374 210 L380 219 L386 210" fill="none" stroke="#a0a5ad" stroke-width="1.7"/>
+<rect x="210" y="220" width="340" height="65" rx="10" fill="#0d0f13" stroke="#54e1c3" stroke-width="1.6"/><text x="380" y="246" text-anchor="middle" fill="#54e1c3" font-size="17">格林定理</text><text x="380" y="268" text-anchor="middle" fill="#f3f5f6" font-size="13">平面区域内部旋转 → 平面边界环流</text>
+<path d="M380 285 V318" stroke="#a0a5ad" stroke-width="1.7"/><path d="M374 310 L380 319 L386 310" fill="none" stroke="#a0a5ad" stroke-width="1.7"/>
+<rect x="45" y="320" width="300" height="75" rx="10" fill="#0d0f13" stroke="#c9a4ff" stroke-width="1.6"/><text x="195" y="348" text-anchor="middle" fill="#c9a4ff" font-size="17">斯托克斯定理</text><text x="195" y="371" text-anchor="middle" fill="#f3f5f6" font-size="13">曲面内部旋度通量 → 曲面边界环流</text>
+<rect x="415" y="320" width="300" height="75" rx="10" fill="#0d0f13" stroke="#f7cc63" stroke-width="1.6"/><text x="565" y="348" text-anchor="middle" fill="#f7cc63" font-size="17">散度定理</text><text x="565" y="371" text-anchor="middle" fill="#f3f5f6" font-size="13">体积内部散度总量 → 封闭曲面总通量</text>
+<path d="M380 285 C330 300 260 300 195 320" fill="none" stroke="#a0a5ad" stroke-width="1.5"/><path d="M380 285 C430 300 500 300 565 320" fill="none" stroke="#a0a5ad" stroke-width="1.5"/>
+<text x="380" y="445" text-anchor="middle" fill="#f7cc63" font-size="16">共同主题：内部局部变化 ↔ 边界整体效应</text>
+<text x="380" y="472" text-anchor="middle" fill="#a0a5ad" font-size="13">维度逐步提高：线段 → 曲线 → 平面区域 / 曲面 → 三维体积</text>
+</svg><figcaption>从一元微积分基本定理到多元向量积分定理，核心结构始终是“内部变化与边界效应之间的联系”。</figcaption></figure>
+<p>可以用下面这张表记住它们分别处理什么对象：</p>
+<table><thead><tr><th>定理</th><th>内部量</th><th>边界量</th></tr></thead><tbody>
+<tr><td>微积分基本定理</td><td>区间上的导数 \(f'\)</td><td>两端点差 \(f(b)-f(a)\)</td></tr>
+<tr><td>曲线积分基本定理</td><td>梯度 \(\nabla\phi\)</td><td>起终点势函数差</td></tr>
+<tr><td>格林定理</td><td>平面旋度</td><td>闭合曲线环流</td></tr>
+<tr><td>斯托克斯定理</td><td>曲面旋度通量</td><td>曲面边界环流</td></tr>
+<tr><td>散度定理</td><td>体积散度</td><td>封闭曲面外向通量</td></tr>
+</tbody></table>
+<div class="takeaway"><b>全书收尾：一张地图，五个定理</b><p>多元微积分先研究空间中的点、向量与曲面，再研究函数如何变化，随后把变化累加成多重积分、曲线积分和曲面积分。最后的积分定理告诉我们：许多看似复杂的边界积分，可以转化为更容易理解的内部累加。记住“对象是什么、在哪个维度、边界是什么、内部量是什么”，就能判断该使用哪条定理。</p></div>
+</section>
+
+<section id="practice">
+<h2>基础重要习题</h2><p class="section-lead">练习辨别散度、旋度，并选择合适的积分定理。</p>
+<article class="problem"><h3>练习 1 · 计算散度</h3><p>若 \(\mathbf F=\langle x^2,y^2,z^2\rangle\)，求 \(\operatorname{div}\mathbf F\)。</p><details><summary>查看解答</summary><p>分别对三个分量求对应变量的偏导：</p><div class="formula">$$\operatorname{div}\mathbf F=2x+2y+2z.$$</div></details></article>
+<article class="problem"><h3>练习 2 · 计算旋度</h3><p>若 \(\mathbf F=\langle-y,x,0\rangle\)，求 \(\nabla\times\mathbf F\)。</p><details><summary>查看解答</summary><p>\(P=-y,\ Q=x,\ R=0\)，因此</p><div class="formula">$$\nabla\times\mathbf F=\langle0,0,Q_x-P_y\rangle=\langle0,0,2\rangle.$$</div></details></article>
+<article class="problem"><h3>练习 3 · 选择斯托克斯定理</h3><p>已知一张曲面 \(S\) 的边界为闭曲线 \(C\)。若要求 \(\oint_C\mathbf F\cdot d\mathbf r\)，可以用哪条定理转成曲面积分？</p><details><summary>查看解答</summary><p>使用斯托克斯定理：</p><div class="formula">$$\oint_C\mathbf F\cdot d\mathbf r=\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS.$$</div></details></article>
+<article class="problem"><h3>练习 4 · 选择散度定理</h3><p>已知 \(E\) 是一个实体，边界为封闭曲面 \(\partial E\)。若要求整个边界的外向通量，应如何转化？</p><details><summary>查看解答</summary><p>使用散度定理，将封闭曲面通量转换为体积内散度的三重积分：</p><div class="formula">$$\iint_{\partial E}\mathbf F\cdot\mathbf n\,dS=\iiint_E\nabla\cdot\mathbf F\,dV.$$</div></details></article>
+<article class="problem"><h3>练习 5 · 散度定理计算</h3><p>\(\mathbf F=\langle x,y,z\rangle\)，\(E\) 是半径为 1 的球体。求边界球面的外向通量。</p><details><summary>查看解答</summary><p>散度为 \(3\)，单位球体积为 \(4\pi/3\)，所以</p><div class="formula">$$\iint_{\partial E}\mathbf F\cdot\mathbf n\,dS=\iiint_E3\,dV=3\cdot\frac{4\pi}{3}=4\pi.$$</div></details></article>
+</section>
+
+<nav class="pager"><a href="lecture-7.html">← 上一讲<br><span>第 7 讲 · 曲面积分</span></a><a class="next" href="lecture-1.html">回到第 1 讲 →<br><span>重新开始阅读</span></a></nav>
+<footer>课程参考：香港中文大学 ENGG1130 Vector Calculus · Lecture Notes Volume 1 的散度与旋度部分，以及 Volume 2 的曲面通量和斯托克斯定理部分。 本章以几何与物理直觉组织内容，省略繁琐证明。公式使用 KaTeX 渲染；首次打开需要网络连接加载 CDN。</footer>
+</main>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});"></script>
+</body>
+</html>

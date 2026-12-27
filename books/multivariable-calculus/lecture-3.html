@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="多元微积分在线书：第3讲 泰勒公式与最优化">
+<title>第3讲 · 泰勒公式与最优化 | 多元微积分在线书</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<style>
+:root{--bg:#08090b;--panel:#0d0f13;--line:#2a2e35;--text:#f3f5f6;--muted:#a0a5ad;--weak:#656b75;--gold:#f7cc63;--blue:#6cb6ff;--teal:#54e1c3;--purple:#c9a4ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--gold);text-decoration:none}a:hover{color:#ffe29a}.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;background:rgba(8,9,11,.94);backdrop-filter:blur(12px);z-index:20;font-size:13px}.topbar .brand{color:var(--muted);letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1440px;margin:auto}.sidebar{position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--line);padding:28px 18px 40px 24px}.side-label{font-size:11px;color:var(--weak);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}.chapter-list{list-style:none;padding:0;margin:0 0 28px}.chapter-list li{margin:4px 0}.chapter-list a{display:block;color:var(--muted);font-size:13px;line-height:1.55;padding:8px 10px;border-radius:6px}.chapter-list a.active{background:#17150f;color:var(--gold);border-left:2px solid var(--gold)}.anchor-list{border-top:1px solid var(--line);padding-top:18px}.anchor-list a{display:block;padding:5px 10px;color:var(--weak);font-size:12px;line-height:1.5}.anchor-list a:hover{color:var(--text)}
+main{width:min(860px,calc(100% - 72px));margin:0 auto;padding:72px 0 100px}.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.2;letter-spacing:-.04em;margin:0 0 12px;color:var(--gold);font-weight:650}.hero .subtitle{font-size:18px;color:var(--muted);margin:0 0 26px}.hero .intro{font-size:16px;line-height:2;color:#d5d8dc;border-left:2px solid var(--gold);padding-left:20px;margin:30px 0 52px}
+section{margin:0 0 66px;scroll-margin-top:85px}h2{font-size:27px;line-height:1.4;color:var(--gold);margin:0 0 22px;font-weight:650}h3{font-size:19px;color:var(--text);margin:30px 0 10px}p{margin:0 0 17px;color:#d9dce0}strong,b{color:var(--text)}.key{color:var(--gold)}.section-lead{color:var(--muted)}figure{margin:28px 0 30px;padding:12px 0 0}figure svg{display:block;width:100%;height:auto;max-height:360px;overflow:visible}figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:13px}
+.formula{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px 22px;margin:20px 0 24px;overflow-x:auto;color:var(--text)}.formula .katex-display{margin:.25em 0}.katex,.katex *{color:var(--text)!important}.katex-display{overflow-x:auto;overflow-y:hidden}
+.note{border-left:2px solid var(--teal);padding:12px 18px;margin:24px 0;color:var(--muted);background:rgba(84,225,195,.045)}.note b{color:var(--teal)}.takeaway{border:1px solid var(--line);border-radius:10px;padding:22px 24px;background:#0b0d10;margin-top:38px}.takeaway>b{color:var(--gold);font-size:17px}.takeaway p{margin:8px 0 0;color:#cbd0d5}
+.roadmap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 28px}.roadmap div{padding:13px 15px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.roadmap b{display:block;color:var(--gold);font-size:13px}.roadmap span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.problem{border-top:1px solid var(--line);padding:20px 0 18px}.problem h3{font-size:17px;margin:0 0 8px;color:var(--gold)}.problem p{margin-bottom:12px}details{margin-top:14px}summary{display:inline-block;cursor:pointer;color:var(--gold);font-size:13px;border:1px solid #5d4b25;border-radius:6px;padding:5px 12px;list-style:none}summary::-webkit-details-marker{display:none}details[open] summary{background:#1b170d}details>p,details>.formula{margin-top:15px}
+.pager{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:26px;margin-top:70px}.pager a{border:1px solid var(--line);padding:12px 16px;border-radius:8px;color:var(--muted);font-size:13px;max-width:48%}.pager a:hover{border-color:var(--gold);color:var(--gold)}.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding-top:22px;color:var(--weak);font-size:12px;margin-top:70px}
+.mobile-toc{display:none}
+@media(max-width:900px){.layout{display:block}.sidebar{position:relative;top:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 20px}.chapter-list{display:flex;overflow-x:auto;gap:5px;margin:0}.chapter-list li{flex:0 0 auto}.chapter-list a{white-space:nowrap}.side-label{display:none}.anchor-list{display:flex;flex-wrap:wrap;gap:3px;max-height:92px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.anchor-list a{padding:3px 7px}main{width:min(820px,calc(100% - 40px));padding:48px 0 70px}.topbar{padding:0 18px}}
+@media(max-width:560px){body{font-size:15px}.topbar{height:52px;font-size:11px}.sidebar{padding:9px 10px}.chapter-list a{font-size:11px;padding:7px 9px}main{width:calc(100% - 34px);padding-top:38px}.hero h1{font-size:35px}.hero .subtitle{font-size:16px}.hero .intro{font-size:14px;padding-left:14px;margin-bottom:40px}h2{font-size:23px}.roadmap{grid-template-columns:1fr}.formula{padding:13px 12px;font-size:14px}.pager a{font-size:11px;padding:10px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a href="../../index.html">← 个人学习首页</a><span class="brand">多元微积分 · 在线书</span></header>
+<div class="layout">
+<aside class="sidebar"><p class="side-label">BOOK CONTENTS</p><ul class="chapter-list"><li><a href="lecture-1.html" class="">第 1 讲 · 向量与空间几何</a></li><li><a href="lecture-2.html" class="">第 2 讲 · 多元函数微分</a></li><li><a href="lecture-3.html" class="active">第 3 讲 · 泰勒公式与最优化</a></li><li><a href="lecture-4.html" class="">第 4 讲 · 多重积分</a></li><li><a href="lecture-5.html" class="">第 5 讲 · 向量场与曲线积分</a></li><li><a href="lecture-6.html" class="">第 6 讲 · 保守场与格林定理</a></li><li><a href="lecture-7.html" class="">第 7 讲 · 曲面积分</a></li><li><a href="lecture-8.html" class="">第 8 讲 · 向量积分定理</a></li></ul><div class="anchor-list"><p class="side-label">本讲目录</p><a href="#second">二阶偏导数</a><a href="#taylor1">一阶泰勒展开</a><a href="#taylor2">二阶泰勒展开</a><a href="#extrema">极值判别与黑塞矩阵</a><a href="#lagrange">拉格朗日乘子法</a><a href="#practice">基础重要习题</a></div></aside>
+<main>
+<div class="hero"><div class="eyebrow">MULTIVARIABLE CALCULUS · LECTURE 03</div><h1>第 3 讲 · 泰勒公式与最优化</h1><p class="subtitle">从局部弯曲到约束下的最优选择</p><p class="intro">第二讲用偏导数和梯度描述函数在一点附近如何变化。本讲继续向前：一阶信息告诉我们坡度，二阶信息告诉我们弯曲；泰勒公式把这些信息变成局部近似；极值判别判断驻点附近像碗底、山顶还是马鞍；最后，拉格朗日乘子处理“只能在约束条件下选择”的最优化问题。</p></div>
+
+<section id="second">
+<h2>1. 二阶偏导数：变化率本身也会变化</h2>
+<p>第二讲里，偏导数描述曲面沿某个坐标方向的斜率。但斜率并不一定固定：沿山坡继续走，可能越来越陡，也可能逐渐变平。对偏导数再求一次导数，就得到二阶偏导数，它描述斜率如何改变。</p>
+<figure><svg viewBox="0 0 680 290" role="img" aria-label="曲线斜率逐渐改变"><path d="M80 225 C170 225 200 205 270 155 S410 45 590 35" fill="none" stroke="#54e1c3" stroke-width="3"/><path d="M230 180 L330 105" stroke="#f7cc63" stroke-width="3"/><path d="M420 52 L520 40" stroke="#6cb6ff" stroke-width="3"/><circle cx="230" cy="180" r="5" fill="#f3f5f6"/><circle cx="470" cy="45" r="5" fill="#f3f5f6"/><text x="340" y="103" fill="#f7cc63" font-size="16">斜率较大</text><text x="510" y="68" fill="#6cb6ff" font-size="16">斜率变化</text><text x="80" y="265" fill="#a0a5ad" font-size="14">一阶导数看坡度，二阶导数看坡度如何改变</text></svg><figcaption>二阶导数不是再看“高度”，而是看斜率变化的趋势。</figcaption></figure>
+<p>对 \(f(x,y)\)，常见二阶偏导数有：</p>
+<div class="formula">$$f_{xx}=\frac{\partial^2 f}{\partial x^2},\quad f_{yy}=\frac{\partial^2 f}{\partial y^2},\quad f_{xy}=\frac{\partial^2 f}{\partial y\,\partial x},\quad f_{yx}=\frac{\partial^2 f}{\partial x\,\partial y}.$$</div>
+<p>其中 \(f_{xx}\)、\(f_{yy}\) 分别描述沿 \(x\)、\(y\) 方向的弯曲；混合偏导数描述一个方向的斜率如何随着另一个变量改变。对足够光滑的常见函数，通常有 \(f_{xy}=f_{yx}\)。</p>
+<p>例如 \(f(x,y)=x^2+3xy+y^2\)，则 \(f_x=2x+3y\)、\(f_y=3x+2y\)，所以 \(f_{xx}=2,\ f_{yy}=2,\ f_{xy}=f_{yx}=3\)。</p>
+</section>
+
+<section id="taylor1">
+<h2>2. 一阶泰勒展开：用切平面做局部近似</h2>
+<p>在某一点附近，光滑曲面看起来很像它的切平面。第二讲的切平面公式，其实就是多元函数的一阶泰勒展开：用函数值加上两个方向的一阶变化，估计附近的函数值。</p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="曲面和切平面在局部贴近"><path d="M85 215 C140 70 260 50 365 125 S520 220 600 95" fill="none" stroke="#54e1c3" stroke-width="3"/><polygon points="145,180 330,240 535,125 350,65" fill="#6cb6ff" fill-opacity=".15" stroke="#6cb6ff" stroke-width="2"/><circle cx="350" cy="125" r="5" fill="#f7cc63"/><path d="M350 125 L350 42" stroke="#f7cc63" stroke-width="2" stroke-dasharray="4 4"/><text x="365" y="45" fill="#f7cc63" font-size="16">展开点</text><text x="485" y="240" fill="#6cb6ff" font-size="16">切平面</text><text x="95" y="65" fill="#54e1c3" font-size="16">原曲面</text></svg><figcaption>离展开点足够近时，切平面可作为曲面的第一层近似。</figcaption></figure>
+<p>在点 \((a,b)\) 附近，一阶展开为：</p>
+<div class="formula">$$f(x,y)\approx f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b).$$</div>
+<p>右侧是一个平面。它记录了基准点的函数值，以及沿 \(x\)、\(y\) 两个方向的斜率。离基准点越近，通常近似越可靠。</p>
+<h3>例子</h3>
+<p>设 \(f(x,y)=\sqrt{4+x+y}\)，在 \((0,0)\) 附近估计 \(f(0.1,-0.04)\)。有 \(f(0,0)=2\)，且 \(f_x(0,0)=f_y(0,0)=1/4\)，所以</p>
+<div class="formula">$$f(0.1,-0.04)\approx 2+\frac14(0.1)+\frac14(-0.04)=2.015.$$</div>
+</section>
+
+<section id="taylor2">
+<h2>3. 二阶泰勒展开：把弯曲也纳入近似</h2>
+<p>切平面只看斜率，忽略了曲面向上或向下弯曲的程度。若希望近似更精细，就把二阶偏导数也加入，得到二阶泰勒展开。</p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="切线性近似与带曲率的二阶近似"><path d="M75 220 Q340 -10 605 220" fill="none" stroke="#54e1c3" stroke-width="3"/><path d="M105 155 L575 155" stroke="#6cb6ff" stroke-width="2.5" stroke-dasharray="7 5"/><path d="M105 185 Q340 65 575 185" fill="none" stroke="#f7cc63" stroke-width="2.5"/><circle cx="340" cy="100" r="5" fill="#f3f5f6"/><text x="450" y="145" fill="#6cb6ff" font-size="15">一阶：切平面</text><text x="450" y="205" fill="#f7cc63" font-size="15">二阶：包含弯曲</text></svg><figcaption>二阶项修正一阶近似，反映曲面在展开点附近的弯曲。</figcaption></figure>
+<p>令 \(\Delta x=x-a,\ \Delta y=y-b\)，二阶展开为：</p>
+<div class="formula">$$\begin{aligned}
+f(x,y)\approx{}&f(a,b)+f_x(a,b)\Delta x+f_y(a,b)\Delta y\\
+&+\frac12\left[f_{xx}(a,b)(\Delta x)^2+2f_{xy}(a,b)\Delta x\Delta y+f_{yy}(a,b)(\Delta y)^2\right].
+\end{aligned}$$</div>
+<p>前面三项是一阶近似；最后一行是曲率修正。混合项 \(2f_{xy}\Delta x\Delta y\) 反映两个方向共同变化时的影响。</p>
+<div class="note"><b>与一元泰勒公式的关系：</b>一元展开中的 \(f'(a)h\)、\(\frac12f''(a)h^2\)，在多元情形分别扩展为两个方向的一阶项，以及由三个二阶偏导数构成的二次项。</div>
+</section>
+
+<section id="extrema">
+<h2>4. 极值判别：碗口、倒扣碗与马鞍</h2>
+<p>寻找局部极值时，先找水平切平面可能出现的位置，也就是 \(f_x=f_y=0\) 的驻点。但驻点不一定是极大或极小：它可能是碗底、山顶，也可能像马鞍一样一个方向向上、另一个方向向下。</p>
+<figure><svg viewBox="0 0 680 330" role="img" aria-label="碗形、倒扣碗和马鞍形曲面示意">
+<g transform="translate(18,10)"><path d="M20 180 Q95 285 170 180 Q95 65 20 180Z" fill="#54e1c3" fill-opacity=".12" stroke="#54e1c3" stroke-width="2.5"/><path d="M30 180 Q95 230 160 180" fill="none" stroke="#54e1c3"/><text x="42" y="300" fill="#f3f5f6" font-size="16">局部最小</text></g>
+<g transform="translate(235,10)"><path d="M20 75 Q95 -30 170 75 Q95 190 20 75Z" fill="#6cb6ff" fill-opacity=".12" stroke="#6cb6ff" stroke-width="2.5"/><path d="M30 75 Q95 25 160 75" fill="none" stroke="#6cb6ff"/><text x="42" y="300" fill="#f3f5f6" font-size="16">局部最大</text></g>
+<g transform="translate(450,20)"><path d="M20 85 Q95 210 170 85 M20 210 Q95 85 170 210" fill="none" stroke="#c9a4ff" stroke-width="2.5"/><path d="M20 145 Q95 95 170 145" fill="none" stroke="#c9a4ff" stroke-dasharray="4 5"/><text x="45" y="290" fill="#f3f5f6" font-size="16">鞍点</text></g>
+</svg><figcaption>同样满足一阶偏导为零，局部形状却可能完全不同。</figcaption></figure>
+<p>定义判别量：</p>
+<div class="formula">$$D=f_{xx}(a,b)f_{yy}(a,b)-[f_{xy}(a,b)]^2.$$</div>
+<ul>
+<li>若 \(D&gt;0\) 且 \(f_{xx}&gt;0\)，局部极小；</li>
+<li>若 \(D&gt;0\) 且 \(f_{xx}&lt;0\)，局部极大；</li>
+<li>若 \(D&lt;0\)，鞍点；</li>
+<li>若 \(D=0\)，这个判别法无法给出结论。</li>
+</ul>
+<p>这套规则可以用黑塞矩阵理解：</p>
+<div class="formula">$$H_f=\begin{pmatrix}f_{xx}&f_{xy}\\f_{xy}&f_{yy}\end{pmatrix}.$$</div>
+<p>黑塞矩阵汇总了二阶弯曲信息。正定时像碗底，负定时像倒扣碗；不定时像马鞍。初学阶段记住几何图像与判别规则即可，不必深入矩阵特征值理论。</p>
+<h3>例子</h3>
+<p>\(f(x,y)=x^2+2y^2\) 在原点有驻点，\(D=2\cdot4-0=8&gt;0\)，且 \(f_{xx}=2&gt;0\)，所以是局部极小点。</p>
+</section>
+
+<section id="lagrange">
+<h2>5. 拉格朗日乘子：约束边界上，等高线相切</h2>
+<p>前面的极值问题允许在平面上自由移动。现在加入约束，例如只能沿着一条道路走，或只能在固定椭圆边界上选择位置。最优点可能不满足 \(\nabla f=0\)，因为我们不能朝任意方向移动。</p>
+<p>关键直觉是：在约束曲线 \(g(x,y)=c\) 上寻找极值时，最优点处目标函数的等高线与约束曲线相切。两条相切曲线有相同的法向方向，因此两个梯度平行。</p>
+<figure><svg viewBox="0 0 680 330" role="img" aria-label="等高线与约束曲线相切，梯度平行">
+<ellipse cx="300" cy="160" rx="230" ry="125" fill="none" stroke="#6cb6ff" stroke-width="2"/>
+<ellipse cx="300" cy="160" rx="165" ry="90" fill="none" stroke="#6cb6ff" stroke-width="2"/>
+<ellipse cx="300" cy="160" rx="100" ry="55" fill="none" stroke="#6cb6ff" stroke-width="2"/>
+<circle cx="370" cy="160" r="105" fill="none" stroke="#54e1c3" stroke-width="2.5"/>
+<circle cx="475" cy="160" r="5" fill="#f3f5f6"/>
+<path d="M475 160 L570 160" stroke="#f7cc63" stroke-width="3"/><path d="M475 160 L535 160" stroke="#c9a4ff" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="540" y="145" fill="#f7cc63" font-size="15">∇f</text><text x="530" y="185" fill="#c9a4ff" font-size="15">∇g</text>
+<text x="80" y="310" fill="#6cb6ff" font-size="14">目标函数等高线</text><text x="390" y="285" fill="#54e1c3" font-size="14">约束曲线</text>
+</svg><figcaption>示意图：在约束曲线上的极值点，两条曲线相切，梯度方向平行（图中两箭头重合表示同一直线方向）。</figcaption></figure>
+<p>因此，求 \(f(x,y)\) 在约束 \(g(x,y)=c\) 下的候选极值点，可以解：</p>
+<div class="formula">$$\nabla f=\lambda\nabla g,\qquad g(x,y)=c.$$</div>
+<p>\(\lambda\) 称为拉格朗日乘子。它表示两个梯度之间的比例系数。实际计算时，将其展开为三个方程：</p>
+<div class="formula">$$f_x=\lambda g_x,\qquad f_y=\lambda g_y,\qquad g(x,y)=c.$$</div>
+<h3>例子：在单位圆上最大化 \(f(x,y)=x+y\)</h3>
+<p>约束为 \(x^2+y^2=1\)。有 \(\nabla f=\langle1,1\rangle\)，\(\nabla g=\langle2x,2y\rangle\)。于是</p>
+<div class="formula">$$1=2\lambda x,\quad 1=2\lambda y,\quad x^2+y^2=1.$$</div>
+<p>前两式给出 \(x=y\)，代入约束得候选点 \((\frac1{\sqrt2},\frac1{\sqrt2})\) 和其相反点。函数值分别为 \(\sqrt2\) 与 \(-\sqrt2\)，所以最大值为 \(\sqrt2\)。</p>
+<div class="note">拉格朗日方程给出的是候选点，不自动保证最大或最小。求完后仍要比较函数值，并留意约束集合是否有边界、是否可能没有全局极值。</div>
+</section>
+<section id="practice">
+<h2>基础重要习题</h2><p class="section-lead">从二阶变化到约束最优化，按本讲的主线逐步练习。</p>
+<article class="problem"><h3>练习 1 · 二阶偏导数</h3><p>求 \(f(x,y)=x^2y+xy^2\) 的 \(f_{xx},f_{yy},f_{xy}\)。</p><details><summary>查看解答</summary><p>先求 \(f_x=2xy+y^2,\ f_y=x^2+2xy\)。因此</p><div class="formula">$$f_{xx}=2y,\quad f_{yy}=2x,\quad f_{xy}=2x+2y.$$</div></details></article>
+<article class="problem"><h3>练习 2 · 一阶泰勒近似</h3><p>用 \(f(x,y)=x^2+xy\) 在 \((1,1)\) 处的一阶展开，估计 \(f(1.1,0.9)\)。</p><details><summary>查看解答</summary><p>\(f(1,1)=2,\ f_x=2x+y=3,\ f_y=x=1\)。所以</p><div class="formula">$$f(1.1,0.9)\approx2+3(0.1)+1(-0.1)=2.2.$$</div></details></article>
+<article class="problem"><h3>练习 3 · 驻点分类</h3><p>判断 \(f(x,y)=x^2-y^2\) 在原点的驻点类型。</p><details><summary>查看解答</summary><p>原点满足 \(f_x=2x=0,\ f_y=-2y=0\)。二阶导数为 \(f_{xx}=2,\ f_{yy}=-2,\ f_{xy}=0\)，故 \(D=2(-2)-0=-4&lt;0\)，原点是鞍点。</p></details></article>
+<article class="problem"><h3>练习 4 · 黑塞矩阵判别</h3><p>判断 \(f(x,y)=3x^2+2y^2\) 在原点的局部极值。</p><details><summary>查看解答</summary><p>原点是驻点。\(D=6\cdot4-0=24&gt;0\)，且 \(f_{xx}=6&gt;0\)，所以原点是局部极小点。</p></details></article>
+<article class="problem"><h3>练习 5 · 拉格朗日乘子</h3><p>在约束 \(x^2+y^2=4\) 下，求 \(f(x,y)=x+y\) 的最大值。</p><details><summary>查看解答</summary><p>\(\nabla f=\langle1,1\rangle,\ \nabla g=\langle2x,2y\rangle\)。方程给出 \(x=y\)，结合 \(x^2+y^2=4\)，得 \(x=y=\pm\sqrt2\)。比较函数值，最大值为 \(2\sqrt2\)，在 \((\sqrt2,\sqrt2)\) 取得。</p></details></article>
+</section>
+
+<nav class="pager"><a href="lecture-2.html">← 上一讲<br><span>第 2 讲 · 多元函数微分</span></a><a class="next" href="lecture-4.html">下一讲 →<br><span>第 4 讲 · 多重积分</span></a></nav>
+<footer>课程参考：香港中文大学 ENGG1130 课程资料。第 3 讲参考 Taylor_Series.pdf 与 Lagrange.pdf；第 4 讲依据多重积分与坐标表达的标准课程内容组织。本文为入门导读，重在几何直觉与基础计算。</footer>
+</main></div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});"></script>
+</body></html>

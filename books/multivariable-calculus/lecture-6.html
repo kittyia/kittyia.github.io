@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="多元微积分在线书：第6讲 保守场与格林定理">
+<title>第6讲 · 保守场与格林定理 | 多元微积分在线书</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<style>
+:root{--bg:#08090b;--panel:#0d0f13;--line:#2a2e35;--text:#f3f5f6;--muted:#a0a5ad;--weak:#656b75;--gold:#f7cc63;--blue:#6cb6ff;--teal:#54e1c3;--purple:#c9a4ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--gold);text-decoration:none}a:hover{color:#ffe29a}.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;background:rgba(8,9,11,.94);backdrop-filter:blur(12px);z-index:20;font-size:13px}.topbar .brand{color:var(--muted);letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1440px;margin:auto}.sidebar{position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--line);padding:28px 18px 40px 24px}.side-label{font-size:11px;color:var(--weak);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}.chapter-list{list-style:none;padding:0;margin:0 0 28px}.chapter-list li{margin:4px 0}.chapter-list a{display:block;color:var(--muted);font-size:13px;line-height:1.55;padding:8px 10px;border-radius:6px}.chapter-list a.active{background:#17150f;color:var(--gold);border-left:2px solid var(--gold)}.anchor-list{border-top:1px solid var(--line);padding-top:18px}.anchor-list a{display:block;padding:5px 10px;color:var(--weak);font-size:12px;line-height:1.5}.anchor-list a:hover{color:var(--text)}
+main{width:min(860px,calc(100% - 72px));margin:0 auto;padding:72px 0 100px}.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.2;letter-spacing:-.04em;margin:0 0 12px;color:var(--gold);font-weight:650}.hero .subtitle{font-size:18px;color:var(--muted);margin:0 0 26px}.hero .intro{font-size:16px;line-height:2;color:#d5d8dc;border-left:2px solid var(--gold);padding-left:20px;margin:30px 0 52px}
+section{margin:0 0 66px;scroll-margin-top:85px}h2{font-size:27px;line-height:1.4;color:var(--gold);margin:0 0 22px;font-weight:650}h3{font-size:19px;color:var(--text);margin:30px 0 10px}p{margin:0 0 17px;color:#d9dce0}strong,b{color:var(--text)}.key{color:var(--gold)}.section-lead{color:var(--muted)}figure{margin:28px 0 30px;padding:12px 0 0}figure svg{display:block;width:100%;height:auto;max-height:360px;overflow:visible}figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:13px}
+.formula{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px 22px;margin:20px 0 24px;overflow-x:auto;color:var(--text)}.formula .katex-display{margin:.25em 0}.katex,.katex *{color:var(--text)!important}.katex-display{overflow-x:auto;overflow-y:hidden}
+.note{border-left:2px solid var(--teal);padding:12px 18px;margin:24px 0;color:var(--muted);background:rgba(84,225,195,.045)}.note b{color:var(--teal)}.takeaway{border:1px solid var(--line);border-radius:10px;padding:22px 24px;background:#0b0d10;margin-top:38px}.takeaway>b{color:var(--gold);font-size:17px}.takeaway p{margin:8px 0 0;color:#cbd0d5}
+.roadmap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 28px}.roadmap div{padding:13px 15px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.roadmap b{display:block;color:var(--gold);font-size:13px}.roadmap span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.problem{border-top:1px solid var(--line);padding:20px 0 18px}.problem h3{font-size:17px;margin:0 0 8px;color:var(--gold)}.problem p{margin-bottom:12px}details{margin-top:14px}summary{display:inline-block;cursor:pointer;color:var(--gold);font-size:13px;border:1px solid #5d4b25;border-radius:6px;padding:5px 12px;list-style:none}summary::-webkit-details-marker{display:none}details[open] summary{background:#1b170d}details>p,details>.formula{margin-top:15px}
+.pager{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:26px;margin-top:70px}.pager a{border:1px solid var(--line);padding:12px 16px;border-radius:8px;color:var(--muted);font-size:13px;max-width:48%}.pager a:hover{border-color:var(--gold);color:var(--gold)}.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding-top:22px;color:var(--weak);font-size:12px;margin-top:70px}
+.mobile-toc{display:none}
+@media(max-width:900px){.layout{display:block}.sidebar{position:relative;top:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 20px}.chapter-list{display:flex;overflow-x:auto;gap:5px;margin:0}.chapter-list li{flex:0 0 auto}.chapter-list a{white-space:nowrap}.side-label{display:none}.anchor-list{display:flex;flex-wrap:wrap;gap:3px;max-height:92px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.anchor-list a{padding:3px 7px}main{width:min(820px,calc(100% - 40px));padding:48px 0 70px}.topbar{padding:0 18px}}
+@media(max-width:560px){body{font-size:15px}.topbar{height:52px;font-size:11px}.sidebar{padding:9px 10px}.chapter-list a{font-size:11px;padding:7px 9px}main{width:calc(100% - 34px);padding-top:38px}.hero h1{font-size:35px}.hero .subtitle{font-size:16px}.hero .intro{font-size:14px;padding-left:14px;margin-bottom:40px}h2{font-size:23px}.roadmap{grid-template-columns:1fr}.formula{padding:13px 12px;font-size:14px}.pager a{font-size:11px;padding:10px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a href="../../index.html">← 个人学习首页</a><span class="brand">多元微积分 · 在线书</span></header>
+<div class="layout">
+<aside class="sidebar">
+<p class="side-label">BOOK CONTENTS</p>
+<ul class="chapter-list"><li><a href="lecture-1.html" class="">第 1 讲 · 向量与空间几何</a></li><li><a href="lecture-2.html" class="">第 2 讲 · 多元函数微分</a></li><li><a href="lecture-3.html" class="">第 3 讲 · 泰勒公式与最优化</a></li><li><a href="lecture-4.html" class="">第 4 讲 · 多重积分</a></li><li><a href="lecture-5.html" class="">第 5 讲 · 向量场与曲线积分</a></li><li><a href="lecture-6.html" class="active">第 6 讲 · 保守场与格林定理</a></li><li><a href="lecture-7.html" class="">第 7 讲 · 曲面积分</a></li><li><a href="lecture-8.html" class="">第 8 讲 · 向量积分定理</a></li></ul>
+<div class="anchor-list"><p class="side-label">本讲目录</p><a href="#potential">势函数</a><a href="#path">路径无关与曲线积分基本定理</a><a href="#test">保守场检验</a><a href="#green">格林定理与微环抵消</a><a href="#orientation">边界方向</a><a href="#practice">基础重要习题</a></div>
+</aside>
+<main>
+<div class="hero">
+<div class="eyebrow">MULTIVARIABLE CALCULUS · LECTURE 06</div>
+<h1>第 6 讲 · 保守场与格林定理</h1>
+<p class="subtitle">从整条路径的累加，走向端点差与区域内部</p>
+<p class="intro">第五讲介绍了向量场沿曲线做功的积分。一般情况下，计算需要知道整条路径；但若向量场来自某个势函数的梯度，积分就只取决于起点和终点。对于闭合曲线，格林定理又提供了另一种视角：边界上的总环流，等于区域内部局部旋转的累加。</p>
+</div>
+
+<section id="potential">
+<h2>1. 势函数：把向量场写成一个标量函数的梯度</h2>
+<p>第二类曲线积分需要沿着整条路径累加。计算有时很繁琐。不过有一类特别规整的向量场，可以由一个标量函数的梯度产生。这个标量函数叫<strong>势函数</strong>。如果 \(\mathbf F=\nabla\phi\)，就称 \(\mathbf F\) 为保守场。</p>
+<div class="formula">$$\mathbf F=\nabla\phi=\left\langle\frac{\partial\phi}{\partial x},\frac{\partial\phi}{\partial y}\right\rangle.$$</div>
+<p>可以把 \(\phi\) 想成一张高度地图：梯度指向高度上升最快的方向。若向量场正好是这张地图的梯度，那么沿路径移动时，向量场做功的累积就只与势函数的起终点差有关。</p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="势函数等高线与梯度箭头"><g fill="none" stroke="#54e1c3" stroke-width="2"><ellipse cx="300" cy="150" rx="230" ry="105"/><ellipse cx="300" cy="150" rx="170" ry="78"/><ellipse cx="300" cy="150" rx="110" ry="50"/><ellipse cx="300" cy="150" rx="50" ry="23"/></g><g stroke="#f7cc63" stroke-width="2.5"><path d="M300 150 L430 110 m-13 -1 l13 1 l-6 10"/><path d="M300 150 L300 35 m-6 12 l6 -12 l6 12"/><path d="M300 150 L175 190 m13 2 l-13 -2 l7 -9"/></g><text x="440" y="108" fill="#f7cc63" font-size="15">∇φ</text><text x="315" y="34" fill="#f7cc63" font-size="15">上升最快</text><text x="78" y="275" fill="#54e1c3" font-size="14">等高线：φ 保持不变</text></svg><figcaption>梯度与等高线垂直，指向势函数增加最快的方向。</figcaption></figure>
+<p>例子：\(\phi(x,y)=x^2+y^2\)，对应</p>
+<div class="formula">$$\mathbf F(x,y)=\langle2x,2y\rangle.$$</div>
+<p>在每个点，向量都从原点向外指，且长度随距离增加。这是一个典型的保守场。</p>
+</section>
+
+<section id="path">
+<h2>2. 路径无关：为什么只看起点和终点？</h2>
+<p>把保守场想成重力场，把势函数想成高度相关的势能。物体从同一个起点到同一个终点，可以走直路、绕弯路，甚至走一条很曲折的路线。若没有额外的非保守作用，保守力做功只取决于高度差，不取决于具体路线。</p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="两条不同路径连接相同起点终点"><circle cx="105" cy="210" r="7" fill="#f7cc63"/><circle cx="575" cy="85" r="7" fill="#f7cc63"/><path d="M105 210 C220 210 300 85 575 85" fill="none" stroke="#6cb6ff" stroke-width="3"/><path d="M105 210 C170 40 300 275 420 45 S530 120 575 85" fill="none" stroke="#54e1c3" stroke-width="3"/><text x="72" y="245" fill="#f7cc63" font-size="15">起点 A</text><text x="580" y="78" fill="#f7cc63" font-size="15">终点 B</text><text x="250" y="70" fill="#6cb6ff" font-size="15">路径 C₁</text><text x="350" y="260" fill="#54e1c3" font-size="15">路径 C₂</text></svg><figcaption>两条路径形状不同，但在保守场中，从 A 到 B 的积分相同。</figcaption></figure>
+<p>曲线积分基本定理（保守场的线积分定理）给出精确公式：</p>
+<div class="formula">$$\int_C\mathbf F\cdot d\mathbf r=\phi(B)-\phi(A).$$</div>
+<p>这与一元微积分基本定理完全平行：</p>
+<div class="formula">$$\int_a^b F'(x)\,dx=F(b)-F(a).$$</div>
+<p>一元情形是导数沿区间积分，得到端点函数值之差；多元情形是梯度沿曲线积分，得到端点势函数值之差。路径细节被“端点差”取代。</p>
+<div class="note"><b>方向提醒：</b>这里采用 \(\mathbf F=\nabla\phi\) 的约定，因此积分等于终点势函数减起点势函数。若物理学把势能定义为负梯度对应的力，符号会相反。</div>
+</section>
+
+<section id="test">
+<h2>3. 如何识别保守场？</h2>
+<p>在二维区域内，若 \(\mathbf F=\langle P,Q\rangle\)，并且相关偏导数连续，在没有“洞”且区域形状合适的常见情形下，一个实用检验是比较交叉偏导数：</p>
+<div class="formula">$$\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}.$$</div>
+<p>满足这个条件是寻找势函数的重要线索。入门计算通常可以先对 \(P\) 关于 \(x\) 积分，得到 \(\phi\) 的一部分，再对照 \(Q\) 补上只依赖 \(y\) 的项。</p>
+<h3>例子</h3>
+<p>设 \(\mathbf F=\langle2xy+3,\ x^2+4y\rangle\)。有 \(P_y=2x\)，\(Q_x=2x\)，符合检验条件。对 \(P\) 关于 \(x\) 积分：</p>
+<div class="formula">$$\phi(x,y)=x^2y+3x+h(y).$$</div>
+<p>对 \(y\) 求偏导并与 \(Q\) 比较：\(x^2+h'(y)=x^2+4y\)，所以 \(h(y)=2y^2+C\)。因此势函数可取</p>
+<div class="formula">$$\phi(x,y)=x^2y+3x+2y^2.$$</div>
+<p>注意：偏导数检验的结论依赖区域条件。若场在某些点没有定义，不能不加检查地直接套用。这里先掌握常见的光滑、无洞区域情形即可。</p>
+</section>
+
+<section id="green">
+<h2>4. 格林定理：边界上的环流等于内部旋转的总和</h2>
+<p>向量曲线积分沿着闭合边界走一圈，得到边界环流。格林定理告诉我们：对于平面中方向正确的简单闭曲线，这个边界积分等于区域内部一个局部旋转量的二重积分。</p>
+<div class="formula">$$\oint_C P\,dx+Q\,dy=\iint_R\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA.$$</div>
+<p>右侧的 \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\) 可以理解为二维向量场的局部旋转强度（标量旋度）。若局部旋转处处为零，内部旋转总和也为零，边界环流随之为零。</p>
+<figure><svg viewBox="0 0 680 330" role="img" aria-label="区域被小矩形切分，内部公共边界方向相反而抵消">
+<rect x="105" y="55" width="450" height="220" fill="#54e1c3" fill-opacity=".05" stroke="#f7cc63" stroke-width="2.5"/>
+<g stroke="#6cb6ff" stroke-width="1.6" fill="none"><path d="M255 55 V275 M405 55 V275 M105 165 H555"/></g>
+<g stroke="#54e1c3" stroke-width="2.2" fill="none"><path d="M145 105 H205 M205 105 l-9 -6 m9 6 l-9 6 M295 105 H355 M355 105 l-9 -6 m9 6 l-9 6 M445 105 H505 M505 105 l-9 -6 m9 6 l-9 6"/><path d="M145 215 H205 M205 215 l-9 -6 m9 6 l-9 6 M295 215 H355 M355 215 l-9 -6 m9 6 l-9 6 M445 215 H505 M505 215 l-9 -6 m9 6 l-9 6"/></g>
+<path d="M255 95 V135 M255 135 l-6 -9 m6 9 l6 -9 M255 185 V225 M255 225 l-6 -9 m6 9 l6 -9" stroke="#f7cc63" stroke-width="2" fill="none"/>
+<path d="M405 135 V95 M405 95 l-6 9 m6 -9 l6 9" stroke="#f7cc63" stroke-width="2" fill="none"/>
+<text x="285" y="25" fill="#f7cc63" font-size="15">内部公共边：相反方向</text><text x="105" y="305" fill="#a0a5ad" font-size="14">内部边界成对抵消，只留下最外层边界 C</text></svg><figcaption>把区域切成许多小块：相邻小块共享的边被走过两次、方向相反，因此内部贡献抵消，只剩外边界。</figcaption></figure>
+<p>这张图解释了格林定理的核心：边界环流可以看成所有微小区域边界环流的总和；内部公共边一正一反抵消，最终只留下整体外边界。小矩形越细，局部环流与旋度乘面积的关系越准确。</p>
+</section>
+
+<section id="orientation">
+<h2>5. 正向边界：逆时针走，区域始终在左侧</h2>
+<p>格林定理需要正确的边界方向。对平面中一个普通封闭区域，正向通常是<strong>逆时针</strong>：沿边界行走时，区域始终位于左手边。若改成顺时针，整个线积分会变号。</p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="逆时针正向与顺时针反向边界"><ellipse cx="330" cy="145" rx="190" ry="95" fill="#54e1c3" fill-opacity=".07" stroke="#54e1c3" stroke-width="2.5"/><path d="M330 50 A190 95 0 0 1 520 145" fill="none" stroke="#f7cc63" stroke-width="4"/><path d="M520 145 l-15 -4 l9 13" fill="none" stroke="#f7cc63" stroke-width="2"/><path d="M330 240 A190 95 0 0 1 140 145" fill="none" stroke="#6cb6ff" stroke-width="3" stroke-dasharray="7 5"/><path d="M140 145 l14 7 l-2 -15" fill="none" stroke="#6cb6ff" stroke-width="2"/><text x="385" y="35" fill="#f7cc63" font-size="15">逆时针：正向</text><text x="55" y="270" fill="#6cb6ff" font-size="15">顺时针：反向，积分变号</text><text x="300" y="150" fill="#f3f5f6" font-size="15">R</text></svg><figcaption>逆时针方向是正向；顺时针方向对应相反的线积分。</figcaption></figure>
+<p>应用格林定理时，先确认曲线闭合、边界方向正确，并且 \(P,Q\) 在区域内及边界附近具有所需的连续偏导数。之后常常可以把难算的边界积分换成容易处理的二重积分。</p>
+<h3>例子：单位圆上的环流</h3>
+<p>令 \(\mathbf F=\langle-y/2,x/2\rangle\)，\(C\) 为单位圆的逆时针边界。此时 \(P=-y/2,\ Q=x/2\)，所以</p>
+<div class="formula">$$Q_x-P_y=\frac12-\left(-\frac12\right)=1.$$</div>
+<p>格林定理给出</p>
+<div class="formula">$$\oint_C P\,dx+Q\,dy=\iint_R1\,dA=\pi.$$</div>
+<p>边界积分不必沿圆周逐点参数化，直接等于单位圆面积。</p>
+</section>
+
+<section id="practice">
+<h2>基础重要习题</h2><p class="section-lead">从势函数、路径无关到格林定理，练习识别可用的简化方法。</p>
+<article class="problem"><h3>练习 1 · 从势函数求向量场</h3><p>若 \(\phi(x,y)=x^2y+3y\)，求 \(\mathbf F=\nabla\phi\)。</p><details><summary>查看解答</summary><p>分别求偏导数：</p><div class="formula">$$\mathbf F=\langle\phi_x,\phi_y\rangle=\langle2xy,x^2+3\rangle.$$</div></details></article>
+<article class="problem"><h3>练习 2 · 用端点差计算</h3><p>\(\mathbf F=\nabla\phi\)，其中 \(\phi(x,y)=x^2+y^2\)。求从 \(A=(1,0)\) 到 \(B=(2,2)\) 的任意路径积分。</p><details><summary>查看解答</summary><p>路径无关，只需计算势函数端点差：</p><div class="formula">$$\int_C\mathbf F\cdot d\mathbf r=\phi(B)-\phi(A)=8-1=7.$$</div></details></article>
+<article class="problem"><h3>练习 3 · 保守场检验</h3><p>判断 \(\mathbf F=\langle 2xy+1,x^2+4y\rangle\) 是否满足二维保守场偏导检验。</p><details><summary>查看解答</summary><p>\(P_y=2x,\ Q_x=2x\)，两者相等。在常见的整个平面区域内，可以进一步寻找势函数。</p></details></article>
+<article class="problem"><h3>练习 4 · 格林定理计算</h3><p>\(C\) 是单位圆的逆时针边界，计算 \(\oint_C -y\,dx+x\,dy\)。</p><details><summary>查看解答</summary><p>取 \(P=-y,\ Q=x\)，则 \(Q_x-P_y=1-(-1)=2\)。因此</p><div class="formula">$$\oint_C -y\,dx+x\,dy=\iint_R2\,dA=2\pi.$$</div></details></article>
+<article class="problem"><h3>练习 5 · 边界方向</h3><p>若把上一题的圆周改为顺时针方向，积分是多少？</p><details><summary>查看解答</summary><p>方向反转，第二类曲线积分变号，所以结果为 \(-2\pi\)。</p></details></article>
+</section>
+
+<nav class="pager"><a href="lecture-5.html">← 上一讲<br><span>第 5 讲 · 向量场与曲线积分</span></a><a class="next" href="lecture-7.html">下一讲 →<br><span>第 7 讲 · 曲面积分</span></a></nav>
+<footer>课程参考：香港中文大学 ENGG1130 Vector Calculus · Lecture Notes Volume 2，尤其是第 7 页的保守场与势函数、第 20–24 页的格林定理与方向约定。 本章为入门导读，围绕几何直觉、参数化计算与基本定理重新组织。公式使用 KaTeX 渲染；首次打开需要网络连接加载 CDN。</footer>
+</main>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});"></script>
+</body>
+</html>

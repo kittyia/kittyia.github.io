@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="多元微积分在线书：第2讲 多元函数微分">
+<title>第2讲 · 多元函数微分 | 多元微积分在线书</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<style>
+:root{--bg:#08090b;--panel:#0d0f13;--line:#2a2e35;--text:#f3f5f6;--muted:#a0a5ad;--weak:#656b75;--gold:#f7cc63;--blue:#6cb6ff;--teal:#54e1c3;--purple:#c9a4ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--gold);text-decoration:none}a:hover{color:#ffe29a}.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;background:rgba(8,9,11,.94);backdrop-filter:blur(12px);z-index:20;font-size:13px}.topbar .brand{color:var(--muted);letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1440px;margin:auto}.sidebar{position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--line);padding:28px 18px 40px 24px}.side-label{font-size:11px;color:var(--weak);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}.chapter-list{list-style:none;padding:0;margin:0 0 28px}.chapter-list li{margin:4px 0}.chapter-list a{display:block;color:var(--muted);font-size:13px;line-height:1.55;padding:8px 10px;border-radius:6px}.chapter-list a.active{background:#17150f;color:var(--gold);border-left:2px solid var(--gold)}.anchor-list{border-top:1px solid var(--line);padding-top:18px}.anchor-list a{display:block;padding:5px 10px;color:var(--weak);font-size:12px;line-height:1.5}.anchor-list a:hover{color:var(--text)}
+main{width:min(860px,calc(100% - 72px));margin:0 auto;padding:72px 0 100px}.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.2;letter-spacing:-.04em;margin:0 0 12px;color:var(--gold);font-weight:650}.hero .subtitle{font-size:18px;color:var(--muted);margin:0 0 26px}.hero .intro{font-size:16px;line-height:2;color:#d5d8dc;border-left:2px solid var(--gold);padding-left:20px;margin:30px 0 52px}
+section{margin:0 0 66px;scroll-margin-top:85px}h2{font-size:27px;line-height:1.4;color:var(--gold);margin:0 0 22px;font-weight:650}h3{font-size:19px;color:var(--text);margin:30px 0 10px}p{margin:0 0 17px;color:#d9dce0}strong,b{color:var(--text)}.key{color:var(--gold)}.section-lead{color:var(--muted)}figure{margin:28px 0 30px;padding:12px 0 0}figure svg{display:block;width:100%;height:auto;max-height:360px;overflow:visible}figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:13px}
+.formula{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px 22px;margin:20px 0 24px;overflow-x:auto;color:var(--text)}.formula .katex-display{margin:.25em 0}.katex,.katex *{color:var(--text)!important}.katex-display{overflow-x:auto;overflow-y:hidden}
+.note{border-left:2px solid var(--teal);padding:12px 18px;margin:24px 0;color:var(--muted);background:rgba(84,225,195,.045)}.note b{color:var(--teal)}.takeaway{border:1px solid var(--line);border-radius:10px;padding:22px 24px;background:#0b0d10;margin-top:38px}.takeaway>b{color:var(--gold);font-size:17px}.takeaway p{margin:8px 0 0;color:#cbd0d5}
+.roadmap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 28px}.roadmap div{padding:13px 15px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.roadmap b{display:block;color:var(--gold);font-size:13px}.roadmap span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.problem{border-top:1px solid var(--line);padding:20px 0 18px}.problem h3{font-size:17px;margin:0 0 8px;color:var(--gold)}.problem p{margin-bottom:12px}details{margin-top:14px}summary{display:inline-block;cursor:pointer;color:var(--gold);font-size:13px;border:1px solid #5d4b25;border-radius:6px;padding:5px 12px;list-style:none}summary::-webkit-details-marker{display:none}details[open] summary{background:#1b170d}details>p,details>.formula{margin-top:15px}
+.pager{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:26px;margin-top:70px}.pager a{border:1px solid var(--line);padding:12px 16px;border-radius:8px;color:var(--muted);font-size:13px;max-width:48%}.pager a:hover{border-color:var(--gold);color:var(--gold)}.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding-top:22px;color:var(--weak);font-size:12px;margin-top:70px}
+.mobile-toc{display:none}
+@media(max-width:900px){.layout{display:block}.sidebar{position:relative;top:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 20px}.chapter-list{display:flex;overflow-x:auto;gap:5px;margin:0}.chapter-list li{flex:0 0 auto}.chapter-list a{white-space:nowrap}.side-label{display:none}.anchor-list{display:flex;flex-wrap:wrap;gap:3px;max-height:92px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.anchor-list a{padding:3px 7px}main{width:min(820px,calc(100% - 40px));padding:48px 0 70px}.topbar{padding:0 18px}}
+@media(max-width:560px){body{font-size:15px}.topbar{height:52px;font-size:11px}.sidebar{padding:9px 10px}.chapter-list a{font-size:11px;padding:7px 9px}main{width:calc(100% - 34px);padding-top:38px}.hero h1{font-size:35px}.hero .subtitle{font-size:16px}.hero .intro{font-size:14px;padding-left:14px;margin-bottom:40px}h2{font-size:23px}.roadmap{grid-template-columns:1fr}.formula{padding:13px 12px;font-size:14px}.pager a{font-size:11px;padding:10px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a href="../../index.html">← 个人学习首页</a><span class="brand">多元微积分 · 在线书</span></header>
+<div class="layout">
+<aside class="sidebar">
+<p class="side-label">BOOK CONTENTS</p>
+<ul class="chapter-list"><li><a href="lecture-1.html" class="">第 1 讲 · 向量与空间几何</a></li>
+<li><a href="lecture-2.html" class="active">第 2 讲 · 多元函数微分</a></li>
+<li><a href="lecture-3.html" class="">第 3 讲 · 泰勒公式与最优化</a></li>
+<li><a href="lecture-4.html" class="">第 4 讲 · 多重积分</a></li>
+<li><a href="lecture-5.html" class="">第 5 讲 · 向量场与曲线积分</a></li>
+<li><a href="lecture-6.html" class="">第 6 讲 · 保守场与格林定理</a></li>
+<li><a href="lecture-7.html" class="">第 7 讲 · 曲面积分</a></li>
+<li><a href="lecture-8.html" class="">第 8 讲 · 向量积分定理</a></li></ul>
+<div class="anchor-list"><p class="side-label">本讲目录</p><a href="#function">多元函数：每个位置对应一个数</a>
+<a href="#contour">等高线：把三维信息画在平面上</a>
+<a href="#partial">偏导数：一次只改变一个变量</a>
+<a href="#chain">链式法则：变化沿路径传递</a>
+<a href="#gradient">梯度：变化最快的方向</a>
+<a href="#direction">方向导数：沿指定方向变化多快</a>
+<a href="#tangent">切平面：曲面在局部的平面近似</a>
+<a href="#practice">基础重要习题</a></div>
+</aside>
+<main>
+<div class="hero">
+<div class="eyebrow">MULTIVARIABLE CALCULUS · LECTURE 02</div>
+<h1>第 2 讲 · 多元函数微分</h1>
+<p class="subtitle">从等高线理解偏导、梯度与切平面</p>
+<p class="intro">第一讲用向量描述空间中的位置和方向。现在把注意力转向“空间里每个位置都有一个数值”的情形：例如地形图上每个位置的海拔、房间里每个位置的温度。这样的对象叫多元函数或标量场。本讲研究它在不同方向上如何变化，以及如何用一个平面近似曲面在某一点附近的形状。</p>
+</div>
+
+<section id="function">
+<h2>1. 多元函数：每个位置对应一个数</h2>
+<p>一元函数把一个输入 \(x\) 映射为一个数 \(f(x)\)。多元函数只是把输入扩展为多个变量：在平面上，一个位置由 \((x,y)\) 确定；函数再给这个位置分配一个高度 \(z\)。</p>
+<div class="formula">$$z=f(x,y).$$</div>
+<p>例如 \(f(x,y)=9-x^2-y^2\) 可以表示一座圆顶形的小山：离中心越远，高度越低。函数的图像不再是一条平面曲线，而是三维空间中的曲面。</p>
+<figure><svg viewBox="0 0 680 330" role="img" aria-label="多元函数曲面示意图">
+<defs><linearGradient id="surf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#54e1c3" stop-opacity=".55"/><stop offset="1" stop-color="#6cb6ff" stop-opacity=".16"/></linearGradient></defs>
+<path d="M100 240 L350 300 L590 205 L340 145 Z" fill="none" stroke="#a0a5ad" stroke-width="1.5"/>
+<path d="M150 218 C205 80 390 35 535 178 C450 240 250 275 150 218Z" fill="url(#surf)" stroke="#54e1c3" stroke-width="2"/>
+<path d="M180 208 C235 112 390 70 505 177 M215 224 C275 140 410 108 480 188 M255 240 C315 175 420 150 450 205" fill="none" stroke="#6cb6ff" stroke-width="1.5" opacity=".9"/>
+<path d="M340 145 L340 30" stroke="#f7cc63" stroke-width="2"/><text x="350" y="36" fill="#f7cc63" font-size="17">z = f(x,y)</text><text x="590" y="220" fill="#a0a5ad" font-size="15">x,y 平面</text>
+</svg><figcaption>输入是平面位置 \((x,y)\)，输出是高度 \(z\)；图像因此是一张曲面。</figcaption></figure>
+<p>要注意：\(f(x,y)\) 的图像是曲面；而 \(f(x,y)=c\) 描述的是输入平面上的一条等值曲线。下一节就用它把三维信息压回二维。</p>
+</section>
+
+<section id="contour">
+<h2>2. 等高线：把三维信息画在平面上</h2>
+<p>地图不需要把整座山做成三维模型，也能表达地形。它把海拔相同的点连成一条线，这就是等高线。数学上，固定函数值 \(c\)，得到：</p>
+<div class="formula">$$f(x,y)=c.$$</div>
+<p>不同的 \(c\) 对应不同的等高线。等高线越密集，通常表示地形越陡；等高线疏，则表示高度变化较缓。</p>
+<figure><svg viewBox="0 0 680 330" role="img" aria-label="同心等高线与梯度方向">
+<g fill="none" stroke-width="2.2"><ellipse cx="300" cy="165" rx="235" ry="130" stroke="#6cb6ff"/><ellipse cx="300" cy="165" rx="180" ry="99" stroke="#54e1c3"/><ellipse cx="300" cy="165" rx="125" ry="69" stroke="#c9a4ff"/><ellipse cx="300" cy="165" rx="65" ry="36" stroke="#f7cc63"/></g>
+<path d="M300 165 L510 55" stroke="#f7cc63" stroke-width="3"/><path d="M510 55 l-18 4 l10 14" fill="none" stroke="#f7cc63" stroke-width="3"/><circle cx="300" cy="165" r="4" fill="#f3f5f6"/>
+<text x="520" y="52" fill="#f7cc63" font-size="17">上升较快方向</text><text x="75" y="310" fill="#a0a5ad" font-size="14">每条线上的函数值相同</text>
+</svg><figcaption>等高线把曲面的高度信息投影到平面；向外穿过等高线的方向表示高度在改变。</figcaption></figure>
+<p>例如 \(f(x,y)=x^2+y^2\)，等高线 \(x^2+y^2=c\) 是以原点为圆心的圆。越远离原点，函数值越大。</p>
+<div class="note">等高线只记录“高度相同的位置”，不直接显示曲面高度；但它非常适合观察变化方向，也为理解梯度做准备。</div>
+</section>
+
+<section id="partial">
+<h2>3. 偏导数：一次只改变一个变量</h2>
+<p>在 \(z=f(x,y)\) 中，若只让 \(x\) 变化、暂时固定 \(y\)，就相当于用一个竖直平面切开曲面，得到一条截面曲线。这个截面在该点的斜率，就是对 \(x\) 的偏导数。</p>
+<figure><svg viewBox="0 0 680 315" role="img" aria-label="固定y切曲面得到截面曲线和切线">
+<path d="M90 225 C180 80 350 55 560 205" fill="none" stroke="#54e1c3" stroke-width="2.5"/>
+<path d="M210 250 C250 165 335 135 440 170" fill="none" stroke="#6cb6ff" stroke-width="3"/>
+<path d="M300 185 L420 142" stroke="#f7cc63" stroke-width="3"/>
+<path d="M300 185 L300 250" stroke="#a0a5ad" stroke-dasharray="5 5"/><circle cx="300" cy="185" r="5" fill="#f3f5f6"/>
+<text x="428" y="140" fill="#f7cc63" font-size="16">截面切线</text><text x="310" y="205" fill="#f3f5f6" font-size="15">P</text><text x="90" y="270" fill="#a0a5ad" font-size="15">固定 y，只沿 x 方向移动</text>
+</svg><figcaption>固定 \(y\) 后，曲面变成一条单变量截面曲线；偏导数就是该曲线的切线斜率。</figcaption></figure>
+<p>偏导数记作 \(f_x\) 或 \(\frac{\partial f}{\partial x}\)。求 \(f_x\) 时，把 \(y\) 当常数；求 \(f_y\) 时，把 \(x\) 当常数。</p>
+<div class="formula">$$f_x(x,y)=\frac{\partial f}{\partial x},\qquad
+f_y(x,y)=\frac{\partial f}{\partial y}.$$</div>
+<h3>例子</h3>
+<p>若 \(f(x,y)=x^2y+3y^2\)，则</p>
+<div class="formula">$$f_x=2xy,\qquad f_y=x^2+6y.$$</div>
+<p>在点 \((1,2)\)，有 \(f_x(1,2)=4\)，表示固定 \(y=2\) 时，\(x\) 在该点附近每增加一个很小单位，函数值约增加 4 倍的那个小增量。类似地 \(f_y(1,2)=13\)。</p>
+<div class="note"><b>记忆方法：</b>偏导数不是“把另一个变量删掉”，而是求导时把另一个变量暂时视为常数。</div>
+</section>
+
+<section id="chain">
+<h2>4. 链式法则：变化沿路径传递</h2>
+<p>函数 \(z=f(x,y)\) 的输入 \(x,y\) 也可能随时间变化。例如，一个人在地形上行走：位置坐标随时间改变，而海拔也随之改变。我们想知道海拔变化率 \(\frac{dz}{dt}\)。</p>
+<figure><svg viewBox="0 0 680 305" role="img" aria-label="路径上的位置变化导致函数值变化">
+<path d="M90 230 C170 55 350 65 570 215" fill="none" stroke="#54e1c3" stroke-width="2.5"/>
+<path d="M115 230 C205 180 320 150 470 170" fill="none" stroke="#6cb6ff" stroke-width="3"/>
+<circle cx="270" cy="164" r="6" fill="#f7cc63"/><path d="M270 164 L350 115" stroke="#f7cc63" stroke-width="3"/><text x="360" y="111" fill="#f7cc63" font-size="16">位置随 t 改变</text><text x="285" y="185" fill="#f3f5f6" font-size="15">P(t)</text><text x="105" y="270" fill="#a0a5ad" font-size="15">路径： (x(t), y(t))</text><text x="450" y="65" fill="#a0a5ad" font-size="15">曲面高度 z=f(x,y)</text>
+</svg><figcaption>沿着一条路径移动时，\(x\) 与 \(y\) 同时变化，函数值也随之变化。</figcaption></figure>
+<p>因为 \(z\) 通过 \(x,y\) 间接依赖于 \(t\)，变化率要把两条影响路径相加：</p>
+<div class="formula">$$\frac{dz}{dt}=
+\frac{\partial f}{\partial x}\frac{dx}{dt}
++\frac{\partial f}{\partial y}\frac{dy}{dt}.$$</div>
+<p>这里第一项是“\(x\) 改变带来的影响”，第二项是“\(y\) 改变带来的影响”。如果 \(x,y\) 都依赖于 \(t\)，两条路径都不能漏掉。</p>
+<h3>例子</h3>
+<p>令 \(z=x^2+y^2\)，且 \(x=t,\ y=2t\)。那么 \(z=5t^2\)，直接求导得 \(\frac{dz}{dt}=10t\)。用链式法则：</p>
+<div class="formula">$$\frac{dz}{dt}=2x\frac{dx}{dt}+2y\frac{dy}{dt}
+=2t(1)+2(2t)(2)=10t.$$</div>
+<p>两种方法结果一致。</p>
+</section>
+
+<section id="gradient">
+<h2>5. 梯度：变化最快的方向</h2>
+<p>偏导数分别告诉我们沿 \(x\) 轴和 \(y\) 轴方向的变化率。但如果可以朝任意方向走，哪个方向上升最快？把两个偏导数组合成一个向量，就得到梯度：</p>
+<div class="formula">$$\nabla f(x,y)=\left\langle f_x(x,y),f_y(x,y)\right\rangle.$$</div>
+<p>梯度有两个重要几何性质：它指向函数值增长最快的方向；并且在等高线的光滑点处，梯度垂直于等高线。梯度的长度表示最大上升速率。</p>
+<figure><svg viewBox="0 0 680 320" role="img" aria-label="梯度垂直于等高线并指向上升方向">
+<g fill="none" stroke-width="2"><ellipse cx="275" cy="165" rx="220" ry="125" stroke="#6cb6ff"/><ellipse cx="275" cy="165" rx="165" ry="94" stroke="#54e1c3"/><ellipse cx="275" cy="165" rx="105" ry="60" stroke="#c9a4ff"/></g>
+<circle cx="385" cy="112" r="5" fill="#f3f5f6"/><path d="M385 112 L490 55" stroke="#f7cc63" stroke-width="4"/><path d="M490 55 l-18 3 l9 14" fill="none" stroke="#f7cc63" stroke-width="3"/><text x="500" y="50" fill="#f7cc63" font-size="17">∇f</text><text x="400" y="137" fill="#f3f5f6" font-size="15">P</text><path d="M385 112 L345 188" stroke="#a0a5ad" stroke-width="2" stroke-dasharray="5 5"/><text x="85" y="306" fill="#a0a5ad" font-size="14">梯度在 P 点与等高线垂直</text>
+</svg><figcaption>梯度与经过该点的等高线垂直，指向函数值增加最快的一侧。</figcaption></figure>
+<p>例如 \(f(x,y)=x^2+y^2\)，则 \(\nabla f=\langle2x,2y\rangle\)。在点 \((1,1)\)，梯度为 \(\langle2,2\rangle\)，从原点向外指，正是高度增加最快的方向。</p>
+</section>
+
+<section id="direction">
+<h2>6. 方向导数：沿指定方向变化多快</h2>
+<p>梯度告诉我们最快上升方向，但实际移动方向可能由道路、风向或工程约束决定。若指定一个单位方向向量 \(\mathbf u=\langle u_1,u_2\rangle\)，沿这个方向的变化率称为方向导数：</p>
+<div class="formula">$$D_{\mathbf u}f=\nabla f\cdot\mathbf u
+=f_xu_1+f_yu_2.$$</div>
+<p>为什么要求 \(\mathbf u\) 是单位向量？因为我们想比较“每走一个单位距离”函数改变多少，而不是把方向和步长混在一起。</p>
+<figure><svg viewBox="0 0 680 285" role="img" aria-label="同一点不同方向的方向导数">
+<path d="M130 220 C180 100 310 55 520 95" fill="none" stroke="#54e1c3" stroke-width="2.5"/><circle cx="300" cy="125" r="5" fill="#f3f5f6"/>
+<path d="M300 125 L440 45" stroke="#f7cc63" stroke-width="3"/><path d="M440 45 l-17 3 l9 14" fill="none" stroke="#f7cc63" stroke-width="3"/>
+<path d="M300 125 L430 125" stroke="#6cb6ff" stroke-width="3"/><path d="M430 125 l-15 -7 v14z" fill="#6cb6ff"/>
+<path d="M300 125 L250 245" stroke="#c9a4ff" stroke-width="3"/><path d="M250 245 l-2 -17 l14 6z" fill="#c9a4ff"/>
+<text x="450" y="42" fill="#f7cc63" font-size="16">上升较快</text><text x="440" y="132" fill="#6cb6ff" font-size="16">另一方向</text><text x="190" y="260" fill="#c9a4ff" font-size="16">下降方向</text>
+</svg><figcaption>同一点沿不同方向移动，函数值的变化率不同；方向导数用梯度与单位方向点积计算。</figcaption></figure>
+<p>由点积的几何意义可知，方向导数等于 \(\lVert\nabla f\rVert\cos\theta\)，其中 \(\theta\) 是梯度与所选方向的夹角。方向与梯度一致时达到最大值；反方向时达到最小值。</p>
+<h3>例子</h3>
+<p>若 \(f(x,y)=x^2+3y\)，在 \((1,2)\) 处，\(\nabla f=\langle2,3\rangle\)。沿 \(\mathbf u=\langle3/5,4/5\rangle\) 的方向导数为：</p>
+<div class="formula">$$D_{\mathbf u}f=2\cdot\frac35+3\cdot\frac45=\frac{18}{5}.$$</div>
+</section>
+
+<section id="tangent">
+<h2>7. 切平面：曲面在局部的平面近似</h2>
+<p>一条光滑曲线在某一点附近，可以用切线近似；类似地，一个光滑曲面在某一点附近，可以用切平面近似。切平面是多元函数微分中非常重要的几何对象：它把曲面在某点附近的变化压缩成一个线性表达式。</p>
+<figure><svg viewBox="0 0 680 320" role="img" aria-label="曲面在一点附近由切平面近似">
+<path d="M90 230 C150 90 285 55 390 140 C460 195 535 185 590 100" fill="none" stroke="#54e1c3" stroke-width="2.5"/>
+<polygon points="150,190 345,245 545,140 350,85" fill="#6cb6ff" fill-opacity=".14" stroke="#6cb6ff" stroke-width="2"/>
+<circle cx="350" cy="145" r="5" fill="#f7cc63"/><path d="M350 145 L350 40" stroke="#f7cc63" stroke-width="3"/><text x="362" y="42" fill="#f7cc63" font-size="16">法向量 ∇F</text><text x="365" y="166" fill="#f3f5f6" font-size="15">P</text><text x="470" y="230" fill="#6cb6ff" font-size="16">切平面</text><text x="105" y="72" fill="#54e1c3" font-size="16">原曲面</text>
+</svg><figcaption>切平面贴近曲面经过的点；在该点附近，它提供一个平面的线性近似。</figcaption></figure>
+<p>对 \(z=f(x,y)\)，在点 \((x_0,y_0,z_0)\)（其中 \(z_0=f(x_0,y_0)\)）处，切平面方程为：</p>
+<div class="formula">$$z-z_0=f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0).$$</div>
+<p>它可以看作一元切线公式 \(y-y_0=f'(x_0)(x-x_0)\) 的多元版本：现在有两个输入方向，因此出现两个偏导数。</p>
+<h3>例子</h3>
+<p>令 \(f(x,y)=10-4x^2-y^2\)，在 \((1,2)\) 处求切平面。先算 \(z_0=10-4-4=2\)，再算：</p>
+<div class="formula">$$f_x=-8x,\quad f_y=-2y,\quad
+f_x(1,2)=-8,\quad f_y(1,2)=-4.$$</div>
+<p>代入切平面公式：</p><div class="formula">$$z-2=-8(x-1)-4(y-2),$$</div>
+<p>整理得 \(z=18-8x-4y\)。这张平面在 \((1,2,2)\) 附近近似原曲面。</p>
+<div class="takeaway"><b>本讲主线</b><p>多元函数把位置映射为数值；等高线展示相同函数值的位置；偏导数测量坐标方向的变化；链式法则追踪沿路径的变化；梯度汇总各方向变化并指出最快上升方向；方向导数计算指定方向的变化率；切平面给出曲面的局部线性近似。</p></div>
+</section>
+
+<section id="practice">
+<h2>基础重要习题</h2>
+<p class="section-lead">每题只考查一个核心动作。建议先写出关键公式，再代入计算。</p>
+<article class="problem"><h3>练习 1 · 等高线</h3><p>函数 \(f(x,y)=x^2+y^2\) 的等高线 \(f(x,y)=4\) 是什么图形？</p><details><summary>查看解答</summary><p>等高线方程为 \(x^2+y^2=4\)，是以原点为圆心、半径为 2 的圆。</p></details></article>
+<article class="problem"><h3>练习 2 · 偏导数</h3><p>求 \(f(x,y)=3x^2y+2xy^2\) 的 \(f_x\) 与 \(f_y\)。</p><details><summary>查看解答</summary><div class="formula">$$f_x=6xy+2y^2,\qquad f_y=3x^2+4xy.$$</div><p>求 \(f_x\) 时把 \(y\) 当常数；求 \(f_y\) 时把 \(x\) 当常数。</p></details></article>
+<article class="problem"><h3>练习 3 · 链式法则</h3><p>设 \(z=x^2+y^2\)，\(x=2t,\ y=t\)。求 \(\frac{dz}{dt}\)。</p><details><summary>查看解答</summary><p>由链式法则：</p><div class="formula">$$\frac{dz}{dt}=2x\frac{dx}{dt}+2y\frac{dy}{dt}
+=2(2t)(2)+2(t)(1)=10t.$$</div></details></article>
+<article class="problem"><h3>练习 4 · 梯度与方向导数</h3><p>设 \(f(x,y)=x^2+xy\)。求 \(\nabla f(1,2)\)，并计算沿 \(\mathbf u=\langle0,1\rangle\) 的方向导数。</p><details><summary>查看解答</summary><p>\(f_x=2x+y,\ f_y=x\)，所以 \(\nabla f(1,2)=\langle4,1\rangle\)。因此</p><div class="formula">$$D_{\mathbf u}f=\langle4,1\rangle\cdot\langle0,1\rangle=1.$$</div></details></article>
+<article class="problem"><h3>练习 5 · 切平面</h3><p>求 \(z=x^2+2y^2\) 在点 \((1,1,3)\) 处的切平面。</p><details><summary>查看解答</summary><p>\(f_x=2x,\ f_y=4y\)，在 \((1,1)\) 处分别为 2 和 4。代入：</p><div class="formula">$$z-3=2(x-1)+4(y-1),$$</div><p>即 \(z=2x+4y-3\)。</p></details></article>
+</section>
+
+<nav class="pager"><a href="lecture-1.html">← 上一讲<br><span>第 1 讲 · 向量与空间几何</span></a><a class="next" href="lecture-3.html">下一讲 →<br><span>第 3 讲 · 泰勒公式与最优化</span></a></nav>
+<footer>课程参考：香港中文大学 ENGG1130 课程讲义及项目所附 Vector Calculus 资料。本文为入门导读，公式与例题按章节主线重新组织。</footer>
+</main>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});"></script>
+</body>
+</html>
